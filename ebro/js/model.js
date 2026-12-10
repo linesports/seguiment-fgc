@@ -102,6 +102,8 @@
     const nSuports = (i, s) => suports(i, s).reduce((x, y) => x + (y.quantitat || 0), 0);
     const punts = (i, s) => D.punts.filter((p) => ORDRE.includes(p.estacio) && N.actiu(p, Q[i].fi) && (s === 'totes' || p.estacio === s));
     const fotosSuports = (i, s) => suports(i, s).flatMap((x) => N.visibles(x.mitjans, Q[i].fi).filter((f) => f.tipus === 'imatge'));
+    /* els suports que tenen alguna fotografia visible, cadascun amb les seves (la primera és la del quadre) */
+    const ambFotos = (i, s) => suports(i, s).map((x) => ({ x, fotos: N.visibles(x.mitjans, Q[i].fi).filter((f) => f.tipus === 'imatge') })).filter((y) => y.fotos.length);
     const PLURAL = Object.fromEntries(D.formats.map((f) => [f.nom, f.plural]));
     const format = (x) => (x.quantitat === 1 ? x.format.toLowerCase() : PLURAL[x.format] || x.format.toLowerCase());
     function formats(i, s) {
@@ -166,7 +168,7 @@
       D, Q, M, ORDRE, EST, TIPUS, ACCIONS, MES, MES_DE, unica, t,
       fmt, dec, curta, llarga, interval, nomEst, dia, mes, paraula, quants, numeral,
       deQuinzena, suma, fets, grups, portada,
-      suports, nSuports, punts, fotosSuports, format, formats, posicio, etiquetes,
+      suports, nSuports, punts, fotosSuports, ambFotos, format, formats, posicio, etiquetes,
       estacio, taulaEstacions,
     };
   };

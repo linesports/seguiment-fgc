@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-09T09:06:38.489Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-10T10:19:08.472Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -172,44 +172,36 @@ window.DADES = {
  ],
  "formats": [
   {
-   "nom": "Lona",
-   "plural": "lones"
-  },
-  {
    "nom": "Pilona",
    "plural": "pilones"
   },
   {
-   "nom": "Respatller de telecadira",
-   "plural": "respatllers de telecadira"
+   "nom": "Vinil",
+   "plural": "vinils"
+  },
+  {
+   "nom": "Lona",
+   "plural": "lones"
+  },
+  {
+   "nom": "Plafó",
+   "plural": "plafons"
   },
   {
    "nom": "Cúpula de telecadira",
    "plural": "cúpules de telecadira"
   },
   {
+   "nom": "Respatller de telecadira",
+   "plural": "respatllers de telecadira"
+  },
+  {
    "nom": "Bandera",
    "plural": "banderes"
   },
   {
-   "nom": "Pòster",
-   "plural": "pòsters"
-  },
-  {
-   "nom": "Marquesina",
-   "plural": "marquesines"
-  },
-  {
-   "nom": "Columna",
-   "plural": "columnes"
-  },
-  {
-   "nom": "Escàner de forfets",
-   "plural": "escàners de forfets"
-  },
-  {
-   "nom": "Vinil de vagó",
-   "plural": "vinils de vagó"
+   "nom": "Cartell",
+   "plural": "cartells"
   }
  ],
  "llocs": [],
@@ -1063,38 +1055,7 @@ window.DADES = {
  ],
  "suports": [
   {
-   "id": "isd-s1",
-   "estacio": "boi-taull",
-   "format": "Lona",
-   "ubicacio": "Cafeteria l’Isard",
-   "quantitat": 1,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/isdin/lona-boi-taull.webp",
-     "alt": "Lona d’ISDIN a la terrassa de la cafeteria l’Isard, a Boí Taüll",
-     "peu": "Lona de la terrassa de l’Isard",
-     "amplada": 499,
-     "alcada": 495,
-     "publica": true,
-     "data": "2026-12-05"
-    }
-   ]
-  },
-  {
-   "id": "isd-s2",
-   "estacio": "boi-taull",
-   "format": "Lona",
-   "ubicacio": "Accés principal",
-   "quantitat": 1,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s3",
+   "id": "isd-sup01",
    "estacio": "boi-taull",
    "format": "Pilona",
    "ubicacio": "Telecadira Mulleres",
@@ -1104,17 +1065,80 @@ window.DADES = {
    "mitjans": []
   },
   {
-   "id": "isd-s4",
+   "id": "isd-sup02",
    "estacio": "boi-taull",
-   "format": "Escàner de forfets",
-   "ubicacio": "Accessos a pistes",
+   "format": "Vinil",
+   "ubicacio": "Portes d’accés: Mulleres (3), Neret (3), Irgo (1) i Roies (2)",
    "quantitat": 9,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/boi-portes.webp",
+     "alt": "Lector de forfets de Boí Taüll amb el vinil d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1205,
+     "alcada": 1600,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "isd-s5",
+   "id": "isd-sup03",
+   "estacio": "boi-taull",
+   "format": "Lona",
+   "ubicacio": "Terrassa de la cafeteria",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/boi-terrassa.webp",
+     "alt": "Lona d’ISDIN a la paret de la terrassa de la cafeteria de Boí Taüll",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup04",
+   "estacio": "boi-taull",
+   "format": "Lona",
+   "ubicacio": "Tanca de fusta del lloguer de material",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/boi-tanca-1.webp",
+     "alt": "Lona d’ISDIN a la tanca de fusta del lloguer de material de Boí Taüll",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2026-02-07",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/boi-tanca-2.webp",
+     "alt": "La lona d’ISDIN de la tanca de fusta, amb les pistes de Boí Taüll al fons",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-02-08",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup05",
    "estacio": "espot",
    "format": "Pilona",
    "ubicacio": "Telecadira La Roca",
@@ -1124,9 +1148,9 @@ window.DADES = {
    "mitjans": []
   },
   {
-   "id": "isd-s6",
+   "id": "isd-sup06",
    "estacio": "espot",
-   "format": "Marquesina",
+   "format": "Plafó",
    "ubicacio": "Terrassa del solàrium",
    "quantitat": 1,
    "inici": "2026-12-05",
@@ -1134,182 +1158,307 @@ window.DADES = {
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/isdin/marquesina-espot.webp",
-     "alt": "Marquesina d’ISDIN a la terrassa del solàrium d’Espot",
-     "peu": "Marquesina del solàrium",
-     "amplada": 499,
-     "alcada": 399,
-     "publica": true,
-     "data": "2026-12-05"
+     "src": "recursos/media/isdin/suports/espot-solarium-1.webp",
+     "alt": "Plafó d’ISDIN a la paret de pedra de la terrassa del solàrium d’Espot",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-02-28",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/espot-solarium-2.webp",
+     "alt": "El plafó d’ISDIN del solàrium d’Espot vist des de la terrassa",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-12-05",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/espot-solarium-3.webp",
+     "alt": "Plafó d’ISDIN al solàrium d’Espot",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-02-28",
+     "publica": true
     }
    ]
   },
   {
-   "id": "isd-s7",
+   "id": "isd-sup07",
+   "estacio": "port-aine",
+   "format": "Lona",
+   "ubicacio": "Pilar de la cúpula del telecadira Jet Cim, a la sortida",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/pa-jetcim-pilar.webp",
+     "alt": "Lona d’ISDIN al pilar de la cúpula del telecadira Jet Cim de Port Ainé",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup08",
    "estacio": "port-aine",
    "format": "Pilona",
    "ubicacio": "Telecadira Jet Cim",
    "quantitat": 6,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s8",
-   "estacio": "port-aine",
-   "format": "Columna",
-   "ubicacio": "Estació inferior del Jet Cim",
-   "quantitat": 1,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s9",
-   "estacio": "port-aine",
-   "format": "Marquesina",
-   "ubicacio": "Terrassa Cota 2100",
-   "quantitat": 1,
-   "inici": "2026-12-05",
-   "fi": "",
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/isdin/marquesina-port-aine.webp",
-     "alt": "Marquesina d’ISDIN a la terrassa de la Cota 2100 de Port Ainé",
-     "peu": "Marquesina de la terrassa Cota 2100",
-     "amplada": 500,
-     "alcada": 382,
-     "publica": true,
-     "data": "2026-12-05"
-    }
-   ]
-  },
-  {
-   "id": "isd-s10",
-   "estacio": "la-molina",
-   "format": "Lona",
-   "ubicacio": "Plaça del Telecabina",
-   "quantitat": 1,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/isdin/lona-la-molina.webp",
-     "alt": "Lona de campanya d’ISDIN a la façana de les oficines de La Molina",
-     "peu": "Lona de campanya",
-     "amplada": 1800,
-     "alcada": 1356,
-     "publica": true,
-     "data": "2026-12-05"
+     "src": "recursos/media/isdin/suports/pa-pilones-1.webp",
+     "alt": "Pilona del telecadira Jet Cim de Port Ainé amb la lona d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-03-01",
+     "publica": true
     },
     {
      "tipus": "imatge",
-     "src": "recursos/media/isdin/lona-la-molina-cua.webp",
-     "alt": "La lona d’ISDIN vista des de la cua del telecabina de La Molina",
-     "peu": "La lona des de la cua del telecabina",
-     "amplada": 499,
-     "alcada": 491,
-     "publica": true,
-     "data": "2026-12-05"
+     "src": "recursos/media/isdin/suports/pa-pilones-2.webp",
+     "alt": "Una altra pilona del telecadira Jet Cim amb la lona d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-03-01",
+     "publica": true
     }
    ]
   },
   {
-   "id": "isd-s11",
+   "id": "isd-sup09",
+   "estacio": "port-aine",
+   "format": "Plafó",
+   "ubicacio": "Marquesina d’informació de cota 2100",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/pa-marquesina.webp",
+     "alt": "Plafó d’ISDIN a la marquesina d’informació de cota 2100 de Port Ainé",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup10",
+   "estacio": "la-molina",
+   "format": "Lona",
+   "ubicacio": "Façana lateral de l’edifici d’oficines, a la plaça del Telecabina",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-placa.webp",
+     "alt": "Lona d’ISDIN a la façana lateral de l’edifici d’oficines de La Molina",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup11",
    "estacio": "la-molina",
    "format": "Cúpula de telecadira",
-   "ubicacio": "Telecadira Pista Llarga",
+   "ubicacio": "Telecadira Pista Llarga, a la sortida",
    "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": []
   },
   {
-   "id": "isd-s12",
+   "id": "isd-sup12",
+   "estacio": "la-molina",
+   "format": "Pilona",
+   "ubicacio": "Telecadira Comella",
+   "quantitat": 6,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-pilones-1.webp",
+     "alt": "Pilona del telecadira Comella de La Molina amb la lona d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-pilones-2.webp",
+     "alt": "Pilona del telecadira Comella entre els pins",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-pilones-3.webp",
+     "alt": "La línia de pilones del telecadira Comella de La Molina",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup13",
    "estacio": "la-molina",
    "format": "Respatller de telecadira",
    "ubicacio": "Telecadira Pista Llarga",
    "quantitat": 111,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-respatllers-1.webp",
+     "alt": "Cadires del telecadira Pista Llarga de La Molina amb els respatllers d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-respatllers-2.webp",
+     "alt": "Respatllers d’ISDIN a les cadires del telecadira Pista Llarga",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2025-12-28",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/lm-respatllers-3.webp",
+     "alt": "Una cadira del telecadira Pista Llarga vista per darrere, amb el respatller d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1200,
+     "alcada": 1600,
+     "data": "2025-12-28",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "isd-s13",
-   "estacio": "la-molina",
-   "format": "Pilona",
-   "ubicacio": "Telecadira Cap de Comella",
-   "quantitat": 6,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s14",
-   "estacio": "la-molina",
-   "format": "Pòster",
-   "ubicacio": "Accés a Cap de Comella",
-   "quantitat": 2,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s15",
+   "id": "isd-sup14",
    "estacio": "la-molina",
    "format": "Bandera",
-   "ubicacio": "Zona Roc Blanc",
+   "ubicacio": "Pàrquing de Roc Blanc",
    "quantitat": 3,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/isdin/banderes-la-molina.webp",
-     "alt": "Banderes d’ISDIN i de La Molina contra el cel",
-     "peu": "Banderes de la marca",
-     "amplada": 499,
-     "alcada": 395,
-     "publica": true,
-     "data": "2026-12-05"
+     "src": "recursos/media/isdin/suports/lm-banderes.webp",
+     "alt": "Banderes d’ISDIN i de La Molina al pàrquing de Roc Blanc",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 900,
+     "data": "2026-12-05",
+     "publica": true
     }
    ]
   },
   {
-   "id": "isd-s16",
-   "estacio": "vall-de-nuria",
-   "format": "Vinil de vagó",
-   "ubicacio": "Interior del cremallera",
-   "quantitat": 8,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/isdin/cremallera-vall-de-nuria.webp",
-     "alt": "Vinils d’ISDIN a l’interior d’un vagó del cremallera de Núria",
-     "peu": "Vinils a l’interior del cremallera",
-     "amplada": 499,
-     "alcada": 376,
-     "publica": true,
-     "data": "2026-12-05"
-    }
-   ]
-  },
-  {
-   "id": "isd-s17",
-   "estacio": "vall-de-nuria",
-   "format": "Lona",
-   "ubicacio": "Edifici de serveis",
-   "quantitat": 1,
+   "id": "isd-sup15",
+   "estacio": "la-molina",
+   "format": "Cartell",
+   "ubicacio": "Accés a la zona central de l’estació",
+   "quantitat": 2,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": []
   },
   {
-   "id": "isd-s18",
+   "id": "isd-sup16",
+   "estacio": "vall-de-nuria",
+   "format": "Plafó",
+   "ubicacio": "Exterior de l’edifici de serveis",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/vdn-serveis.webp",
+     "alt": "Plafó d’ISDIN a l’exterior de l’edifici de serveis de Vall de Núria",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1205,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup17",
+   "estacio": "vall-de-nuria",
+   "format": "Cartell",
+   "ubicacio": "Edifici de serveis",
+   "quantitat": 2,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": []
+  },
+  {
+   "id": "isd-sup18",
+   "estacio": "vall-de-nuria",
+   "format": "Vinil",
+   "ubicacio": "Interior de dos vagons del cremallera",
+   "quantitat": 2,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/vdn-cremallera.webp",
+     "alt": "Interior d’un vagó del cremallera de Núria amb els vinils d’ISDIN",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup19",
    "estacio": "vall-de-nuria",
    "format": "Pilona",
    "ubicacio": "Telecadira La Pala",
@@ -1319,53 +1468,54 @@ window.DADES = {
    "mitjans": []
   },
   {
-   "id": "isd-s19",
-   "estacio": "vall-de-nuria",
-   "format": "Pòster",
-   "ubicacio": "Arribada del cremallera i entrada de l’hotel",
-   "quantitat": 3,
+   "id": "isd-sup20",
+   "estacio": "vallter",
+   "format": "Pilona",
+   "ubicacio": "Telecadira Jordi Pujol",
+   "quantitat": 6,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": []
   },
   {
-   "id": "isd-s20",
+   "id": "isd-sup21",
    "estacio": "vallter",
-   "format": "Lona",
-   "ubicacio": "Accés principal",
+   "format": "Plafó",
+   "ubicacio": "Marquesines d’accés a Vallter",
    "quantitat": 1,
-   "inici": "2026-12-12",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s21",
-   "estacio": "vallter",
-   "format": "Pilona",
-   "ubicacio": "Telecadira Jordi Pujol",
-   "quantitat": 6,
-   "inici": "2026-12-12",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "isd-s22",
-   "estacio": "vallter",
-   "format": "Marquesina",
-   "ubicacio": "Caseta del telecadira Jordi Pujol",
-   "quantitat": 1,
-   "inici": "2026-12-12",
+   "inici": "2026-12-05",
    "fi": "",
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/isdin/telecadira-vallter.webp",
-     "alt": "Caseta del telecadira Jordi Pujol de Vallter amb la marquesina d’ISDIN",
-     "peu": "Caseta del telecadira Jordi Pujol",
-     "amplada": 499,
-     "alcada": 399,
-     "publica": true,
-     "data": "2026-12-12"
+     "src": "recursos/media/isdin/suports/vallter-acces.webp",
+     "alt": "Plafó d’ISDIN a la marquesina d’accés a Vallter",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-12-05",
+     "publica": true
+    }
+   ]
+  },
+  {
+   "id": "isd-sup22",
+   "estacio": "vallter",
+   "format": "Plafó",
+   "ubicacio": "Caseta d’arribada del telecadira Jordi Pujol",
+   "quantitat": 1,
+   "inici": "2026-12-05",
+   "fi": "",
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/isdin/suports/vallter-caseta.webp",
+     "alt": "Plafó d’ISDIN a la caseta d’arribada del telecadira Jordi Pujol de Vallter",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-04-04",
+     "publica": true
     }
    ]
   }

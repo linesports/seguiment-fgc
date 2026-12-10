@@ -102,6 +102,7 @@
     const D = m.D;
     const vars = { temporada: D.temporada.nom, any: ((m.Q[estat.M] && N.esData(m.Q[estat.M].publicada) && m.Q[estat.M].publicada) || new Date().toISOString()).slice(0, 4) };
     $$('[data-t]').forEach((el) => { el.textContent = m.t(el.dataset.t, vars); });
+    $$('[data-t-etiqueta]').forEach((el) => el.setAttribute('aria-label', m.t(el.dataset.tEtiqueta, vars))); // botons amb icona
     const c = D.marca.colors || {};
     const arrel = document.documentElement.style;
     [['--marca', c.fosc], ['--marca-t', c.foscText], ['--marca-clar', c.clar], ['--marca-clar-t', c.clarText]]
@@ -454,8 +455,82 @@
     mira();
   }
 
-  /* ---------- visor ---------- */
-  const visor = { gal: [], i: 0, torna: null };
+  /* ---------- quadre de fotografies dels suports (acordió per files) ----------
+     En passar per una casella, la seva fila i ella creixen una mica i les altres s'aprimen una mica; les
+     altres files no es deformen. La casella activa es queda una part (CREIX) de l'espai que deixen les altres,
+     en amplada i en alçada, i com a molt creix un 45 % (MAX_CREIX) de cada costat. Els pesos (--g) són mides en
+     píxels, sempre a la mateixa escala, perquè la transició sigui uniforme. Cada fila pot tenir un nombre
+     diferent de caselles (js/vistes.js, quadre). */
+  const CREIX = 0.22, MAX_CREIX = 1.45;
+  function posaQuadre(q, i) {
+    const files = $$('.q-fila', q);
+    const nf = files.length;
+    const gap = parseFloat(getComputedStyle(q).rowGap) || 0;
+    const H = q.clientHeight - gap * (nf - 1);
+    const ample = (fila) => q.clientWidth - gap * (fila.children.length - 1);
+    const fig = i >= 0 ? $$('figure', q)[i] : null;
+    const fa = fig && fig.parentElement;
+    let rh = Array(nf).fill(H / nf), wa = 0;
+    if (fig) {
+      const n = fa.children.length, W = ample(fa);
+      // les caselles petites no baixen de 56 × 48 px, perquè es reconegui què hi ha a cada foto
+      wa = Math.min(W / n + (W - W / n) * CREIX, MAX_CREIX * W / n, W - (n - 1) * Math.min(56, W / n));
+      const ha = Math.min(H / nf + (H - H / nf) * CREIX, MAX_CREIX * H / nf, H - (nf - 1) * Math.min(48, H / nf));
+      const f = files.indexOf(fa);
+      if (nf > 1) rh = rh.map((_, k) => (k === f ? ha : (H - ha) / (nf - 1)));
+    }
+    files.forEach((fila, k) => {
+      fila.style.setProperty('--g', rh[k].toFixed(2));
+      const n = fila.children.length, W = ample(fila);
+      [...fila.children].forEach((cel) => cel.style.setProperty('--g',
+        (fila !== fa ? W / n : cel === fig ? wa : (W - wa) / (n - 1)).toFixed(2)));
+    });
+  }
+  function obreQuadre(fig) {
+    const q = fig.closest('.quadre');
+    const figs = $$('figure', q);
+    const i = figs.indexOf(fig);
+    if (figs.length < 2 || q.dataset.actiu === String(i)) return;
+    if (!q.dataset.actiu) { posaQuadre(q, -1); q.getBoundingClientRect(); } // primer, els pesos iguals a la mateixa escala
+    q.dataset.actiu = i;
+    q.classList.add('obert');
+    figs.forEach((x, k) => x.classList.toggle('actiu', k === i));
+    posaQuadre(q, i);
+  }
+  function tancaQuadre(q) {
+    if (!q.classList.contains('obert')) return;
+    q.dataset.actiu = '';
+    q.classList.remove('obert');
+    $$('figure', q).forEach((x) => x.classList.remove('actiu'));
+    posaQuadre(q, -1);
+  }
+  const quadreQuiet = (q) => q.matches(':hover') || !!q.querySelector(':focus-visible');
+
+  /* ---------- visor ----------
+     Una fotografia s'obre des d'on s'ha clicat (una casella, una tira, la portada) i hi torna en tancar:
+     translació i escala, i un retall que comença ensenyant només el que ensenyava la casella. */
+  const visor = { gal: [], i: 0, id: '', torna: null, tancant: false };
+  const VOL = 520;
+  const CORBA = 'cubic-bezier(.2, .7, .1, 1)';
+  const FONS = ['rgba(15, 12, 11, 0)', 'rgb(15, 12, 11)'];
+  function desDe(el, img) {
+    const T = el.getBoundingClientRect();
+    const F = img.getBoundingClientRect();
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!T.width || !T.height || !F.width || !iw || T.bottom < 0 || T.top > innerHeight) return null;
+    const st = Math.max(T.width / iw, T.height / ih); // la foto a la casella, amb object-fit: cover
+    const k = (iw * st) / F.width;
+    const vx = T.left + T.width / 2 - (iw * st) / 2, vy = T.top + T.height / 2 - (ih * st) / 2;
+    const ix = (iw * st - T.width) / 2 / k, iy = (ih * st - T.height) / 2 / k;
+    // les cantonades arrodonides de la casella passen a les de la foto oberta
+    const R = Math.max(...[el, el.parentElement].map((x) => parseFloat(getComputedStyle(x).borderTopLeftRadius) || 0));
+    const Rf = parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0;
+    return [
+      { transform: `translate(${vx - F.left}px, ${vy - F.top}px) scale(${k})`, clipPath: `inset(${iy}px ${ix}px round ${(R / k).toFixed(2)}px)` },
+      { transform: 'translate(0px, 0px) scale(1)', clipPath: `inset(0px 0px round ${Rf}px)` },
+    ];
+  }
+  const voraVisor = () => $$('#visor > button, #visor-peu');
   function mostra() {
     const x = visor.gal[visor.i];
     const caixa = $('#visor-media');
@@ -468,18 +543,56 @@
   function obreVisor(id, i, origen) {
     visor.gal = v.galeries[id] || [];
     if (!visor.gal.length) return;
+    visor.id = id;
     visor.i = Math.min(i, visor.gal.length - 1);
     visor.torna = origen;
-    $('#visor').hidden = false;
+    const vz = $('#visor');
+    vz.hidden = false;
     document.documentElement.classList.add('amb-visor');
     mostra();
-    $('.visor-tanca').focus();
+    $('.visor-tanca').focus({ preventScroll: true });
+    const img = $('#visor-media img');
+    if (quiet || !img || !origen || !origen.querySelector || !origen.querySelector('img')) return;
+    vz.style.animation = 'none';
+    img.style.animation = 'none';
+    img.style.visibility = 'hidden';
+    vz.animate([{ backgroundColor: FONS[0] }, { backgroundColor: FONS[1] }], { duration: VOL * 0.8, easing: 'ease-out' });
+    voraVisor().forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: VOL * 0.6, fill: 'backwards' }));
+    (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      img.style.visibility = '';
+      const k = img.isConnected && desDe(origen, img);
+      if (!k) return;
+      img.style.transformOrigin = '0 0';
+      origen.style.opacity = 0;
+      img.animate(k, { duration: VOL, easing: CORBA }).finished.catch(() => {}).then(() => { origen.style.opacity = ''; });
+    });
   }
-  function tancaVisor() {
-    $('#visor').hidden = true;
+  async function tancaVisor() {
+    const vz = $('#visor');
+    if (vz.hidden || visor.tancant) return;
+    const img = $('#visor-media img');
+    const desti = !quiet && img && $(`[data-gal="${visor.id}"][data-i="${visor.i}"]`);
+    const k = desti && desDe(desti, img);
+    if (k) {
+      visor.tancant = true;
+      img.style.animation = 'none';
+      img.style.transformOrigin = '0 0';
+      desti.style.opacity = 0;
+      voraVisor().forEach((el) => { el.style.opacity = 0; });
+      vz.style.animation = 'none';
+      vz.animate([{ backgroundColor: FONS[1] }, { backgroundColor: FONS[0] }], { duration: VOL * 0.8, easing: 'ease-in', fill: 'forwards' });
+      await img.animate(k.reverse(), { duration: VOL * 0.85, easing: CORBA, fill: 'forwards' }).finished.catch(() => {});
+      desti.style.opacity = '';
+      visor.tancant = false;
+    }
+    vz.hidden = true;
+    vz.getAnimations().forEach((a) => a.cancel());
+    vz.style.animation = '';
+    voraVisor().forEach((el) => { el.style.opacity = ''; });
     $('#visor-media').innerHTML = '';
     document.documentElement.classList.remove('amb-visor');
-    if (visor.torna && visor.torna.isConnected) visor.torna.focus();
+    if (visor.torna && visor.torna.isConnected) visor.torna.focus({ preventScroll: true });
+    $$('.quadre.obert').forEach((q) => { if (!quadreQuiet(q)) tancaQuadre(q); });
   }
   const pas = (d) => { visor.i = (visor.i + d + visor.gal.length) % visor.gal.length; mostra(); };
 
@@ -536,6 +649,24 @@
       return window.scrollTo({ top: desti.classList.contains('hp-seg') ? heroi.final() : 0, behavior: quiet ? 'auto' : 'smooth' });
     }
     if (ev.target.closest('[data-llista]')) return porta($('#nov-cap:not([hidden])') || $('.llista'), { behavior: quiet ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // quadre de fotografies: s'obre en passar-hi el ratolí o amb el teclat; es tanca en sortir-ne
+  document.addEventListener('pointerover', (ev) => {
+    const fig = ev.target.closest && ev.target.closest('.quadre figure');
+    if (fig) obreQuadre(fig);
+  });
+  document.addEventListener('pointerout', (ev) => {
+    const q = ev.target.closest && ev.target.closest('.quadre');
+    if (q && !q.contains(ev.relatedTarget) && $('#visor').hidden && !q.querySelector(':focus-visible')) tancaQuadre(q);
+  });
+  document.addEventListener('focusin', (ev) => {
+    const fig = ev.target.matches && ev.target.matches(':focus-visible') && ev.target.closest('.quadre figure');
+    if (fig) obreQuadre(fig);
+  });
+  document.addEventListener('focusout', (ev) => {
+    const q = ev.target.closest && ev.target.closest('.quadre');
+    if (q && !q.contains(ev.relatedTarget) && $('#visor').hidden && !q.matches(':hover')) tancaQuadre(q);
   });
 
   document.addEventListener('keydown', (ev) => {

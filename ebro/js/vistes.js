@@ -311,9 +311,18 @@
       const e = m.EST[s];
       const sup = m.suports(M, s);
       const total = m.nSuports(M, s);
-      const fotos = m.fotosSuports(M, s);
-      if (fotos.length) galeries['on-' + s] = fotos.map((x) => ({ ...x, tipus: 'imatge', peu: `${x.peu ? `${x.peu} · ` : ''}${m.nomEst(s)}` }));
-      return `<div class="estacio${fotos.length ? ' amb-fotos' : ''}">
+      // una casella per fotografia, suport a suport; el visor les té totes, en el mateix ordre
+      const gal = [];
+      const caselles = [];
+      m.ambFotos(M, s).forEach(({ x, fotos }) => {
+        const nom = `${x.quantitat} ${m.format(x)}`;
+        fotos.forEach((f, k) => {
+          caselles.push({ x, f, i: gal.length, nom, primera: k === 0 });
+          gal.push({ ...f, tipus: 'imatge', peu: [`${nom} · ${x.ubicacio}`, f.peu, m.nomEst(s)].filter(Boolean).join(' · ') });
+        });
+      });
+      if (gal.length) galeries['on-' + s] = gal;
+      return `<div class="estacio${gal.length ? ' amb-fotos' : ''}">
       <div class="estacio-fitxa">
         <p class="etq">${esc(e.comarca)} · ${fmt(e.cota[0])}–${fmt(e.cota[1])} m</p>
         <h3>${esc(e.nom)}</h3>
@@ -323,49 +332,43 @@
       </div>
       <div class="estacio-vista">
         ${e.corbes ? `<img class="estacio-corbes" src="${esc(e.corbes)}" alt="" loading="lazy">` : ''}
-        ${fotos.length
-          ? evidencies(fotos, s)
+        ${caselles.length
+          ? quadre(caselles, s)
           : e.corbes ? `<p class="estacio-peu">${te('on.estacioPeu', { estacio: e.nom })}</p>` : ''}
       </div>
     </div>`;
     }
 
-    /* Les fotografies dels suports d'una estació, senceres i encaixades en un sol bloc. Entre una fila, una
-       de gran amb la resta apilada al costat i dues files, tria la composició amb la proporció (alt/ample) més
-       propera a 0,8, la del requadre de corbes de nivell de les estacions sense fotografies. El bloc no passa
-       de l'alçada d'aquell requadre (estil.css): si hi passaria, les fotografies es retallen una mica pel
-       centre. N'ensenya quatre com a màxim; la quarta porta «+N» i el visor les té totes. */
-    function evidencies(fotos, s) {
-      const MAX = 4;
-      const rs = fotos.slice(0, MAX).map((x) => (x.amplada || 4) / (x.alcada || 3));
-      const suma = (a) => a.reduce((x, y) => x + y, 0);
-      const fr = (v) => `minmax(0,${v.toFixed(4)}fr)`;
-      const mes = fotos.length - MAX;
-      const fig = (i, st = '') => {
-        const x = fotos[i];
-        return `<figure${st ? ` style="${st}"` : ''}><button type="button" data-gal="on-${s}" data-i="${i}" aria-label="${esc(x.alt)}"><img src="${esc(x.src)}" alt="" loading="lazy" width="${x.amplada || ''}" height="${x.alcada || ''}"></button>${
-          i === MAX - 1 && mes > 0 ? `<span class="ev-mes" aria-hidden="true">+${mes}</span>` : ''}${x.peu ? `<figcaption>${esc(x.peu)}</figcaption>` : ''}</figure>`;
-      };
-      const idx = rs.map((_, i) => i);
-      const opcions = [{ alt: 1 / suma(rs), fila: idx }];
-      if (rs.length > 2) {
-        idx.forEach((g) => {
-          const resta = idx.filter((i) => i !== g);
-          opcions.push({ alt: 1 / (rs[g] + 1 / suma(resta.map((i) => 1 / rs[i]))), gran: g, resta });
-        });
+    /* Les fotografies dels suports d'una estació en un quadre: una casella per fotografia. Una sola ocupa tot el
+       quadre. Si n'hi ha diverses, tantes columnes com l'arrel quadrada, arrodonida amunt, i les files repartides
+       sense forats: les primeres files tenen menys fotografies, i per tant més grans. Més de MAX_QUADRE no hi caben
+       bé: hi entra la primera de cada suport i després les altres, i l'última casella diu «+N» (al visor hi són
+       totes). En passar el ratolí per una casella, la seva fila i ella creixen una mica i les altres s'aprimen
+       (js/app.js, obreQuadre). */
+    const MAX_QUADRE = 16;
+    function quadre(totes, s) {
+      let cs = totes;
+      if (totes.length > MAX_QUADRE) {
+        const tria = new Set(totes.filter((c) => c.primera).slice(0, MAX_QUADRE));
+        for (const c of totes) { if (tria.size >= MAX_QUADRE) break; tria.add(c); }
+        cs = totes.filter((c) => tria.has(c));
       }
-      for (let k = 1; k < rs.length; k++) opcions.push({ alt: 1 / suma(rs.slice(0, k)) + 1 / suma(rs.slice(k)), files: [idx.slice(0, k), idx.slice(k)] });
-      const o = opcions.reduce((a, b) => (Math.abs(Math.log(b.alt / 0.8)) < Math.abs(Math.log(a.alt / 0.8)) ? b : a));
-      const ra = `--ra:${(1 / o.alt).toFixed(4)}`;
-      if (o.gran != null) {
-        return `<div class="evidencies" style="${ra};grid-template-columns:${fr(rs[o.gran])} ${fr(1 / suma(o.resta.map((i) => 1 / rs[i])))};grid-template-rows:${o.resta.map((i) => fr(1 / rs[i])).join(' ')}">${
-          fig(o.gran, 'grid-column:1;grid-row:1/-1')}${o.resta.map((i) => fig(i, 'grid-column:2')).join('')}</div>`;
-      }
-      if (o.files) {
-        return `<div class="evidencies" style="${ra};grid-template-rows:${o.files.map((f) => fr(1 / suma(f.map((i) => rs[i])))).join(' ')}">${
-          o.files.map((f) => `<div class="ev-fila" style="grid-template-columns:${f.map((i) => fr(rs[i])).join(' ')}">${f.map((i) => fig(i)).join('')}</div>`).join('')}</div>`;
-      }
-      return `<div class="evidencies" style="${ra};grid-template-columns:${o.fila.map((i) => fr(rs[i])).join(' ')}">${o.fila.map((i) => fig(i)).join('')}</div>`;
+      const resta = totes.length - cs.length;
+      const n = cs.length;
+      const cols = Math.ceil(Math.sqrt(n));
+      const files = Math.ceil(n / cols);
+      const base = Math.floor(n / files), mes = n % files;
+      const perFila = Array.from({ length: files }, (_, k) => base + (k >= files - mes ? 1 : 0));
+      const r = (f) => (f.amplada || 4) / (f.alcada || 3);
+      const ra = n === 1 ? Math.min(1.6, Math.max(0.75, r(cs[0].f))) : Math.min(1.5, Math.max(0.75, cols / files));
+      const fig = (c, darrera) => `<figure><button type="button" data-gal="on-${s}" data-i="${c.i}" aria-label="${esc(`${c.nom}, ${c.x.ubicacio}. ${c.f.alt || ''}`)}"><img src="${esc(c.f.src)}" alt="" loading="lazy" width="${c.f.amplada || ''}" height="${c.f.alcada || ''}"></button>${
+        darrera && resta ? `<span class="q-mes">+${resta}</span>` : ''}<figcaption><b>${esc(c.nom)}</b>${esc(c.x.ubicacio)}</figcaption></figure>`;
+      let h = '', k = 0;
+      perFila.forEach((q) => {
+        h += `<div class="q-fila">${cs.slice(k, k + q).map((c, j) => fig(c, k + j === n - 1)).join('')}</div>`;
+        k += q;
+      });
+      return `<div class="quadre" style="--ra:${ra.toFixed(4)}" data-cols="${cols}" data-files="${files}">${h}</div>`;
     }
 
     /* ---------- 03 · les estacions ---------- */

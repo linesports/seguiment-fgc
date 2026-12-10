@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-09T09:06:42.354Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-10T10:19:36.353Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -152,20 +152,20 @@ window.DADES = {
  ],
  "formats": [
   {
-   "nom": "Pancarta",
-   "plural": "pancartes"
+   "nom": "Lona",
+   "plural": "lones"
   },
   {
-   "nom": "Banderola",
-   "plural": "banderoles"
+   "nom": "Tòtem",
+   "plural": "tòtems"
   },
   {
-   "nom": "Pilona",
-   "plural": "pilones"
+   "nom": "Cartell",
+   "plural": "cartells"
   },
   {
-   "nom": "Respatller de telecadira",
-   "plural": "respatllers de telecadira"
+   "nom": "Vinil",
+   "plural": "vinils"
   }
  ],
  "llocs": [
@@ -944,206 +944,211 @@ window.DADES = {
  ],
  "suports": [
   {
-   "id": "nes-s1",
+   "id": "nes-sup01",
    "estacio": "boi-taull",
-   "format": "Pancarta",
-   "ubicacio": "Base de Boí Taüll",
-   "quantitat": 6,
+   "format": "Lona",
+   "ubicacio": "Zona d’escales de la torre de control",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/boi-senyalistica.webp",
-     "alt": "Gandules i cartell de Nescafé a la terrassa de Boí Taüll",
-     "peu": "Cartell i gandules a la terrassa de la base",
-     "amplada": 1080,
-     "alcada": 1440,
-     "data": "2027-02-07",
+     "src": "recursos/media/nescafe/suports/boi-escales-1.webp",
+     "alt": "Lona de Nescafé a l’escala de la torre de control de Boí Taüll",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/boi-escales-2.webp",
+     "alt": "Detall de la lona de Nescafé de l’escala de la torre de control de Boí Taüll",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/boi-escales-3.webp",
+     "alt": "La lona de Nescafé de Boí Taüll entre la neu acumulada",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-02-08",
      "publica": true
     }
    ]
   },
   {
-   "id": "nes-s2",
-   "estacio": "boi-taull",
-   "format": "Banderola",
-   "ubicacio": "Pla de l’Ermita",
-   "quantitat": 6,
+   "id": "nes-sup02",
+   "estacio": "espot",
+   "format": "Tòtem",
+   "ubicacio": "Caseta del punt de trobada, zona de serveis de cota 2000",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/boi-ambient.webp",
-     "alt": "Terrassa de la base de Boí Taüll amb la banderola i les gandules de Nescafé",
-     "peu": "Banderola i gandules a la base de l’estació",
-     "amplada": 1440,
-     "alcada": 1080,
-     "data": "2027-02-07",
+     "src": "recursos/media/nescafe/suports/espot-totem.webp",
+     "alt": "Cartell de Nescafé a la caseta del punt de trobada d’Espot",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
      "publica": true
     }
    ]
   },
   {
-   "id": "nes-s3",
-   "estacio": "boi-taull",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s4",
-   "estacio": "espot",
-   "format": "Pancarta",
-   "ubicacio": "Base d’Espot",
-   "quantitat": 5,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s5",
-   "estacio": "espot",
-   "format": "Banderola",
-   "ubicacio": "Telecadira Avet",
-   "quantitat": 4,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s6",
-   "estacio": "espot",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s7",
+   "id": "nes-sup03",
    "estacio": "port-aine",
-   "format": "Pancarta",
-   "ubicacio": "Refugi de Port Ainé",
-   "quantitat": 5,
+   "format": "Cartell",
+   "ubicacio": "Edifici de lloguer de material",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/pa-lloguer.webp",
+     "alt": "Cartell de Nescafé a la façana de pedra de l’edifici de lloguer de material de Port Ainé",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "nes-s8",
+   "id": "nes-sup04",
    "estacio": "port-aine",
-   "format": "Banderola",
-   "ubicacio": "Telecadira Pla de la Cot",
-   "quantitat": 4,
+   "format": "Lona",
+   "ubicacio": "Caseta de l’snowpark",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
    "mitjans": []
   },
   {
-   "id": "nes-s9",
-   "estacio": "port-aine",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s10",
+   "id": "nes-sup05",
    "estacio": "la-molina",
-   "format": "Pancarta",
-   "ubicacio": "Arribada de la telecabina Alp 2500",
-   "quantitat": 8,
+   "format": "Lona",
+   "ubicacio": "Façana frontal de l’edifici d’oficines del Telecabina",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/lm-facana-1.webp",
+     "alt": "Lona de Nescafé a la façana de l’edifici d’oficines de La Molina",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 900,
+     "data": "2026-04-23",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/lm-facana-2.webp",
+     "alt": "L’edifici d’oficines de La Molina amb la lona de Nescafé, a contrallum",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1200,
+     "data": "2026-04-20",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "nes-s11",
+   "id": "nes-sup06",
    "estacio": "la-molina",
-   "format": "Banderola",
-   "ubicacio": "Cap de Comella",
-   "quantitat": 6,
+   "format": "Vinil",
+   "ubicacio": "Portes d’accés als remuntadors",
+   "quantitat": 25,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/lm-portes.webp",
+     "alt": "Porta d’accés a un remuntador de La Molina amb el vinil de Nescafé",
+     "peu": "Temporada 2025/26",
+     "amplada": 1204,
+     "alcada": 1600,
+     "data": "2026-04-23",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "nes-s12",
-   "estacio": "la-molina",
-   "format": "Respatller de telecadira",
-   "ubicacio": "Telecadira Torrent Negre",
-   "quantitat": 12,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s13",
-   "estacio": "la-molina",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
-   "inici": "2026-12-05",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s14",
+   "id": "nes-sup07",
    "estacio": "vall-de-nuria",
-   "format": "Pancarta",
-   "ubicacio": "Estació del cremallera",
-   "quantitat": 4,
+   "format": "Vinil",
+   "ubicacio": "Interior de dos vagons del cremallera",
+   "quantitat": 2,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/vdn-cremallera-1.webp",
+     "alt": "Vinil de Nescafé al vidre separador d’un vagó del cremallera de Núria",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/vdn-cremallera-2.webp",
+     "alt": "Interior d’un vagó del cremallera de Núria amb els vinils de Nescafé",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    },
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/vdn-cremallera-3.webp",
+     "alt": "Els vinils de Nescafé als vidres d’un vagó del cremallera de Núria",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    }
+   ]
   },
   {
-   "id": "nes-s15",
-   "estacio": "vall-de-nuria",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
+   "id": "nes-sup08",
+   "estacio": "vallter",
+   "format": "Lona",
+   "ubicacio": "Barana de la zona de pícnic, a l’edifici de serveis",
+   "quantitat": 1,
    "inici": "2026-12-05",
    "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s16",
-   "estacio": "vallter",
-   "format": "Pancarta",
-   "ubicacio": "Base de Vallter",
-   "quantitat": 4,
-   "inici": "2026-12-12",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s17",
-   "estacio": "vallter",
-   "format": "Banderola",
-   "ubicacio": "Arribada de la telecadira",
-   "quantitat": 4,
-   "inici": "2026-12-12",
-   "fi": "",
-   "mitjans": []
-  },
-  {
-   "id": "nes-s18",
-   "estacio": "vallter",
-   "format": "Pilona",
-   "ubicacio": "Accés a pistes",
-   "quantitat": 4,
-   "inici": "2026-12-12",
-   "fi": "",
-   "mitjans": []
+   "mitjans": [
+    {
+     "tipus": "imatge",
+     "src": "recursos/media/nescafe/suports/vallter-barana.webp",
+     "alt": "Lona de Nescafé a l’edifici de serveis de Vallter",
+     "peu": "Temporada 2025/26",
+     "amplada": 1600,
+     "alcada": 1204,
+     "data": "2026-04-23",
+     "publica": true
+    }
+   ]
   }
  ],
  "punts": [
