@@ -246,6 +246,22 @@ a { color: inherit; text-decoration: none; }
 .obert > .bloc-cos > div { visibility: visible; transition-delay: 0s; }
 .bloc-cos .accions { border-top: 1px solid var(--lin); margin-bottom: clamp(28px, 3vw, 52px); }
 .a-lloc { display: block; margin-top: 6px; font-style: normal; color: var(--fg2); }
+/* Activacions com en una agenda (vistes.js, activacio): la data a l'esquerra, l'estació i el títol, i a la dreta
+   fins a quatre xifres (si en són més de dues, en dues files). El text i les fotografies, en obrir-la. */
+.act .a-cap { grid-template-columns: 96px minmax(0, 1fr) auto 22px; align-items: center; }
+.act-quan { display: flex; flex-direction: column; align-self: start; line-height: 1; }
+.act-quan b { font-weight: 300; font-size: clamp(30px, 2.6vw, 40px); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act-quan span { margin-top: 7px; font-size: 13px; color: var(--fg2); white-space: nowrap; }
+.act-t { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.act-on { transition: color .5s; }
+.oberta .act-on { color: var(--acc-t); }
+.act-met { display: grid; grid-auto-flow: column; grid-template-rows: auto; justify-content: end; gap: 14px clamp(22px, 2.2vw, 36px); }
+.act-met:has(> :nth-child(3)) { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
+.act-met > span { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.act-met b { font-weight: 300; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act-met .act-text b { font-size: 16px; letter-spacing: 0; line-height: 1.25; white-space: normal; max-width: 18ch; }
+.act-met small { margin-top: 5px; font-size: 12px; color: var(--fg2); white-space: nowrap; }
+.act .a-dins { padding: 0 46px 38px 120px; }
 
 /* Comunicació: carrusel d'històries (9:16, totes de la mateixa alçada) i xifres a la dreta.
    El carrusel ocupa el que necessita fins a un màxim; les xifres omplen la resta: amb poques
@@ -380,9 +396,9 @@ a { color: inherit; text-decoration: none; }
 .formats b { font-weight: 300; font-size: 22px; color: var(--fg); font-variant-numeric: tabular-nums; }
 /* més de sis formats: es veuen els cinc primers i la resta es desplaça per dins; l'esvaïment de baix
    avisa que n'hi ha més i se'n va en arribar al final */
-.formats.desborda { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lin) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
-.formats.desborda.al-final { -webkit-mask-image: none; mask-image: none; }
-.formats.desborda:focus-visible { outline: 1px solid var(--fg2); outline-offset: 6px; }
+.desborda:is(.formats, .emplacaments) { overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--lin) transparent; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
+.desborda.al-final:is(.formats, .emplacaments) { -webkit-mask-image: none; mask-image: none; }
+.desborda:is(.formats, .emplacaments):focus-visible { outline: 1px solid var(--fg2); outline-offset: 6px; }
 
 .estacio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); align-items: stretch; }
 .estacio h3 { font-weight: 300; font-size: clamp(48px, 6.4vw, 108px); line-height: .92; letter-spacing: -.045em; margin: 14px 0 clamp(28px, 3vw, 44px); }
@@ -409,6 +425,7 @@ a { color: inherit; text-decoration: none; }
 .quadre { --gap: 12px; display: flex; flex-direction: column; gap: var(--gap); width: min(100%, calc(clamp(380px, 40vw, 600px) * var(--ra))); aspect-ratio: var(--ra); margin-left: auto; }
 .q-fila { display: flex; gap: var(--gap); flex: var(--g, 1) 1 0; min-height: 0; transition: flex-grow .55s var(--suau); }
 .q-fila > * { flex: var(--g, 1) 1 0; min-width: 0; transition: flex-grow .55s var(--suau); }
+.quadre.sense-tr .q-fila, .quadre.sense-tr .q-fila > * { transition: none; }
 .quadre figure { position: relative; overflow: hidden; border-radius: 8px; animation: puja 1s var(--suau) both; }
 .quadre figure button, .quadre figure img { border-radius: inherit; }
 .q-fila + .q-fila figure { animation-delay: .12s; }
@@ -483,7 +500,9 @@ a { color: inherit; text-decoration: none; }
 .peu-line { width: min(100%, 520px); height: auto; color: #fff; }
 .peu .etq { margin-bottom: 12px; }
 .peu-nom { font-size: 22px; font-weight: 300; letter-spacing: -.01em; }
-.peu-contacte p:last-child, .peu-notes p:last-child { font-size: 14px; line-height: 1.5; color: var(--fg3); }
+#peu-rol, #peu-correu, .peu-notes p:last-child { font-size: 14px; line-height: 1.5; color: var(--fg3); }
+.peu-contacte a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .3s; }
+.peu-contacte a:hover { color: var(--fg); }
 .peu-legal { grid-column: 1 / -1; font-size: 12px; color: var(--fg2); padding-top: 20px; border-top: 1px solid var(--lin); }
 
 /* ---------- visor ---------- */
@@ -532,6 +551,11 @@ a { color: inherit; text-decoration: none; }
   .a-cap { grid-template-columns: minmax(0, 1fr) auto 22px; row-gap: 6px; }
   .a-tipus { grid-column: 1 / -1; }
   .a-dins { padding: 0 0 26px; }
+  .act .a-cap { grid-template-columns: 72px minmax(0, 1fr) 22px; row-gap: 14px; }
+  .act-met { grid-column: 2; grid-row: 2; justify-content: start; }
+  .act-met > span { align-items: flex-start; text-align: left; }
+  .act .a-mes { grid-column: 3; grid-row: 1; }
+  .act .a-dins { padding: 0 0 26px; }
   .mapa-bloc, .estacio, .peu-graella { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .punt span { display: none; }
   #est { margin-left: 0; }

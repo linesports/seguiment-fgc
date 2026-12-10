@@ -74,8 +74,9 @@
        la quinzena i les xifres. El titular de la quinzena no hi va: surt a sota, a capQuinzena(). */
     function heroi(M, h) {
       const q = Q[M];
-      // «portal»: sota els logotips només hi va una línia, el període (o el que hi escrigui el PM)
-      if (h.tipus === 'portal') return `<p class="hp-quan">${esc(q.veu.titular || q.nom.charAt(0).toUpperCase() + q.nom.slice(1))}</p>`;
+      // «portal»: sota els logotips només hi va el període. El titular de la quinzena no hi surt (checkpoint
+      // del 10/12: a la portada, sempre la data; el que ha passat ja ho expliquen les accions).
+      if (h.tipus === 'portal') return `<p class="hp-quan">${esc(q.nom.charAt(0).toUpperCase() + q.nom.slice(1))}</p>`;
       const fets = m.fets(m.deQuinzena(M));
       const total = m.deQuinzena(M).length;
       const dos = (x) => String(x).padStart(2, '0');
@@ -130,6 +131,46 @@
           <p class="a-quan">${a.quan}${mes}</p>
           ${a.text ? `<p class="a-text">${esc(a.text)}</p>` : ''}
           ${metriques(a)}
+          ${tira(a)}
+        </div></div></div>
+      </li>`;
+    }
+
+    /* Una activació, com en una agenda (checkpoint del 10/12): la data a l'esquerra; l'estació i el títol; a la dreta
+       fins a quatre xifres. En obrir-la, el text i les fotografies (la tira es desplaça per dins si no hi caben).
+       Les xifres són la de l'acció (valor, amb la unitat del tipus) i les del camp opcional metriques; si no n'hi ha
+       cap, la dreta queda buida. Una xifra de metriques pot ser text («Tot el dia»): surt tal com s'ha escrit. */
+    function agenda(a) {
+      const d = a.data, f = a.fins && a.fins !== a.data ? a.fins : '';
+      const MES = N.MES || [];
+      if (!f) return `<b>${N.dia(d)}</b><span>${esc(MES[N.mes(d)])}</span>`;
+      if (N.mes(d) === N.mes(f)) return `<b>${N.dia(d)}–${N.dia(f)}</b><span>${esc(MES[N.mes(d)])}</span>`;
+      return `<b>${N.dia(d)}–${N.dia(f)}</b><span>${esc(MES[N.mes(d)])} – ${esc(MES[N.mes(f)])}</span>`;
+    }
+    function xifresAct(a) {
+      const l = [];
+      if (a.valor) l.push({ v: fmt(a.valor), nom: a.tip.unitat });
+      (Array.isArray(a.metriques) ? a.metriques : []).forEach((x) => {
+        if (!x || x.valor == null || String(x.valor).trim() === '') return;
+        // un número es formata («41.300», «3,5»); un text surt com l'ha escrit el PM
+        const num = typeof x.valor === 'number' && Number.isFinite(x.valor);
+        const v = num ? (Number.isInteger(x.valor) ? fmt(x.valor) : dec(x.valor)) : String(x.valor).trim();
+        l.push({ v, nom: [x.nom, x.unitat].filter(Boolean).join(' · '), text: !num && !/^[\d.,\s%+–-]+$/.test(v) });
+      });
+      return l.slice(0, 4);
+    }
+    function activacio(a, oberta) {
+      const cos = `c-act-${a.id}`;
+      const xs = xifresAct(a);
+      return `<li class="accio act${oberta ? ' oberta' : ''}" id="a-${a.id}" data-a="${a.id}">
+        <h4><button type="button" class="a-cap" aria-expanded="${oberta}" aria-controls="${cos}">
+          <span class="act-quan">${agenda(a)}</span>
+          <span class="act-t"><span class="etq act-on">${esc(a.on)}</span><span class="a-titol">${esc(a.titol)}</span></span>
+          <span class="act-met">${xs.map((x) => `<span${x.text ? ' class="act-text"' : ''}><b>${esc(x.v)}</b>${x.nom ? `<small>${esc(x.nom)}</small>` : ''}</span>`).join('')}</span>
+          <span class="a-mes" aria-hidden="true"></span>
+        </button></h4>
+        <div class="a-cos" id="${cos}"><div><div class="a-dins">
+          ${a.text ? `<p class="a-text">${esc(a.text)}</p>` : ''}
           ${tira(a)}
         </div></div></div>
       </li>`;
@@ -237,7 +278,7 @@
 
     const BLOCS = [['activacio', 'nov.activacions'], ['comunicacio', 'nov.comunicacio']];
     const blocDe = (a) => (a.tip.bloc === 'comunicacio' || a.tip.bloc === 'activacio' ? a.tip.bloc : a.comuna ? 'comunicacio' : 'activacio');
-    function blocs(M, obertes, oberts) {
+    function blocs(M, obertes, oberts, tancades) {
       const l = m.deQuinzena(M);
       const amaga = Array.isArray(Q[M].amaga) ? Q[M].amaga : [];
       const unics = (x) => [...new Set(x)];
@@ -247,27 +288,28 @@
         if (!acc.length) return '';
         const obert = oberts.has(k);
         const on = k === 'activacio' ? [...ORDRE.filter((e) => acc.some((a) => a.estacions.includes(e))).map(m.nomEst), ...unics(acc.filter((a) => !a.estacions.length).map((a) => a.on))] : unics(acc.map((a) => a.tip.nom));
-        const perTipus = new Map();
-        acc.forEach((a) => { if (a.valor) perTipus.set(a.tip.id, { v: ((perTipus.get(a.tip.id) || {}).v || 0) + a.valor, u: a.tip.unitat }); });
-        // Comunicació: només el canal i quantes publicacions; les xifres de les accions no hi van
+        // A la capçalera, sense sumatoris (checkpoint del 10/12): cada activació ja diu les seves xifres.
+        // Comunicació compta històries (les captures), no publicacions.
         const com = k === 'comunicacio';
-        const xifres = com ? [] : [...perTipus.values()].sort((a, b) => b.v - a.v).slice(0, 2);
-        const resum = com ? `<b>${esc(m.quants(acc.length, 'publicacio'))}</b>${te('nov.comCanal')}` : `<b>${esc(m.quants(acc.length, 'accio'))}</b>${esc(on.join(' · '))}`;
+        const nH = acc.reduce((x, a) => x + a.mitjans.length, 0);
+        const resum = com ? `<b>${esc(m.quants(nH, 'historia'))}</b>${te('nov.comCanal')}` : `<b>${esc(m.quants(acc.length, 'accio'))}</b>${esc(on.join(' · '))}`;
+        // Una sola activació surt oberta (si no l'han tancat); amb més d'una, totes tancades.
+        const sola = acc.length === 1;
+        const oberta = (a) => obertes.has(a.id) || (sola && !(tancades && tancades.has(a.id)));
         return `<section class="bloc-acc${obert ? ' obert' : ''}" data-bloc="${k}">
         <h3 class="bloc-h"><button type="button" class="bloc-cap" aria-expanded="${obert}" aria-controls="b-${k}">
           <span class="bloc-nom">${te(clau)}</span>
           <span class="bloc-resum">${resum}</span>
-          <span class="bloc-xifres">${xifres.map((x) => `<span><b>${fmt(x.v)}</b> ${esc(x.u)}</span>`).join('')}</span>
           <span class="bloc-mes" aria-hidden="true"></span>
         </button></h3>
-        <div class="bloc-cos" id="b-${k}"><div>${com ? histories(M, acc) : `<ol class="accions">${acc.map((a) => accio(a, k, obertes.has(a.id), false, true)).join('')}</ol>`}</div></div>
+        <div class="bloc-cos" id="b-${k}"><div>${com ? histories(M, acc) : `<ol class="accions">${acc.map((a) => activacio(a, oberta(a))).join('')}</ol>`}</div></div>
       </section>`;
       }).join('');
       return h ? `<div class="blocs">${h}</div>` : '';
     }
 
-    function novetats(M, obertes, cfg, oberts) {
-      if (cfg && cfg.blocs && m.deQuinzena(M).length) return blocs(M, obertes, oberts || new Set());
+    function novetats(M, obertes, cfg, oberts, tancades) {
+      if (cfg && cfg.blocs && m.deQuinzena(M).length) return blocs(M, obertes, oberts || new Set(), tancades);
       const { grups, sense, total } = m.grups(M);
       if (!total) return `<p class="veu buit">${te('nov.buit', { suports: m.quants(m.nSuports(M, 'totes'), 'suport') })}</p>`;
       const vistes = new Set();
@@ -381,7 +423,7 @@
       const hi = (c) => camps.includes(c);
       const v = (x, f = (y) => y) => (x == null ? '—' : f(x));
       const de = (total) => (total == null ? '' : `<small>${te('est.de', { total: dec(total) })}</small>`);
-      const q = `<small>${te('est.subQuinzena')}</small>`;
+      const q = `<small>${te('est.subQuinzena', { periode: Q[M].curt })}</small>`;
       const d = `<small>${te('est.subDia', { data: m.curta(Q[M].fi) })}</small>`;
       return `<table class="taula">
         <thead><tr><th>${te('est.colEstacio')}</th>
@@ -413,8 +455,8 @@
       const mesVisites = Math.max(1, ...files.map((e) => e.visites || 0));
       const pc = (x) => `${Math.round(x * 100)} %`;
       const FILES = [
-        ['visites', te('est.colVisites'), te('est.subQuinzena'), (e) => e.visites == null ? null : { v: fmt(e.visites), p: e.visites / mesVisites, de: '', mes: totalVisites ? `${pc(e.visites / totalVisites)} de les visites` : '' }],
-        ['dies', te('est.colDies'), te('est.subQuinzena'), (e) => e.dies == null ? null : { v: fmt(e.dies), p: diesQ ? e.dies / diesQ : 0, de: diesQ ? `de ${diesQ}` : '', mes: '' }],
+        ['visites', te('est.colVisites'), te('est.subQuinzena', { periode: q.curt }), (e) => e.visites == null ? null : { v: fmt(e.visites), p: e.visites / mesVisites, de: '', mes: totalVisites ? `${pc(e.visites / totalVisites)} de les visites` : '' }],
+        ['dies', te('est.colDies'), te('est.subQuinzena', { periode: q.curt }), (e) => e.dies == null ? null : { v: fmt(e.dies), p: diesQ ? e.dies / diesQ : 0, de: diesQ ? `de ${diesQ}` : '', mes: '' }],
         ['km', te('est.colKm'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.km == null ? null : { v: dec(e.km), p: e.kmTotal ? e.km / e.kmTotal : 0, de: e.kmTotal ? `de ${dec(e.kmTotal)}` : '', mes: e.kmTotal ? `${pc(e.km / e.kmTotal)} del domini` : '' }],
         ['pistes', te('est.colPistes'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.pistes == null ? null : { v: fmt(e.pistes), p: e.pistesTotal ? e.pistes / e.pistesTotal : 0, de: e.pistesTotal ? `de ${e.pistesTotal}` : '', mes: '' }],
       ].filter(([c]) => camps.includes(c));

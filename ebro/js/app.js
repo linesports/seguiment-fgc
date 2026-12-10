@@ -15,6 +15,7 @@
     M: 0,
     on: 'totes', // estació triada a «On es veu la marca»
     obertes: new Set(), // accions desplegades
+    tancades: new Set(), // accions que surten obertes de sèrie (una activació sola) i que s'han tancat
     blocs: new Set(), // desplegables d'activacions i comunicació oberts
     publicada: null,
   };
@@ -23,7 +24,7 @@
   const disseny = () => (window.HERO && m ? window.HERO.de(m.D.marca.id) : null);
 
   const PINTA = {
-    nov: () => v.novetats(estat.M, estat.obertes, disseny(), estat.blocs),
+    nov: () => v.novetats(estat.M, estat.obertes, disseny(), estat.blocs, estat.tancades),
     on: () => v.presencia(estat.M, estat.on),
     est: () => v.estacions(estat.M, disseny()),
   };
@@ -69,7 +70,7 @@
     m = window.creaModel(D);
     v = window.creaVistes(m);
     estat.M = m.M;
-    if (estat.publicada !== D.publicada) estat.obertes.clear();
+    if (estat.publicada !== D.publicada) { estat.obertes.clear(); estat.tancades.clear(); }
     estat.publicada = D.publicada;
     if (m.unica) estat.on = m.ORDRE[0];
     else if (estat.on !== 'totes' && !m.ORDRE.includes(estat.on)) estat.on = 'totes';
@@ -131,8 +132,13 @@
     });
     $('#nom-marca').textContent = logo.sobreFosc || logo.sobreClar ? '' : D.marca.nom;
     $('#signatura').setAttribute('aria-label', `${D.marca.nom}, un seguiment de LINE`);
-    $('#peu-nom').textContent = (D.marca.contacte || {}).nom || '';
-    $('#peu-rol').textContent = (D.marca.contacte || {}).rol || '';
+    // El contacte (marca.contacte: nom, rol i, opcional, correu). Amb correu, el nom l'obre (checkpoint del 10/12).
+    const ct = D.marca.contacte || {};
+    const correu = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(String(ct.correu || '').trim()) ? String(ct.correu).trim() : '';
+    $('#peu-nom').innerHTML = correu ? `<a href="mailto:${esc(correu)}">${esc(ct.nom || correu)}</a>` : esc(ct.nom || '');
+    $('#peu-rol').textContent = ct.rol || '';
+    $('#peu-correu').hidden = !correu;
+    $('#peu-correu').innerHTML = correu ? `<a href="mailto:${esc(correu)}">${esc(correu)}</a>` : '';
     $('#mostra').hidden = !D.mostra;
   }
 
@@ -156,17 +162,19 @@
      sis files (n'hi ha amb onze), se'n veuen cinc, com a les que en tenen cinc, i la resta es llegeix desplaçant-la
      per dins. Un esvaïment a baix avisa que n'hi ha més i desapareix en arribar al final. En una sola
      columna (pantalla estreta) es veu sencera. */
+  /* El mateix per a la llista de suports de la fitxa d'una estació (checkpoint del 10/12: a EBRO La Molina en
+     surten vint i la pàgina s'allargava massa): se'n veuen set i la resta es desplaça per dins. */
   const FORMATS_VISIBLES = 5;
-  function formatsVisibles() {
-    const ul = $('#on .mapa-resum .formats');
+  const EMPLACAMENTS_VISIBLES = 7;
+  function retalla(ul, visibles) {
     if (!ul) return;
     ul.style.maxHeight = '';
     ul.classList.remove('desborda', 'al-final');
     ul.removeAttribute('tabindex');
     ul.onscroll = null;
     const files = ul.children;
-    if (files.length <= FORMATS_VISIBLES + 1 || matchMedia('(max-width: 900px)').matches) return;
-    const alt = files[FORMATS_VISIBLES - 1].getBoundingClientRect().bottom - ul.getBoundingClientRect().top;
+    if (files.length <= visibles + 1 || matchMedia('(max-width: 900px)').matches) return;
+    const alt = files[visibles - 1].getBoundingClientRect().bottom - ul.getBoundingClientRect().top;
     if (!(alt > 0)) return;
     ul.style.maxHeight = `${Math.ceil(alt)}px`;
     ul.classList.add('desborda');
@@ -174,6 +182,10 @@
     const final = () => ul.classList.toggle('al-final', ul.scrollTop + ul.clientHeight >= ul.scrollHeight - 2);
     ul.onscroll = final;
     final();
+  }
+  function formatsVisibles() {
+    retalla($('#on .mapa-resum .formats'), FORMATS_VISIBLES);
+    retalla($('#on .estacio-fitxa .emplacaments'), EMPLACAMENTS_VISIBLES);
   }
 
   /* L'entrada: la de la marca si en té (js/hero.js), que es munta una sola vegada i només se'n
@@ -228,9 +240,17 @@
   }
 
   /* ---------- accions que es despleguen ---------- */
+  /* Només una d'oberta a cada llista (checkpoint del 10/12): en obrir-ne una, es tanca la que hi hagués. */
   function obreAccio(id, obre) {
-    if (obre) estat.obertes.add(id); else estat.obertes.delete(id);
-    $$('.accio').filter((li) => li.dataset.a === id).forEach((li) => {
+    if (obre) { estat.obertes.add(id); estat.tancades.delete(id); } else { estat.obertes.delete(id); estat.tancades.add(id); }
+    const lis = $$('.accio').filter((li) => li.dataset.a === id);
+    if (obre) {
+      lis.forEach((li) => {
+        const ol = li.closest('.accions');
+        if (ol) $$('.accio.oberta', ol).forEach((x) => { if (x.dataset.a !== id) obreAccio(x.dataset.a, false); });
+      });
+    }
+    lis.forEach((li) => {
       li.classList.toggle('oberta', obre);
       $('.a-cap', li).setAttribute('aria-expanded', obre);
     });
@@ -491,7 +511,15 @@
     const figs = $$('figure', q);
     const i = figs.indexOf(fig);
     if (figs.length < 2 || q.dataset.actiu === String(i)) return;
-    if (!q.dataset.actiu) { posaQuadre(q, -1); q.getBoundingClientRect(); } // primer, els pesos iguals a la mateixa escala
+    // El primer cop, els pesos passen de 1 (CSS) a píxels: aquest canvi d'escala s'ha de fer sense transició,
+    // perquè si no s'anima de 1 a ~300 i gairebé tot el moviment cau al primer instant (anava «de tirón»).
+    if (!q.dataset.actiu && !q.dataset.escala) {
+      q.classList.add('sense-tr');
+      posaQuadre(q, -1);
+      q.getBoundingClientRect();
+      q.classList.remove('sense-tr');
+      q.dataset.escala = '1';
+    }
     q.dataset.actiu = i;
     q.classList.add('obert');
     figs.forEach((x, k) => x.classList.toggle('actiu', k === i));

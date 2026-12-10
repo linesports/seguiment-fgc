@@ -41,7 +41,7 @@
      Entre claus, les dades que la web hi posa: {marca}, {data}, {estacio}… */
   const TEXTOS = [
     ['Capçalera', 'pagina.titol', 'Títol de la pestanya del navegador', '{marca} a les estacions d’FGC · {data}'],
-    ['Capçalera', 'nav.novetats', 'Menú · apartat 01', 'Quinzena'],
+    ['Capçalera', 'nav.novetats', 'Menú · apartat de les accions', 'Continguts'],
     ['Capçalera', 'nav.presencia', 'Menú · apartat 02', 'On es veu'],
     ['Capçalera', 'nav.estacions', 'Menú · apartat 03', 'Estacions'],
     ['Capçalera', 'barra.actualitzat', 'Data d’actualització', 'Actualitzat el {data}'],
@@ -80,7 +80,7 @@
     ['03 · Les estacions', 'est.colVisites', 'Taula · visites', 'Visites'],
     ['03 · Les estacions', 'est.colKm', 'Taula · km oberts', 'Km oberts'],
     ['03 · Les estacions', 'est.colPistes', 'Taula · pistes', 'Pistes'],
-    ['03 · Les estacions', 'est.subQuinzena', 'Taula · «quinzena» (sota dies oberts i visites)', 'quinzena'],
+    ['03 · Les estacions', 'est.subQuinzena', 'Taula · el període (sota dies oberts i visites)', '{periode}'],
     ['03 · Les estacions', 'est.subDia', 'Taula · el dia (sota km i pistes)', 'el {data}'],
     ['03 · Les estacions', 'est.de', 'Taula · «de» (3,5 de 45)', 'de {total}'],
 
