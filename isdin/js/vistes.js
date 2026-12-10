@@ -215,6 +215,8 @@
        per publicació i en ordre de data, i a la dreta les xifres, que surten de les accions (cap total a mà).
        El carrusel només ocupa l'amplada que necessita: amb dues històries, les xifres omplen la resta de
        la fila; amb quinze, el carrusel arriba al seu màxim i les xifres s'apilen en una columna. */
+    /* El dia d'una història: el de la captura (mitjà.data, opcional) o, si no en té, el de la publicació. */
+    const diaDe = (x, a) => (N.esData(x.data) ? x.data : a.data);
     function histories(M, acc) {
       const amb = acc.filter((a) => a.mitjans.length);
       if (!amb.length) return '';
@@ -222,11 +224,11 @@
       galeries[gal] = [];
       const grups = amb.map((a) => {
         const cards = a.mitjans.map((x) => {
-          const i = galeries[gal].push({ ...x, peu: `${a.titol} · ${a.quan}` }) - 1;
+          const i = galeries[gal].push({ ...x, alt: x.alt || `${a.titol} · ${m.curta(diaDe(x, a))}`, peu: `${a.titol} · ${m.curta(diaDe(x, a))}` }) - 1;
           const src = x.tipus === 'video' ? x.poster : x.src;
-          return `<button type="button" class="com-h${x.tipus === 'video' ? ' es-video' : ''}" data-gal="${gal}" data-i="${i}" style="--r:${((x.amplada || 9) / (x.alcada || 16)).toFixed(3)}" aria-label="${esc(x.alt)}"><img src="${esc(src)}" alt="" loading="lazy" width="${x.amplada || ''}" height="${x.alcada || ''}">${x.tipus === 'video' ? '<span class="play" aria-hidden="true"></span>' : ''}</button>`;
+          return `<button type="button" class="com-h${x.tipus === 'video' ? ' es-video' : ''}" data-gal="${gal}" data-i="${i}" data-dia="${esc(diaDe(x, a))}" style="--r:${((x.amplada || 9) / (x.alcada || 16)).toFixed(3)}" aria-label="${esc(x.alt || `${a.titol} · ${m.curta(diaDe(x, a))}`)}"><img src="${esc(src)}" alt="" loading="lazy" width="${x.amplada || ''}" height="${x.alcada || ''}">${x.tipus === 'video' ? '<span class="play" aria-hidden="true"></span>' : ''}</button>`;
         }).join('');
-        return `<div class="com-grup" data-dia="${esc(a.data)}"><p class="com-grup-cap"><span>${esc(m.curta(a.data))}</span> ${esc(a.titol)}</p><div class="com-cards">${cards}</div></div>`;
+        return `<div class="com-grup" data-a="${esc(a.id)}" data-dia="${esc(a.data)}"><p class="com-grup-cap"><span>${esc(m.curta(a.data))}</span> ${esc(a.titol)}</p><div class="com-cards">${cards}</div></div>`;
       }).join('');
       const nH = galeries[gal].length;
       return `<div class="com" style="--nh:${nH}">
@@ -246,17 +248,21 @@
     }
 
     /* Els dies de la quinzena que hi ha a les dades (Q[M].inici – fi), en setmanes de dilluns a diumenge.
-       Un dia amb històries s'encén i porta un punt per història (fins a cinc; més, en xifra). En clicar-lo,
-       el carrusel va a la primera història d'aquell dia. */
+       Un dia amb històries s'encén i porta un punt per història (fins a cinc; més, en xifra). El dia és el
+       de cada captura (o el de la publicació, si la captura no en porta). En clicar-lo, el carrusel va a la
+       primera història d'aquell dia. */
     function minicalendari(M, amb) {
       const q = Q[M];
       if (!N.esData(q.inici) || !N.esData(q.fi)) return '';
       const perDia = new Map();
-      amb.forEach((a) => {
-        const d = perDia.get(a.data) || { n: 0, titols: [] };
-        d.n += a.mitjans.length; d.titols.push(a.titol);
-        perDia.set(a.data, d);
-      });
+      // un punt per captura, el dia de la captura: sis captures són sis punts, encara que siguin d'una sola publicació
+      amb.forEach((a) => a.mitjans.forEach((x) => {
+        const dia = diaDe(x, a);
+        const d = perDia.get(dia) || { n: 0, titols: [] };
+        d.n += 1;
+        if (!d.titols.includes(a.titol)) d.titols.push(a.titol);
+        perDia.set(dia, d);
+      }));
       const dies = [];
       for (let t = Date.parse(q.inici + 'T12:00:00Z'); t <= Date.parse(q.fi + 'T12:00:00Z'); t += 864e5) dies.push(new Date(t).toISOString().slice(0, 10));
       if (dies.length > 62) return '';

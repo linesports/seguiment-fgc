@@ -647,9 +647,12 @@
     if (cd) {
       const c = cd.closest('.com');
       const p = $('.com-pista', c);
-      const g = $(`.com-grup[data-dia="${cd.dataset.comDia}"]`, p);
-      if (g) p.scrollTo({ left: g.offsetLeft - p.offsetLeft, behavior: quiet ? 'auto' : 'smooth' });
-      $$('.com-grup', p).forEach((x) => x.classList.toggle('marcat', x.dataset.dia === cd.dataset.comDia));
+      // el dia és el de cada captura: es va a la primera història d'aquell dia i se'n marca el grup
+      const h1 = $(`.com-h[data-dia="${cd.dataset.comDia}"]`, p);
+      const g = h1 ? h1.closest('.com-grup') : $(`.com-grup[data-dia="${cd.dataset.comDia}"]`, p);
+      const on = h1 || g;
+      if (on) p.scrollTo({ left: (h1 ? on.getBoundingClientRect().left - p.getBoundingClientRect().left + p.scrollLeft : on.offsetLeft - p.offsetLeft), behavior: quiet ? 'auto' : 'smooth' });
+      $$('.com-grup', p).forEach((x) => x.classList.toggle('marcat', x === g));
       return;
     }
     const cp = ev.target.closest('[data-com]');
@@ -724,7 +727,8 @@
     const ob = $('#obertura');
     // el titular i l'entradeta són a la portada de sèrie o, si la marca té entrada pròpia, a sota (#nov-cap)
     const titular = $('.hp-quan') || document.getElementById('t-novetats');
-    if (msg.part === 'titular') return titular || ob;
+    if (msg.part === 'titular' || msg.part === 'periode') return titular || ob;
+    if (/^bloc-/.test(msg.part || '')) return $(`.bloc-acc[data-bloc="${msg.part.slice(5)}"]`) || $('.blocs') || $('.llista');
     if (msg.part === 'text') return $('.ob-veu, .nov-veu') || titular || ob;
     if (msg.part === 'foto') return $('.ob-foto', ob) || ob;
     if (msg.part === 'xifres') return $('.fets', ob) || ob;
@@ -738,12 +742,14 @@
   }
   /** Cap a on porta l'editor un clic a la web: la pantalla i el camp on es canvia allò. */
   function onSedita(t) {
-    const a = t.closest('.accio[data-a]');
+    const a = t.closest('.accio[data-a], .com-grup[data-a]');
     if (a) return { p: 'quinzena', camp: 'a-' + a.dataset.a, accio: a.dataset.a };
-    if (t.closest('.bloc-cap')) return { p: 'quinzena', camp: 'apartats' };
+    const bc = t.closest('.bloc-acc[data-bloc]');
+    if (bc) return { p: 'quinzena', camp: 'bloc-' + bc.dataset.bloc };
     const g = t.closest('.grup[data-grup]');
     if (g) return { p: 'quinzena', camp: 'g-' + g.dataset.grup };
-    if (t.closest('.hp-quan')) return { p: 'quinzena', camp: 'titular' };
+    // a l'entrada de marca hi ha el període: es canvia a dalt de tot de l'editor
+    if (t.closest('.hp-quan')) return { p: 'quinzena', camp: 'periode' };
     if (t.closest('#t-novetats') && !$('.hp-quan')) return { p: 'quinzena', camp: 'titular' };
     if (t.closest('.ob-veu, .nov-veu')) return { p: 'quinzena', camp: 'text' };
     if (t.closest('#nov-cap')) return { p: 'quinzena', camp: 'portada' };
@@ -754,7 +760,7 @@
       const k = b ? b.dataset.v || b.dataset.tria : estat.on;
       return { p: 'marca', k: m.ORDRE.includes(k) ? k : undefined };
     }
-    if (t.closest('#estacions')) return { p: 'estacions', q: m.Q[estat.M] && m.Q[estat.M].id };
+    if (t.closest('#estacions')) return { p: 'quinzena', camp: 'estacions-q' };
     return null;
   }
 

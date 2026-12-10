@@ -211,6 +211,7 @@
       cal(a.valor == null || (esNum(a.valor) && a.valor >= 0), `«${net(a.titol) || a.id}»: la xifra no és un número.`);
       cal(Array.isArray(a.estacions), `«${net(a.titol) || a.id}»: falta la llista d’estacions.`);
       cal(a.mitjans == null || Array.isArray(a.mitjans), `«${net(a.titol) || a.id}»: les fotografies no tenen el format esperat.`);
+      cal(a.metriques == null || Array.isArray(a.metriques), `«${net(a.titol) || a.id}»: les xifres lliures no tenen el format esperat.`);
     }
     for (const s of doc.suports) if (obj(s)) cal(s.quantitat == null || (esNum(s.quantitat) && s.quantitat >= 0), `Suport ${s.id}: la quantitat no és un número.`);
     return e;
@@ -243,10 +244,8 @@
     if (!esData(q.inici) || !esData(q.fi)) return it;
     const nomQ = nomQuinzena(q);
 
-    // la veu de la quinzena
+    // la veu de la quinzena (des del checkpoint del 10/12 la portada ensenya sempre el període: no hi ha titular per revisar)
     const veu = (doc.quinzenes || {})[q.id] || {};
-    // El titular és opcional: sense, la web hi posa el període.
-    if (!net(veu.titular)) add('nota', `No has escrit cap titular: la web hi posarà «${textos({ marca: doc.marca, textos: doc.textos })('nov.titularBuit', { quinzena: nomQ })}».`, { p: 'quinzena', camp: 'titular' });
 
     // tipus i files
     const tipus = new Map(doc.tipus.map((t) => [t.id, t]));
@@ -276,8 +275,19 @@
       for (const k of a.estacions || []) if (!doc.marca.estacions.includes(k)) add('bloqueja', `${nom} és en una estació que la marca no patrocina.`, ves);
       if (!net(a.titol)) add('bloqueja', `Una acció del ${curta(a.data)} no té títol.`, ves);
       if (!tipus.has(a.tipus)) add('bloqueja', `${nom} no té tipus d’acció.`, ves);
-      for (const m of a.mitjans || []) mitja(m, nom, ves);
-      if (!(a.valor > 0)) add('avisa', `${nom} (${curta(a.data)}) no té xifra${tipus.has(a.tipus) ? ` de ${tipus.get(a.tipus).unitat}` : ''}.`, ves);
+      // les captures de comunicació no demanen text alternatiu: la web hi posa el títol i el dia
+      const esCom = (tipus.get(a.tipus) || {}).bloc === 'comunicacio';
+      for (const m of a.mitjans || []) if (!esCom || m.tipus === 'video') mitja(m, nom, ves);
+      // la data de cada captura posa el punt al calendari de comunicació: fora del període no en posa
+      const fora = (a.mitjans || []).filter((m) => m.publica !== false && esData(m.data) && (m.data < q.inici || m.data > q.fi)).length;
+      if (fora) add('avisa', `${nom} té ${fora === 1 ? 'una captura' : `${fora} captures`} amb data fora del període: compta${fora === 1 ? '' : 'en'} com a història, però no surt${fora === 1 ? '' : 'en'} al calendari.`, ves);
+      // Una publicació de comunicació es compta per captures (històries): no li cal xifra. Una activació
+      // n'ha de tenir alguna, la principal o una de les lliures (metriques).
+      const tip = tipus.get(a.tipus);
+      const lliures = (Array.isArray(a.metriques) ? a.metriques : []).some((x) => x && x.valor != null && String(x.valor).trim() !== '');
+      if (tip && tip.bloc === 'comunicacio') {
+        if (!(a.mitjans || []).some((m) => m.publica !== false)) add('nota', `${nom} (${curta(a.data)}) no té cap captura: no surt a «Comunicació».`, ves);
+      } else if (!(a.valor > 0) && !lliures) add('avisa', `${nom} (${curta(a.data)}) no té cap xifra.`, ves);
       deLaQuinzena.push(a);
       if ((a.mitjans || []).some((m) => m.publica !== false && m.tipus === 'imatge')) ambFoto = true;
     }
@@ -326,6 +336,9 @@
       const e = comu.estacions[k];
       const p = periode(k);
       const ves = { p: 'estacions', q: q.id, k };
+      // l'acumulat de visites d'FGC (opcional) no pot baixar d'un tall a l'altre
+      const pa = M > 0 ? ((comu.estacions[k].periodes || {})[Q[M - 1].id] || {}).acumulat : 0;
+      if (esNum(p.acumulat) && esNum(pa) && p.acumulat < pa) add('avisa', `${e.nom}: l’acumulat de visites és menor que el del tall anterior.`, { p: 'quinzena', camp: `acumulat-${k}` });
       if (esNum(p.diesOberts) && p.diesOberts > diesEntre(q.inici, q.fi) + 1) add('avisa', `${e.nom}: més dies oberts que dies té la quinzena.`, ves);
       if (e.domini && esNum(p.km) && p.km > e.domini.km) add('avisa', `${e.nom}: més km oberts que km té l’estació.`, ves);
       if (e.domini && esNum(p.pistes) && p.pistes > e.domini.pistes) add('avisa', `${e.nom}: més pistes obertes que pistes té l’estació.`, ves);
@@ -403,6 +416,7 @@
       if (a.tipus !== b.tipus) parts.push('el tipus');
       if (!igual([a.estacions, !!a.totes, a.lloc || ''], [b.estacions, !!b.totes, b.lloc || ''])) parts.push('les estacions');
       if (!igual(a.mitjans || [], b.mitjans || [])) parts.push('les fotografies');
+      if (!igual(a.metriques || [], b.metriques || [])) parts.push('les xifres lliures');
       if (parts.length) f.push(`Has canviat ${llista(parts)} de ${nomA(b)}.`);
     }
     // suports i punts
@@ -428,8 +442,10 @@
         const a = ((A.estacions[k] || {}).periodes || {})[q.id];
         const b = (B.estacions[k].periodes || {})[q.id];
         if (!a || !b || igual(a, b)) continue;
-        const parts = CAMPS_ESTACIO.filter(([c]) => a[c] !== b[c]).map(([c, n]) => `${n}, de ${dec(a[c] == null ? '—' : c === 'visites' ? fmt(a[c]) : a[c])} a ${dec(b[c] == null ? '—' : c === 'visites' ? fmt(b[c]) : b[c])}`);
-        f.push(`Has canviat les dades ${deNom(nomEst(k))} de la quinzena ${nomQuinzena(q)}: ${parts.join('; ')}.`);
+        const parts = CAMPS_ESTACIO.filter(([c]) => a[c] !== b[c]).map(([c, n]) => { const v = (x) => (x == null ? '—' : c === 'visites' ? fmt(x) : dec(x)); return `${n}, de ${v(a[c])} a ${v(b[c])}`; });
+        // l'acumulat de visites (opcional) no surt a la web: si només canvia això, n'hi ha prou de dir-ho
+        if (a.acumulat !== b.acumulat) parts.push(`acumulat de visites d’FGC, de ${a.acumulat == null ? '—' : fmt(a.acumulat)} a ${b.acumulat == null ? '—' : fmt(b.acumulat)}`);
+        if (parts.length) f.push(`Has canviat les dades ${deNom(nomEst(k))} de la quinzena ${nomQuinzena(q)}: ${parts.join('; ')}.`);
       }
     }
     if (nouP.length) f.push(`Has entrat les dades d’estació de la quinzena ${llista(nouP)}.`);
