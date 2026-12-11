@@ -1,3 +1,16 @@
 {
- "marcaPrincipal": "ebro"
+ "marcaPrincipal": "ebro",
+ "github": {
+  "propietari": "linesports",
+  "repo": "seguiment-fgc",
+  "carpeta": "ebro",
+  "branca": "main",
+  "esborranys": "esborranys",
+  "marques": [
+   "ebro",
+   "isdin",
+   "nescafe"
+  ],
+  "adreca": "https://linesports.github.io/seguiment-fgc/ebro/"
+ }
 }

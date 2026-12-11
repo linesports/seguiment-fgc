@@ -12,7 +12,7 @@
   const esHeic = (f) => /hei[cf]/i.test(f.type || '') || /\.hei[cf]$/i.test(f.name || '');
   const esVideo = (f) => /^video\//.test(f.type || '') || /\.(mov|mp4)$/i.test(f.name || '');
   // a la demostració, les fotografies pujades viuen dins del navegador (data:): no van a la carpeta de l'editor
-  const url = (src) => (!src ? '' : /^(data|blob):/.test(src) ? src : `../${src}`);
+  const url = (src) => (!src ? '' : /^(data|blob):/.test(src) ? src : (ED.media && ED.media.get(src)) || `../${src}`);
 
   async function llegeix(blob) {
     try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch { /* es prova amb <img> */ }

@@ -85,7 +85,7 @@
     brut = true;
     estatDesat('Desant l’esborrany…');
     clearTimeout(rDesat);
-    rDesat = setTimeout(desa, 800);
+    rDesat = setTimeout(desa, ED.esperaDesat || 800);
   }
   async function desa() {
     if (desant) return programaDesat();
@@ -182,6 +182,8 @@
     envia(desti) {
       let dades;
       try { dades = ED.D(); } catch (e) { return; }
+      // fotografies que encara no són a la web (s'acaben de pujar): la vista prèvia les ensenya des del navegador
+      if (ED.media && ED.media.size) dades = JSON.parse(JSON.stringify(dades), (k, v) => (typeof v === 'string' && ED.media.has(v) ? ED.media.get(v) : v));
       const q = ED.q();
       $('#vista-quinzena').textContent = q && N.esData(q.inici) && N.esData(q.fi) ? `quinzena ${N.nomQuinzena(q)}` : '';
       for (const w of desti ? [desti] : this.destins()) w.postMessage({ tipus: 'quadern:dades', dades }, location.origin);

@@ -1,3 +1,16 @@
 {
- "marcaPrincipal": "nescafe"
+ "marcaPrincipal": "nescafe",
+ "github": {
+  "propietari": "linesports",
+  "repo": "seguiment-fgc",
+  "carpeta": "nescafe",
+  "branca": "main",
+  "esborranys": "esborranys",
+  "marques": [
+   "ebro",
+   "isdin",
+   "nescafe"
+  ],
+  "adreca": "https://linesports.github.io/seguiment-fgc/nescafe/"
+ }
 }

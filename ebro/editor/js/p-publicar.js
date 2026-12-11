@@ -46,7 +46,7 @@
       ED.posa({ publicat: x.publicat, versions: x.versions });
       ED.sel.acabaDePublicar = { falten: x.falten || [] };
       ED.despresDePublicar();
-      avisa('Publicat. La web del client ja ensenya aquesta versió.');
+      avisa(x.avis || 'Publicat. La web del client ja ensenya aquesta versió.');
     } catch (e) {
       avisa(`No s’ha publicat: ${e.message}${e.dades && e.dades.bloqueja ? ` ${e.dades.bloqueja[0]}` : ''}`, true);
     }
@@ -69,7 +69,7 @@
       ED.posa({ publicat: x.publicat, versions: x.versions });
       if (x.esborrany) { ED.posa({ comu: x.esborrany.comu, doc: x.esborrany.doc }); ED.reinicia(); ED.vista.envia(); } else ED.despresDePublicar();
       ED.sel.acabaDePublicar = null;
-      avisa(`El client torna a veure la versió del ${quan(v.quan)}.`);
+      avisa(`El client torna a veure la versió del ${quan(v.quan)}.${x.avis ? ` ${x.avis}` : ''}`);
     } catch (e) {
       avisa(`No s’ha pogut tornar a la versió: ${e.message}`, true);
     }
@@ -144,9 +144,10 @@
     const fet = ED.sel.acabaDePublicar;
     arrel.append(h('section.bloc', h('h2', 'On és la web'),
       fet && fet.falten.length ? h('p.falta', `Atenció: no s’han trobat aquests fitxers en preparar la web: ${fet.falten.join(', ')}.`) : null,
-      h('p.ajuda', 'En publicar, la web queda preparada en aquesta carpeta, a punt per pujar al servidor:'),
-      h('p.cami', cfg.sortida || ''),
-      cfg.puja
+      cfg.web ? [h('p.ajuda', 'En publicar, es desa al repositori de GitHub i la web del client s’actualitza sola en un parell de minuts.'),
+        h('p.cami', h('a', { href: cfg.web, target: '_blank', rel: 'noopener' }, cfg.sortida || 'Obre la web'))]
+        : [h('p.ajuda', 'En publicar, la web queda preparada en aquesta carpeta, a punt per pujar al servidor:'), h('p.cami', cfg.sortida || '')],
+      cfg.web ? null : cfg.puja
         ? [boto(ED.sel.pujant ? 'Pujant…' : 'Puja-la al núvol', puja, { disabled: !pub || ED.sel.pujant, f: 'puja' }),
           ED.sel.pujada ? h('pre.sortida', { class: ED.sel.pujada.ok ? '' : 'falta' }, ED.sel.pujada.text) : null]
         : h('p.ajuda', 'Encara no hi ha cap servidor configurat. Quan n’hi hagi, aquí hi haurà el botó «Puja-la al núvol» i publicar-la serà un clic més.')));
