@@ -1,13 +1,13 @@
 # Seguiment de patrocini · webs per marca
 
-Webs del seguiment quinzenal de cada marca a les estacions d'FGC, servides amb GitHub Pages.
+Webs del seguiment quinzenal de cada marca a les estacions d'FGC, servides amb Cloudflare Pages a https://linereports.cloud (build: `bash eines/construeix.sh`, sortida `dist`).
 **Les dades són de mostra.**
 
 | Marca | Adreça |
 |---|---|
-| Nescafé | https://linesports.github.io/seguiment-fgc/nescafe/ |
-| ISDIN | https://linesports.github.io/seguiment-fgc/isdin/ |
-| EBRO | https://linesports.github.io/seguiment-fgc/ebro/ |
+| Nescafé | https://linereports.cloud/nescafe/ |
+| ISDIN | https://linereports.cloud/isdin/ |
+| EBRO | https://linereports.cloud/ebro/ |
 
 ## Estructura
 
