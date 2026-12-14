@@ -1,0 +1,40 @@
+# Capçaleres de Cloudflare Pages per a tot el lloc (web del client i editor).
+# Les llegeix Cloudflare Pages en desplegar; GitHub Pages les ignora.
+# ATENCIÓ: aquest fitxer NO s'aplica a les respostes de les Functions (/api/*):
+# allà les capçaleres (noindex, no-store…) les ha de posar el codi de la Function.
+# Regles: un sol «*» per patró; «:marca» val per un tram del camí (nescafe, isdin, ebro).
+# Quan una adreça encaixa amb diverses regles, les capçaleres se sumen.
+
+# 1) Res no s'indexa, i capçaleres de seguretat que no canvien el comportament de la web.
+#    - X-Frame-Options / frame-ancestors: la web només es pot incrustar des del mateix domini
+#      (l'editor ensenya la vista prèvia en un iframe del mateix domini, i això es manté).
+#    - No hi ha cap Content-Security-Policy completa: no s'ha pogut comprovar amb l'editor
+#      connectat de debò (vegeu 02_referencies/CLOUDFLARE_PASSOS.md, «Pendent de confirmar»).
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# 2) Memòria cau.
+#    Per defecte Pages ja envia «public, max-age=0, must-revalidate» amb ETag: l'HTML, el CSS i el
+#    codi (js/) es tornen a validar a cada visita i un canvi es veu de seguida. No cal tocar-ho.
+
+# Tipografies: no canvien mai de contingut amb el mateix nom.
+/:marca/recursos/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fotografies i vídeos: les que puja l'editor tenen un nom aleatori nou cada vegada.
+# Si se'n substitueix una a mà amb el MATEIX nom, pot trigar fins a 30 dies a veure's: canvia-li el nom.
+/:marca/recursos/media/*
+  Cache-Control: public, max-age=2592000
+
+# Dades publicades de la marca: sempre es comprova si n'hi ha de noves.
+/:marca/js/dades.js
+  Cache-Control: no-cache
+
+# Dades de l'editor (configuració, esborrany, versions): mai en memòria cau.
+/:marca/dades/*
+  Cache-Control: no-store

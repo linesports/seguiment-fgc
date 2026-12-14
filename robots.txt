@@ -1,0 +1,3 @@
+# Cap cercador ha de recórrer ni indexar aquestes webs.
+User-agent: *
+Disallow: /

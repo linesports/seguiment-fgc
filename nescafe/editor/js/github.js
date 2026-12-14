@@ -5,7 +5,14 @@
    - publicar fa un sol commit a la branca de la web amb js/dades.js, la versió i les fotografies que calen.
    Només toca la carpeta de la marca; el període i les dades d'estació (comu.json) són de totes les marques
    i, a l'esborrany, s'escriuen a la carpeta de cadascuna.
-   Sense clau, l'editor continua en mode de demostració (editor/js/demo.js). */
+   Sense clau, l'editor continua en mode de demostració (editor/js/demo.js).
+
+   Mode «servidor» (Cloudflare): si el bloc «github» porta «api» amb un camí del mateix lloc (p. ex. "/api/github"),
+   l'editor no demana ni desa cap clau. Qui hi entra ja ha passat per Cloudflare Access amb el compte de LINE, i les
+   peticions van a una funció del mateix lloc que hi posa la clau (functions/api/github/[[path]].js al repositori de la web).
+   Un 401 vol dir que la sessió ha caducat: recarregar la pàgina torna a passar per l'entrada. Les fotografies pendents
+   també es llegeixen per aquesta porta (el repositori és privat). Si la funció no hi és (el mateix repositori servit
+   des de GitHub Pages), es torna al mode de la clau. */
 (function () {
   const N = window.NUCLI;
   const anterior = ED.api;
@@ -23,11 +30,15 @@
     try { const r = await fetch('../dades/config.json', { cache: 'no-store' }); cfg = r.ok ? await r.json() : {}; } catch { cfg = {}; }
     const g = cfg.github;
     if (g && g.propietari && g.repo) {
-      G = { api: (g.api || 'https://api.github.com').replace(/\/$/, ''), o: g.propietari, r: g.repo, c: g.carpeta || cfg.marcaPrincipal,
+      let api = (g.api || 'https://api.github.com').replace(/\/$/, '');
+      let servidor = false; // «api» relatiu o del mateix origen: la clau la posa el servidor
+      try { const u = new URL(api, location.href); servidor = !!g.api && u.origin === location.origin; if (servidor) api = u.href.replace(/\/$/, ''); } catch { /* adreça estranya: com fins ara */ }
+      G = { api, servidor, o: g.propietari, r: g.repo, c: g.carpeta || cfg.marcaPrincipal,
         web: g.branca || 'main', esb: g.esborranys || 'esborranys', marques: g.marques || [cfg.marcaPrincipal], adreca: g.adreca || '' };
     }
     return cfg;
   }
+  const CADUCADA = 'La sessió ha caducat: recarrega la pàgina per tornar a entrar. L’últim canvi no s’ha desat.';
   const token = () => { try { return localStorage.getItem(clauToken()) || ''; } catch { return ''; } };
 
   /* ---------- API de GitHub ---------- */
@@ -36,16 +47,18 @@
     try {
       r = await fetch(`${G.api}/${cami}`, {
         method: metode, cache: 'no-store',
-        headers: { Authorization: `Bearer ${token()}`, Accept: accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(cos ? { 'Content-Type': 'application/json' } : {}) },
+        ...(G.servidor ? { redirect: 'manual' } : {}), // amb la sessió caducada, Access respon amb una redirecció cap a l'entrada
+        headers: { ...(G.servidor ? {} : { Authorization: `Bearer ${token()}` }), Accept: accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(cos ? { 'Content-Type': 'application/json' } : {}) },
         body: cos ? JSON.stringify(cos) : undefined,
       });
     } catch { throw error('No hi ha connexió amb GitHub.', 0); }
+    if (G.servidor && (r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400))) throw error(CADUCADA, 401);
     if (r.status === 404) return null;
     if (!r.ok) {
       let x = {};
       try { x = await r.json(); } catch { /* sense cos */ }
-      if (r.status === 401) throw error('La clau de GitHub no val o ha caducat: torna a entrar.', 401);
-      if (r.status === 403) throw error(`GitHub no deixa fer-ho amb aquesta clau${x.message ? ` (${x.message})` : ''}.`, 403);
+      if (r.status === 401) throw error(G.servidor ? CADUCADA : 'La clau de GitHub no val o ha caducat: torna a entrar.', 401);
+      if (r.status === 403) throw error(G.servidor ? `No es pot fer${x.message ? `: ${x.message}` : '.'}` : `GitHub no deixa fer-ho amb aquesta clau${x.message ? ` (${x.message})` : ''}.`, 403);
       throw error(`GitHub ha respost amb un error (${r.status}${x.message ? `: ${x.message}` : ''}).`, r.status, { github: x.message });
     }
     if (accept && accept.includes('raw')) return r;
@@ -258,35 +271,52 @@
   function franja(usuari) {
     const { h } = window.U;
     const surtB = h('button', { type: 'button' }, 'Surt');
-    surtB.addEventListener('click', surt);
-    document.body.prepend(h('p.demo.connectat', h('b', 'Edició real.'), ` Connectat a GitHub${usuari ? ` com a ${usuari}` : ''}: l’esborrany es desa al repositori i en publicar canvia la web del client. `, surtB));
+    // en mode servidor, sortir és tancar la sessió de Cloudflare Access
+    surtB.addEventListener('click', G.servidor ? () => { location.href = '/cdn-cgi/access/logout'; } : surt);
+    document.body.prepend(h('p.demo.connectat', h('b', 'Edició real.'), ` ${G.servidor ? 'Has entrat' : 'Connectat a GitHub'}${usuari ? ` com a ${usuari}` : ''}: l’esborrany es desa al repositori i en publicar canvia la web del client. `, surtB));
   }
   function botoEntra() {
     const p = document.querySelector('p.demo');
     if (!p || p.querySelector('.entra')) return;
-    const b = window.U.h('button.entra', { type: 'button' }, 'Entra per editar de debò');
-    b.addEventListener('click', entra);
+    const b = window.U.h('button.entra', { type: 'button' }, G.servidor ? 'Torna a entrar' : 'Entra per editar de debò');
+    b.addEventListener('click', G.servidor ? () => location.reload() : entra);
     p.append(b);
   }
 
   ED.api = async function (metode, cami, cos, extra = '') {
     if (mode === null) {
       await llegeixConfig();
-      if (G && token()) {
+      let qui = null; // mode servidor: qui ha entrat, segons la funció del lloc
+      if (G && G.servidor) {
         try {
+          qui = await gh('GET', 'sessio');
+          // sense la funció (el mateix repositori servit des de GitHub Pages): com abans, amb la clau al navegador
+          if (!qui) { G.servidor = false; G.api = 'https://api.github.com'; }
+          // amb la funció, cap clau no hi fa res: si en queda una d'abans en aquest navegador, s'esborra
+          else try { localStorage.removeItem(clauToken()); } catch { /* res */ }
+        } catch (e) {
+          if (e.estat !== 401) throw e;
+          qui = { caducada: true };
+        }
+      }
+      if (G && (G.servidor || token())) {
+        try {
+          if (qui && qui.caducada) throw error(CADUCADA, 401);
           await carrega();
           mode = 'github';
           ED.github = true;
           ED.esperaDesat = 2500;
-          gh('GET', 'user').then((u) => franja(u && u.login)).catch(() => franja(''));
+          if (G.servidor) franja(qui.correu || '');
+          else gh('GET', 'user').then((u) => franja(u && u.login)).catch(() => franja(''));
         } catch (e) {
           if (e.estat !== 401) throw e;
-          // la clau ha caducat o s'ha retirat: es torna a la demostració i es diu per què
-          try { localStorage.removeItem(clauToken()); } catch { /* res */ }
+          // la clau (o la sessió) ha caducat o s'ha retirat: es torna a la demostració i es diu per què
+          const servidor = G.servidor;
+          if (!servidor) try { localStorage.removeItem(clauToken()); } catch { /* res */ }
           mode = 'altre';
           const x = await anterior(metode, cami, cos, extra);
           if (ED.demo) botoEntra();
-          setTimeout(() => window.U.avisa('La clau de GitHub ja no val: torna a entrar per editar de debò.', true), 300);
+          setTimeout(() => window.U.avisa(servidor ? 'La sessió ha caducat: recarrega la pàgina per tornar a entrar i editar de debò.' : 'La clau de GitHub ja no val: torna a entrar per editar de debò.', true), 300);
           return x;
         }
       } else {

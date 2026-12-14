@@ -1,0 +1,85 @@
+# Captura diària de l'estat de les estacions (oberta, km i pistes obertes).
+#
+# Quan: les estacions publiquen el parte entre les 08:00 i les 08:35 (hora de Madrid). El cron de GitHub va en UTC
+# i pot endarrerir-se, així que es demana a les 09:23 UTC (10:23 a l'hivern, 11:23 amb l'horari d'estiu de final
+# de temporada): el parte ja hi és segur i encara és el del matí. A les 12:23 UTC hi ha un segon intent que només
+# torna a demanar les estacions que havien fallat o que encara no tenien el parte del dia (si no n'hi ha cap, no
+# fa cap petició): la font no té històric i un dia sense captura es perd.
+# Només els mesos de temporada (desembre–abril).
+#
+# On es desa: a la branca «captures» (captures/<AAAA-MM-DD>.json), mai a «main». Un commit diari a «main» faria
+# reconstruir la web a Cloudflare Pages cada dia. A la branca «captures» no hi ha res a desplegar, i l'editor
+# la pot llegir amb l'API de GitHub igual que llegeix «esborranys» (contents/captures/<dia>.json?ref=captures).
+# Perquè Cloudflare Pages tampoc en faci una vista prèvia: el missatge del commit comença per [CF-Pages-Skip]
+# i, a més, convé excloure «captures» de les branques de vista prèvia a la configuració del projecte.
+#
+# Aquest fitxer ha de ser a la branca per defecte («main») perquè el cron funcioni.
+name: Captura diària de les estacions
+
+on:
+  schedule:
+    - cron: '23 9 * 12,1,2,3,4 *'
+    - cron: '23 12 * 12,1,2,3,4 *'
+  workflow_dispatch:
+    inputs:
+      nomes_pendents:
+        description: Només les estacions que avui han fallat (no torna a demanar les que ja es tenen)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captura-estacions
+  cancel-in-progress: false
+
+jobs:
+  captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixa el codi
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Prepara la branca «captures»
+        run: |
+          if git fetch --depth 1 origin captures; then
+            git worktree add -B captures ../branca-captures FETCH_HEAD
+          else
+            # primera vegada: una branca buida, sense la història ni els fitxers de la web
+            git worktree add --detach ../branca-captures
+            cd ../branca-captures
+            git checkout --orphan captures
+            git rm -rf --quiet . || true
+          fi
+
+      - name: Captura
+        id: captura
+        env:
+          NOMES_PENDENTS: ${{ github.event.schedule == '23 12 * 12,1,2,3,4 *' || inputs.nomes_pendents == true }}
+        run: |
+          extra=""
+          if [ "$NOMES_PENDENTS" = "true" ]; then extra="--nomes-pendents"; fi
+          node eines/captura.mjs --sortida ../branca-captures/captures $extra
+
+      - name: Desa a la branca «captures»
+        working-directory: ../branca-captures
+        run: |
+          git add captures
+          if git diff --cached --quiet; then
+            echo "Cap canvi: no hi ha res a desar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "[CF-Pages-Skip] Captura de les estacions del $(TZ=Europe/Madrid date +%F)"
+          git push origin HEAD:refs/heads/captures
+
+      - name: Avisa si alguna estació ha fallat
+        if: steps.captura.outputs.errors != '' && steps.captura.outputs.errors != '0'
+        run: |
+          echo "::error::${{ steps.captura.outputs.errors }} estació/ons sense dades avui. Mira el registre del pas «Captura»; si a la tarda encara falla, s'haurà d'entrar a mà a l'editor."
+          exit 1
