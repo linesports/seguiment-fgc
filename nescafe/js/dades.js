@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-10T10:19:36.353Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-15T09:57:51.248Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -831,7 +831,7 @@ window.DADES = {
     {
      "tipus": "imatge",
      "src": "recursos/media/boi-ambient.webp",
-     "alt": "Terrassa de la base de Boí Taüll amb els elements de Nescafé",
+     "alt": "Terrassa de la base de Boí Taüll amb els elements de Nescafé.",
      "peu": "",
      "amplada": 1440,
      "alcada": 1080,
