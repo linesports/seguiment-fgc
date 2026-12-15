@@ -206,32 +206,6 @@
  ],
  "accions": [
   {
-   "id": "online-036",
-   "tipus": "contingut",
-   "titol": "Bon dia des de Boí Taüll",
-   "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2026-12-07",
-   "fins": "",
-   "estacions": [
-    "boi-taull"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 13800,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/8a516d2428.webp",
-     "alt": "",
-     "peu": "",
-     "amplada": 1253,
-     "alcada": 1258,
-     "publica": true,
-     "data": "2026-12-07"
-    }
-   ]
-  },
-  {
    "id": "online-037",
    "tipus": "contingut",
    "titol": "Pausa a peu de pista",
