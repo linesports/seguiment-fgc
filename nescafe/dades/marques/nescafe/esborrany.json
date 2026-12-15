@@ -206,34 +206,6 @@
  ],
  "accions": [
   {
-   "id": "online-037",
-   "tipus": "contingut",
-   "titol": "Pausa a peu de pista",
-   "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2026-12-13",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 20300,
-   "mitjans": []
-  },
-  {
-   "id": "online-054",
-   "tipus": "newsletter",
-   "titol": "Bloc Nescafé a la newsletter",
-   "text": "Bloc de marca amb l’agenda d’activacions del mes.",
-   "data": "2026-12-13",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 12140,
-   "mitjans": []
-  },
-  {
    "id": "online-038",
    "tipus": "contingut",
    "titol": "Bon dia des de Port Ainé",
@@ -568,6 +540,19 @@
    "titol": "",
    "text": "",
    "data": "2026-12-10",
+   "fins": "",
+   "estacions": [],
+   "totes": false,
+   "lloc": "",
+   "valor": null,
+   "mitjans": []
+  },
+  {
+   "id": "accio-61397004",
+   "tipus": "contingut",
+   "titol": "",
+   "text": "",
+   "data": "",
    "fins": "",
    "estacions": [],
    "totes": false,
