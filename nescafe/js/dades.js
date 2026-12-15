@@ -1,8 +1,8 @@
-// Versió publicada el 2026-12-15T09:57:51.248Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-15T10:12:59.472Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
- "publicada": "q05",
+ "publicada": "q06",
  "marca": {
   "id": "nescafe",
   "nom": "Nescafé",
@@ -215,14 +215,14 @@ window.DADES = {
   {
    "id": "q04",
    "inici": "2027-01-16",
-   "fi": "2027-01-31",
+   "fi": "2027-02-01",
    "publicada": "2027-02-03",
    "titular": "Cafè a la base d’Espot i segon sorteig de la temporada.",
    "text": "Una jornada de degustació en ple cap de setmana i el sorteig dels forfets de temporada a Pirineu 365."
   },
   {
    "id": "q05",
-   "inici": "2027-02-01",
+   "inici": "2027-02-02",
    "fi": "2027-02-15",
    "publicada": "2027-02-18",
    "titular": "Dos dies de cafè a peu de pista a Boí Taüll.",
