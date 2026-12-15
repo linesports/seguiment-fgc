@@ -37,7 +37,7 @@
    "vallter"
   ]
  },
- "quinzena": "q06",
+ "quinzena": "q07",
  "quinzenes": {
   "q01": {
    "titular": "La temporada arrenca amb Nescafé a les sis estacions.",
@@ -66,6 +66,10 @@
    }
   },
   "q06": {
+   "titular": "",
+   "text": ""
+  },
+  "q07": {
    "titular": "",
    "text": ""
   }
