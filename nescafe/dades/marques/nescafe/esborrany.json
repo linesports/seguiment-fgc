@@ -576,6 +576,19 @@
    "lloc": "",
    "valor": 12490,
    "mitjans": []
+  },
+  {
+   "id": "accio-40204518",
+   "tipus": "jornada",
+   "titol": "",
+   "text": "",
+   "data": "",
+   "fins": "",
+   "estacions": [],
+   "totes": false,
+   "lloc": "",
+   "valor": null,
+   "mitjans": []
   }
  ],
  "suports": [
