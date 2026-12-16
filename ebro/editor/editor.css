@@ -394,3 +394,55 @@ section.est:not(.buida)[data-f^="g-lloc-"] > .est-cap .boto.afegeix, section.est
 .met-web { font-size: 14px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .met-web b { color: var(--tinta); }
 small.calcul { display: block; margin-top: 3px; font-size: 11.5px; color: var(--tinta-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Simplificació del 16/12 (checkpoint del 15/12) ----------
+   Tres pantalles i la configuració a part; «Aquesta quinzena» en passos numerats; la data d'una acció
+   es tria amb un clic entre els dies del període. */
+.tasques button { font-size: 15px; }
+.tasques .tasques-config { margin-left: auto; font-size: 13.5px; color: var(--tinta-3); }
+.tasques .tasques-config[aria-current="page"] { color: var(--tinta); }
+.tasques .tasques-config + .tasques-vista { margin-left: 8px; }
+
+.pas { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; align-self: center; }
+.bloc-cap { align-items: center; }
+.est-index.passos { top: -26px; }
+.est-index.passos button { padding: 6px 13px 6px 8px; font-size: 14px; }
+.est-index.passos button b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--acc-fons); color: var(--acc); font-size: 12px; }
+.est-index.passos button[aria-current="true"] b { background: #fff; color: var(--acc); opacity: 1; }
+
+.resum-periode { margin: 0; padding: 10px 14px; border: 1px solid var(--ratlla-2); border-radius: 8px; font-size: 14px; color: var(--tinta-2); }
+.resum-periode b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+p.falta { margin: 0; color: var(--bloqueja); font-weight: 700; }
+.periode .parell input[type="date"] { font-size: 15px; }
+
+.p-botons.entre { justify-content: space-between; align-items: center; margin-top: 2px; }
+.boto.afegeix { border-color: var(--acc); color: var(--acc); font-weight: 700; }
+.boto.afegeix:hover:not(:disabled) { background: var(--acc); color: #fff; }
+.casella.discreta { font-size: 13px; color: var(--tinta-2); align-items: center; }
+.casella.discreta input { margin: 0; }
+
+.taula-estacions thead th { vertical-align: bottom; }
+.taula-estacions td input.num { width: 100%; min-width: 74px; }
+.taula-estacions td:nth-child(2) input.num { min-width: 110px; font-weight: 700; }
+.taula-estacions td small { margin-top: 3px; white-space: nowrap; }
+
+/* Configuració: cada bloc és plegat i el resum diu què hi ha dins */
+details.bloc > summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; }
+details.bloc > summary .compte { text-align: right; }
+details.bloc:not([open]) { padding-top: 16px; padding-bottom: 16px; }
+details.bloc > .detalls-cos { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+
+/* la data d'una acció: els dies del període, un botó per dia */
+.quan { display: flex; flex-direction: column; gap: 8px; }
+.camp-nom { font-size: 14px; font-weight: 700; }
+.quan > .ajuda { margin: -4px 0 0; }
+.dies { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.dies-mes { display: flex; flex-direction: column; gap: 5px; }
+.dies-nom { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); font-weight: 700; }
+.dies-fila { display: flex; flex-wrap: wrap; gap: 5px; }
+.dies button { display: grid; justify-items: center; gap: 0; width: 40px; padding: 4px 0 6px; border: 1px solid #bdb6ac; border-radius: 8px; background: var(--paper); font-size: 16px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; cursor: pointer; }
+.dies button small { font-size: 10.5px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-3); }
+.dies button:hover:not(:disabled) { border-color: var(--tinta); }
+.dies button:disabled { opacity: .35; cursor: default; }
+.dies button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.dies button[aria-pressed="true"] small { color: #fff; opacity: .8; }

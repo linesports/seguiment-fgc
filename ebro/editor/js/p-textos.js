@@ -1,5 +1,6 @@
-/* «Textos»: la marca, els textos fixos de la web i les llistes que abans eren al codi
-   (tipus d'acció, xifres de portada, formats de suport i llocs). */
+/* «Configuració»: el que es deixa preparat a l'inici de temporada i no cal tocar cada quinzena.
+   El calendari, la marca, els textos fixos de la web i les llistes (tipus d'acció, xifres de portada,
+   formats de suport i llocs). Cada bloc és plegat: la pantalla és un índex de cinc línies. */
 (function () {
   const U = window.U;
   const { N, h, uid, camp, entrada, tria, casella, boto, enllac, mou, viu, detalls, avisa } = U;
@@ -174,17 +175,24 @@
   }
 
   P.textos = function (arrel) {
+    const { comu, doc } = ED;
+    const Q = comu.quinzenes;
+    const c = doc.marca.contacte || {};
+    const canviats = Object.keys(doc.textos || {}).filter((k) => N.net(doc.textos[k])).length;
+    const bloc = (id, titol, resum, fills) => detalls(id, [h('span', titol), h('span.compte', resum)], fills, { classe: 'bloc' });
     arrel.append(
-      h('header.p-cap', h('p.p-sobre', 'Manteniment'), h('h1', 'Textos'), h('p.p-nota', 'Tot el que la web diu sempre igual: la marca, els títols, els missatges i el peu. Es toca poc.')),
-      h('section.bloc', { dataset: { f: 'marca' } }, h('h2', 'La marca'), marca()),
-      h('section.bloc', h('h2', 'Textos de la web'),
-        h('p.ajuda', 'Títols i subtítols dels apartats, missatges quan no hi ha res a ensenyar i peu de pàgina. Si en buides un, torna el text original.'), textos()),
-      h('section.bloc', { dataset: { f: 'tipus' } }, h('h2', 'Tipus d’acció i xifres'),
-        viu(() => U.avisos(ED.revisio().filter((x) => x.ves && x.ves.p === 'textos' && x.ves.bloc === 'tipus'))),
-        detalls('ll-tipus', `Tipus d’acció (${ED.doc.tipus.length})`, tipus(), { classe: 'grup' }),
-        detalls('ll-fets', `Xifres de la portada (${ED.doc.fets.length})`, fets(), { classe: 'grup' })),
-      h('section.bloc', h('h2', 'Formats de suport i llocs'),
-        detalls('ll-formats', `Formats de suport (${ED.doc.formats.length})`, formats(), { classe: 'grup' }),
-        detalls('ll-llocs', `Llocs fora d’estació (${ED.doc.llocs.length})`, llocs(), { classe: 'grup' })));
+      h('header.p-cap', h('h1', 'Configuració'),
+        h('p.p-nota', 'El que es deixa preparat a l’inici de temporada. Cada quinzena no cal entrar-hi: obre només el que hagis de canviar.')),
+      bloc('calendari', 'Calendari de la temporada', `${N.quants(Q.length, 'quinzena', 'quinzenes')}${N.esData(comu.temporada.inici) && N.esData(comu.temporada.fi) ? ` · ${N.curta(comu.temporada.inici)} – ${N.curta(comu.temporada.fi)}` : ''}`, ED.calendari()),
+      bloc('marca', 'La marca', [N.net(c.nom) ? `contacte: ${N.net(c.nom)}` : 'sense contacte', N.quants(doc.marca.estacions.length, 'estació', 'estacions')].join(' · '), marca()),
+      bloc('textos-web', 'Textos de la web', canviats ? N.quants(canviats, 'text canviat', 'textos canviats') : 'els originals',
+        [h('p.ajuda', 'Títols dels apartats, missatges quan no hi ha res a ensenyar i peu de pàgina. Si en buides un, torna el text original.'), textos()]),
+      bloc('tipus', 'Tipus d’acció i xifres', N.quants(doc.tipus.length, 'tipus', 'tipus'),
+        [viu(() => U.avisos(ED.revisio().filter((x) => x.ves && x.ves.p === 'textos' && x.ves.bloc === 'tipus'))),
+          detalls('ll-tipus', `Tipus d’acció (${doc.tipus.length})`, tipus(), { classe: 'grup' }),
+          detalls('ll-fets', `Xifres de la portada (${doc.fets.length})`, fets(), { classe: 'grup' })]),
+      bloc('formats', 'Formats de suport i llocs', `${N.quants(doc.formats.length, 'format', 'formats')} · ${N.quants(doc.llocs.length, 'lloc', 'llocs')}`,
+        [detalls('ll-formats', `Formats de suport (${doc.formats.length})`, formats(), { classe: 'grup' }),
+          detalls('ll-llocs', `Llocs fora d’estació (${doc.llocs.length})`, llocs(), { classe: 'grup' })]));
   };
 })();

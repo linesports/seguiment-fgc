@@ -92,7 +92,7 @@
           return m && m.ORDRE.includes(k) ? `${N.quants(m.nSuports(m.M, k), 'suport actiu', 'suports actius')} · ${N.quants(m.punts(m.M, k).length, 'punt de venda', 'punts de venda')}` : '';
         }, 'span.est-compte')),
       h('div.est-cos',
-        orfes ? h('p.ajuda', 'Són d’una estació que la marca ja no té. Esborra’ls o torna a activar l’estació a «Textos».') : viu(() => {
+        orfes ? h('p.ajuda', 'Són d’una estació que la marca ja no té. Esborra’ls o torna a activar l’estació a «Configuració».') : viu(() => {
           const m = ED.model();
           return m && m.ORDRE.includes(k) ? `Actius el ${N.curta(m.Q[m.M].fi)}: ${N.quants(m.nSuports(m.M, k), 'suport', 'suports')} en ${N.quants(m.suports(m.M, k).length, 'emplaçament', 'emplaçaments')}. Al mapa de la web, la rodona de ${nom} creix amb aquest nombre.` : '';
         }, 'p.ajuda'),
@@ -131,12 +131,12 @@
     if (!k || (k === 'orfes' && !orfes)) k = est[0] || (orfes ? 'orfes' : '');
     ED.sel.estMarca = k;
     arrel.append(
-      h('header.p-cap', h('p.p-sobre', 'Manteniment · apartat 02 de la web'), h('h1', 'On es veu la marca'),
-        h('p.p-nota', 'Suports de marca i punts de venda de cada estació. Es carrega un cop a l’inici de temporada i no cal tocar-ho cada quinzena: només quan es posa o es retira un suport (amb la data de baixa). La web ensenya els que són actius el darrer dia de la quinzena.')),
+      h('header.p-cap', h('h1', 'On es veu la marca'),
+        h('p.p-nota', 'Suports de marca i punts de venda de cada estació. Es carreguen a l’inici de temporada; després només cal entrar-hi quan es posa o es retira un suport.')),
       h('section.bloc', h('h2', 'Totals que veu el client'), viu(total)),
       h('section.accions-q',
         h('div.bloc-cap', h('h2', 'Suports i punts de venda, per estació')),
-        h('p.ajuda', 'Tria l’estació: es veu una estació cada vegada, com al selector de la web, i la vista prèvia l’acompanya. El número és el de suports actius.'),
+        h('p.ajuda', 'Tria l’estació. El número és el de suports actius; un suport retirat no s’esborra: se li posa la data de baixa.'),
         h('div.pestanyes-ancora'),
         pestanyes(est, k, !!orfes),
         k === 'orfes' ? orfes : k ? estacio(k, false) : null));

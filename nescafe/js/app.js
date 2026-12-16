@@ -51,13 +51,26 @@
       ordre.forEach((k) => main.append(sec[k]));
     }
     const nav = $('.index');
-    ordre.forEach((k, i) => {
-      const n = String(i + 1).padStart(2, '0');
+    // els números compten només els apartats que surten: si no hi ha dades d'estacions, el primer continua sent l'01
+    let vistos = 0;
+    ordre.forEach((k) => {
+      const n = String(sec[k].hidden ? 0 : ++vistos).padStart(2, '0');
       const a = $(`a[href="#${k}"]`, nav);
       if (a) { nav.append(a); $('b', a).textContent = n; }
       const cap = $(`#${k} > .cx > .cap .cap-n`);
       if (cap) cap.textContent = n;
     });
+  }
+
+  /* El dia que s'ha publicat aquesta versió («Actualitzat el»). El posa l'editor en publicar (window.DADES_QUAN,
+     a js/dades.js): ningú no l'ha d'escriure. A la vista prèvia de l'editor és avui, que és el que hi sortirà si
+     es publica ara. Les versions publicades abans del 16/12 no el porten: fan servir el dia previst del calendari. */
+  const diaMadrid = (d) => { try { return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(d); } catch { return d.toISOString().slice(0, 10); } };
+  function diaPublicat(q) {
+    if (previa) return diaMadrid(new Date());
+    const d = typeof window.DADES_QUAN === 'string' ? new Date(window.DADES_QUAN) : null;
+    if (d && !Number.isNaN(d.getTime())) return diaMadrid(d);
+    return q && N.esData(q.publicada) ? q.publicada : '';
   }
 
   /* ---------- dades ---------- */
@@ -101,7 +114,7 @@
   /* ---------- textos fixos, marca i colors ---------- */
   function fixos() {
     const D = m.D;
-    const vars = { temporada: D.temporada.nom, any: ((m.Q[estat.M] && N.esData(m.Q[estat.M].publicada) && m.Q[estat.M].publicada) || new Date().toISOString()).slice(0, 4) };
+    const vars = { temporada: D.temporada.nom, any: (diaPublicat(m.Q[estat.M]) || new Date().toISOString()).slice(0, 4) };
     $$('[data-t]').forEach((el) => { el.textContent = m.t(el.dataset.t, vars); });
     $$('[data-t-etiqueta]').forEach((el) => el.setAttribute('aria-label', m.t(el.dataset.tEtiqueta, vars))); // botons amb icona
     const c = D.marca.colors || {};
@@ -210,6 +223,9 @@
     }
     heroi.text(v.heroi(estat.M, h));
     cap.innerHTML = v.capQuinzena(estat.M, h);
+    const nMenu = $('.index a[href="#novetats"] b');
+    const nCap = $('.cap-n', cap);
+    if (nMenu && nCap) nCap.textContent = nMenu.textContent;
     cap.classList.toggle('de-portal', h.tipus === 'portal');
     cap.classList.toggle('cap', h.tipus === 'portal');
     cap.hidden = false;
@@ -224,7 +240,8 @@
     $('#estacions').hidden = senseEstacions;
     $('#nav-estacions').hidden = senseEstacions;
     obertura();
-    $('#barra-data').innerHTML = esc(m.t('barra.actualitzat', { data: '\u0001' })).replace('\u0001', `<span>${N.esData(q.publicada) ? m.llarga(q.publicada) : ''}</span>`);
+    const pub = diaPublicat(q);
+    $('#barra-data').innerHTML = esc(m.t('barra.actualitzat', { data: '\u0001' })).replace('\u0001', `<span>${pub ? m.llarga(pub) : ''}</span>`);
     const total = m.deQuinzena(estat.M).length;
     $('#nov-meta').textContent = total ? m.quants(total, 'accio') : '';
     $('#on-meta').textContent = m.t('on.meta', { data: m.llarga(q.fi) });
@@ -236,7 +253,7 @@
     frontera(h);
     fos(h);
     miraBarra();
-    document.title = m.t('pagina.titol', { data: N.esData(q.publicada) ? m.curta(q.publicada) : '' });
+    document.title = m.t('pagina.titol', { data: pub ? m.curta(pub) : '' });
   }
 
   /* ---------- accions que es despleguen ---------- */

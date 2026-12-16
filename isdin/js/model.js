@@ -155,7 +155,8 @@
       const num = (v) => (N.esNum(v) ? v : null);
       return {
         k, nom: nomEst(k), comarca: EST[k].comarca,
-        dies: num(p.diesOberts), visites: num(p.visites), km: num(p.km), pistes: num(p.pistes),
+        // «visites» és l'acumulat de la temporada fins al final del període (checkpoint del 15/12)
+        dies: num(p.diesOberts), visites: num(N.acumulatDe(EST[k], Q, i)), km: num(p.km), pistes: num(p.pistes),
         kmTotal: (EST[k].domini || {}).km, pistesTotal: (EST[k].domini || {}).pistes,
       };
     }

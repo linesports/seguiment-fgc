@@ -431,10 +431,11 @@
       const de = (total) => (total == null ? '' : `<small>${te('est.de', { total: dec(total) })}</small>`);
       const q = `<small>${te('est.subQuinzena', { periode: Q[M].curt })}</small>`;
       const d = `<small>${te('est.subDia', { data: m.curta(Q[M].fi) })}</small>`;
+      const ac = `<small>${te('est.subAcumulat', { data: m.curta(Q[M].fi) })}</small>`;
       return `<table class="taula">
         <thead><tr><th>${te('est.colEstacio')}</th>
           ${hi('dies') ? `<th class="d">${te('est.colDies')}${q}</th>` : ''}
-          ${hi('visites') ? `<th class="d">${te('est.colVisites')}${q}</th>` : ''}
+          ${hi('visites') ? `<th class="d">${te('est.colVisites')}${ac}</th>` : ''}
           ${hi('km') ? `<th class="d">${te('est.colKm')}${d}</th>` : ''}
           ${hi('pistes') ? `<th class="d">${te('est.colPistes')}${d}</th>` : ''}
         </tr></thead>
@@ -461,7 +462,7 @@
       const mesVisites = Math.max(1, ...files.map((e) => e.visites || 0));
       const pc = (x) => `${Math.round(x * 100)} %`;
       const FILES = [
-        ['visites', te('est.colVisites'), te('est.subQuinzena', { periode: q.curt }), (e) => e.visites == null ? null : { v: fmt(e.visites), p: e.visites / mesVisites, de: '', mes: totalVisites ? `${pc(e.visites / totalVisites)} de les visites` : '' }],
+        ['visites', te('est.colVisites'), te('est.subAcumulat', { data: m.curta(q.fi) }), (e) => e.visites == null ? null : { v: fmt(e.visites), p: e.visites / mesVisites, de: '', mes: totalVisites ? `${pc(e.visites / totalVisites)} de les visites` : '' }],
         ['dies', te('est.colDies'), te('est.subQuinzena', { periode: q.curt }), (e) => e.dies == null ? null : { v: fmt(e.dies), p: diesQ ? e.dies / diesQ : 0, de: diesQ ? `de ${diesQ}` : '', mes: '' }],
         ['km', te('est.colKm'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.km == null ? null : { v: dec(e.km), p: e.kmTotal ? e.km / e.kmTotal : 0, de: e.kmTotal ? `de ${dec(e.kmTotal)}` : '', mes: e.kmTotal ? `${pc(e.km / e.kmTotal)} del domini` : '' }],
         ['pistes', te('est.colPistes'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.pistes == null ? null : { v: fmt(e.pistes), p: e.pistesTotal ? e.pistes / e.pistesTotal : 0, de: e.pistesTotal ? `de ${e.pistesTotal}` : '', mes: '' }],

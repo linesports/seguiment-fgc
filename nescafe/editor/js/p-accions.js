@@ -171,7 +171,7 @@
     if (k === 'comunicacio') {
       const n = (a.mitjans || []).filter((m) => m.publica !== false).length;
       const d = diesDe(a);
-      meta = [quan, n ? `${N.quants(n, 'història', 'històries')}${d.length ? ` (${d.map(N.curta).join(', ')})` : ''}` : 'sense captures: no surt a la web'];
+      meta = [quan, n ? `${N.quants(n, 'història', 'històries')}${d.length ? ` (${d.map(N.curta).join(', ')})` : ''}` : 'falta pujar-hi les captures: sense captures no surt a la web'];
     } else {
       const x = resumXifres(a, t);
       meta = [quan, onEs(a), x.length ? x.join(' · ') : 'sense xifres', ...mitjansDe(a)];
@@ -189,12 +189,33 @@
     const Q = comu.quinzenes;
     const T = comu.temporada;
     const M = Math.max(0, ED.idx(doc.quinzena));
-    if (!N.esData(a.data)) return `Sense data, l’acció no surt a la web. La quinzena que prepares va ${nomQ(Q[M])}.`;
+    if (!N.esData(a.data)) return 'Tria el dia: sense data no surt a la web.';
     if (a.data < T.inici || a.data > T.fi) return `Aquesta data és fora de la temporada (${N.curta(T.inici)} – ${N.curta(T.fi)}).`;
     const i = ED.qDe(a.data);
     if (i > M) return `Cau a la quinzena ${nomQ(Q[i])}: no sortirà a la web fins que es publiqui aquella quinzena.`;
     return i === M ? `Cau a la quinzena que prepares (${nomQ(Q[i])}): sortirà a la web.`
       : `Cau a una quinzena anterior (${nomQ(Q[i])}): la web quinzenal no l’ensenya; es guarda per al report de final de temporada.`;
+  }
+
+  /** Els dies del període, un botó per dia: la data es tria amb un clic, sense haver de buscar el mes al
+      calendari del navegador (que s'obre al mes d'avui, no al del període). El camp de data queda a sota
+      per a una data de fora del període. */
+  function tiraDies(a, clau, q, o = {}) {
+    if (!N.esData(q.inici) || !N.esData(q.fi) || q.fi < q.inici) return null;
+    const n = N.diesEntre(q.inici, q.fi) + 1;
+    if (n > 31) return null;
+    const dies = Array.from({ length: n }, (_, i) => N.mesDia(q.inici, i));
+    const SETMANA = ['dg', 'dl', 'dt', 'dc', 'dj', 'dv', 'ds'];
+    const mesos = [...new Set(dies.map((d) => d.slice(0, 7)))];
+    const nomMes = (ym) => new Intl.DateTimeFormat('ca', { month: 'long', timeZone: 'UTC' }).format(new Date(`${ym}-01T00:00:00Z`));
+    return h('div.dies', { role: 'group', 'aria-label': o.nom || 'Dies del període', dataset: { f: `dies-${clau}` } },
+      mesos.map((ym) => h('div.dies-mes', h('span.dies-nom', nomMes(ym)),
+        h('div.dies-fila', dies.filter((d) => d.startsWith(ym)).map((d) => {
+          const fora = !!o.min && d < o.min;
+          return h('button', { type: 'button', disabled: fora, 'aria-pressed': a[clau] === d ? 'true' : 'false', title: N.llarga ? N.llarga(d) : d,
+            onclick: () => { a[clau] = a[clau] === d && o.buida ? '' : d; if (clau === 'data' && N.esData(a.fins) && a.fins < a.data) a.fins = ''; ED.canvi(); ED.pinta(); } },
+          h('small', SETMANA[new Date(`${d}T00:00:00Z`).getUTCDay()]), String(Number(d.slice(8))));
+        })))));
   }
 
   function llocBloc(a) {
@@ -330,6 +351,8 @@
         afegeix: 'Afegeix captures', buit: 'Encara no hi ha cap captura. Cada captura que hi afegeixis és una història a la web.',
       } : {}),
     });
+    // el camp de data a mà s'obre sol quan fa falta: l'acció dura més d'un dia o és de fora del període
+    if (N.esData(a.fins) || (N.esData(a.data) && (a.data < q.inici || a.data > q.fi))) ED.sel.oberts.add(`data-ma-${a.id}`);
     arrel.append(
       h('p.torna', enllac('← Torna a la quinzena', tanca)),
       h('header.p-cap', viu(() => `${nomBloc} · ${onEs(a)}`, 'p.p-sobre'), titol,
@@ -339,10 +362,16 @@
         camp(perBlocs ? 'Tipus (diu a quin desplegable surt)' : 'Tipus d’acció', tria(a, 'tipus', opcions, { repinta: true, f: 'tipus' })),
         camp('Títol', entrada(a, 'titol', { f: 'titol', max: 120 }), { ajuda: com ? 'Surt damunt de les captures, amb el dia.' : 'És el que el client veu sense haver de clicar.' }),
         com ? null : camp(act ? 'Subtítol' : 'Text', area(a, 'text', { files: 3, f: 'text-accio' }), { ajuda: 'Una o dues frases: què s’ha fet. Es veu en desplegar l’acció.' }),
-        h('div.parell',
-          camp(com ? 'Dia de publicació' : 'Data', data(a, 'data', { f: 'data', min: T.inici, max: T.fi, repinta: true })),
-          com ? h('div') : camp('Fins al (si dura més d’un dia)', data(a, 'fins', { f: 'fins', min: T.inici, max: T.fi }))),
-        viu(() => onCau(a), 'p.ajuda')),
+        h('div.quan', { dataset: { f: 'quan' } },
+          h('span.camp-nom', com ? 'Dia de publicació' : 'Dia de l’activació'),
+          h('p.ajuda', `Clica el dia. Són els del període (${N.esData(q.inici) && N.esData(q.fi) ? `${N.curta(q.inici)} – ${N.curta(q.fi)}` : 'sense dates'}).`),
+          tiraDies(a, 'data', q, { nom: 'Dia' }),
+          viu(() => onCau(a), 'p.ajuda'),
+          detalls(`data-ma-${a.id}`, com ? 'Una altra data' : 'Dura més d’un dia, o és d’una altra data',
+            [h('div.parell',
+              camp(com ? 'Dia de publicació' : 'Data', data(a, 'data', { f: 'data', min: T.inici, max: T.fi, repinta: true })),
+              com ? h('div') : camp('Fins al (si dura més d’un dia)', data(a, 'fins', { f: 'fins', min: N.esData(a.data) ? a.data : T.inici, max: T.fi, repinta: true })))],
+            { classe: 'grup' }))),
       h('section.bloc', { dataset: { f: 'on' } }, h('h2', 'On s’ha fet'), llocBloc(a),
         act ? h('p.ajuda', 'L’estació surt a la fila, a la web, i a la capçalera del desplegable «Activacions».') : null),
       com ? h('section.bloc', { dataset: { f: 'captures' } },

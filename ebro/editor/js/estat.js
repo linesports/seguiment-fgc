@@ -208,7 +208,7 @@
         if (a) return { accio: a[1] };
         if (/^fet-[0-9]+$/.test(f)) return { part: 'xifres' };
         if (/^g-/.test(f) && x.matches('section.est')) return { seccio: f };
-        if (f === 'visites' || f === 'estacions-q' || /^(?:visites|acumulat|est-q)-/.test(f)) return { seccio: 'estacions' };
+        if (f === 'visites' || f === 'estacions-q' || /^(?:visites|acumulat|diesOberts|km|pistes|est-q)-/.test(f)) return { seccio: 'estacions' };
       }
       return null;
     },
@@ -265,7 +265,7 @@
         const index = $('.est-index', pant);
         pant.scrollTop += bloc.getBoundingClientRect().top - pant.getBoundingClientRect().top - (index ? index.offsetHeight : 0) - 6;
       }
-      const tros = on.p === 'accions' ? { accio: on.id } : on.p === 'marca' ? { seccio: 'presencia', estacio: on.k } : on.p === 'estacions' ? { seccio: 'estacions' } : el ? this.desti(el) : null;
+      const tros = on.p === 'accions' ? { accio: on.id } : on.p === 'marca' ? { seccio: 'presencia', estacio: on.k } : el ? this.desti(el) : null;
       if (el) this.assenyala(el);
       if (tros) this.ves(tros, { seguint: true, quiet: true });
     },

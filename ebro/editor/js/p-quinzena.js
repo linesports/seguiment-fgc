@@ -1,6 +1,6 @@
-/* «01 · Aquesta quinzena»: tot el que el PM fa cada quinzena, en una sola pantalla i en el mateix ordre
-   que la web: la portada (titular i fotografia, opcionals), les accions (estació per estació) i, si FGC
-   les passa, les visites. Cada bloc diu a quin tros de la web surt. Després, «Publicar». */
+/* «Aquesta quinzena»: tot el que el PM fa cada quinzena, en una sola pantalla, en passos numerats i en el
+   mateix ordre que la web: el període, les dades de les estacions, les activacions i la comunicació.
+   L'últim pas porta a «Publicar». La vista prèvia acompanya el bloc que es té al davant. */
 (function () {
   const U = window.U;
   const { N, h, camp, entrada, area, numero, boto, enllac, viu, detalls, surt, avisa } = U;
@@ -68,8 +68,9 @@
       blocs.push(detalls(`g-${Q[i].id}`, [h('span', `Quinzena ${i + 1} · ${nomQ(Q[i])}`), h('span.compte', N.quants(l.length, 'acció', 'accions'))], ED.acc.llista(l), { classe: 'grup' }));
     }
     if (!n) return null;
-    return detalls('altres', [h('span', 'Accions d’altres quinzenes'), h('span.compte', String(n))],
-      [h('p.ajuda', 'La web quinzenal no les ensenya. Es guarden per al report de final de temporada i es poden corregir quan calgui.'), blocs], { classe: 'bloc' });
+    const q = Q[M];
+    return detalls('altres', [h('span', 'Accions amb data fora d’aquest període'), h('span.compte', String(n))],
+      [h('p.ajuda', `La data no cau entre el ${N.curta(q.inici)} i el ${N.curta(q.fi)}: la web d’aquesta quinzena no les ensenya. Es guarden per al report de final de temporada. Si alguna hi hauria de sortir, obre-la i corregeix-ne la data.`), blocs], { classe: 'bloc' });
   }
 
   /* ---------- portada ---------- */
@@ -155,7 +156,7 @@
         camp('Titular (opcional)', entrada(veu, 'titular', { f: 'titular', max: 140, placeholder: buit }), { ajuda: 'Una frase amb el més destacat de la quinzena.' }),
         camp('Entradeta (opcional)', area(veu, 'text', { f: 'text', files: 2, placeholder: 'Una o dues línies que ho expliquin' })),
         detalls('portada-xifres', [h('span', 'Xifres de l’entrada'), viu(resum, 'span.compte')],
-          [viu(() => xifres(M)), h('p.ajuda', 'Les xifres es calculen soles a partir de les accions. Quines surten i amb quin text es tria a «Textos».')], { classe: 'grup' }));
+          [viu(() => xifres(M)), h('p.ajuda', 'Les xifres es calculen soles a partir de les accions. Quines surten i amb quin text es tria a «Configuració».')], { classe: 'grup' }));
     }
     const p = m ? m.portada(M) : null;
     const quina = !p ? 'la quinzena encara no en té cap' : veu.portada && p.foto.src === veu.portada.src ? 'triada per tu' : 'la primera de la quinzena';
@@ -172,27 +173,18 @@
       detalls('portada-foto', [p ? h('img.mini-portada', { src: `../${p.foto.src}`, alt: '' }) : null, h('span', 'Fotografia de portada'), h('span.compte', quina)],
         fotografia(M, veu), { classe: 'grup' }),
       detalls('portada-xifres', [h('span', 'Xifres de la portada'), viu(resumXifres, 'span.compte')],
-        [viu(() => xifres(M)), h('p.ajuda', 'Les xifres es calculen soles a partir de les accions. Quines surten i amb quin text es tria a «Textos».')], { classe: 'grup' }));
+        [viu(() => xifres(M)), h('p.ajuda', 'Les xifres es calculen soles a partir de les accions. Quines surten i amb quin text es tria a «Configuració».')], { classe: 'grup' }));
   }
 
-  /* ---------- visites ---------- */
-  function visites(q) {
-    const { comu, doc } = ED;
-    const est = comu.ordre.filter((k) => doc.marca.estacions.includes(k));
-    const te = deLaWeb();
-    return h('section.bloc', { dataset: { f: 'visites' } },
-      h('div.bloc-cap', h('h2', 'Visites de la quinzena (opcional)')),
-      aLaWeb({ seccio: 'estacions' }, '03', te('est.titol'), `columna «${te('est.colVisites')}»`),
-      h('p.ajuda', 'Només si FGC les passa. Són dades de l’operador, comunes a totes les marques. Si es deixen en blanc, la web no ensenya la columna de visites.'),
-      h('div.visites', est.map((k) => camp(comu.estacions[k].nom, numero(ED.cella(k, q.id, 'visites'), 'v', { f: `visites-${k}`, placeholder: '—' })))),
-      h('p.ajuda', 'Dies oberts, km i pistes s’entren a ', enllac('«03 · Les estacions»', () => ED.ves({ p: 'estacions', q: q.id })), ', a «Manteniment».'));
-  }
+  /* ---------- capçalera de cada pas ---------- */
+  const pas = (n, titol, compte) => h('div.bloc-cap', n ? h('span.pas', { 'aria-hidden': 'true' }, String(n)) : null, h('h2', titol), compte || null);
+  const majuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
-  /* ---------- període (marques amb entrada de marca i desplegables) ----------
+  /* ---------- període ----------
      És el primer que es toca i ho governa tot: quines accions surten (per data), els dies del calendari
-     de comunicació, el «de N» dels dies oberts, el dia de km i pistes, l'etiqueta de la portada i les
-     visites (resta d'acumulats). Les dates són del calendari comú: valen per a les tres marques. */
-  function periode(M, q) {
+     de comunicació, el «de N» dels dies oberts i el dia de km i pistes. Les dates són del calendari comú:
+     valen per a les tres marques. El dia de publicació no s'escriu: és el dia que es publica. */
+  function periode(M, q, n) {
     const Q = ED.comu.quinzenes;
     const ant = Q[M - 1];
     const seg = Q[M + 1];
@@ -207,40 +199,33 @@
         // el període veí, si hi era enganxat, s'hi torna a enganxar: no queden dies sense assignar ni solapats
         if (clau === 'fi' && seg && N.esData(abans) && seg.inici === N.mesDia(abans, 1) && N.mesDia(ara, 1) <= seg.fi) { seg.inici = N.mesDia(ara, 1); mou.push(`el següent ara comença el ${N.curta(seg.inici)}`); }
         if (clau === 'inici' && ant && N.esData(abans) && ant.fi === N.mesDia(abans, -1) && N.mesDia(ara, -1) >= ant.inici) { ant.fi = N.mesDia(ara, -1); mou.push(`l’anterior ara acaba el ${N.curta(ant.fi)}`); }
-        if (clau === 'fi' && N.esData(q.publicada) && q.publicada < ara) { q.publicada = N.mesDia(ara, 3); mou.push(`es publica el ${N.curta(q.publicada)}`); }
         ED.canvi();
         ED.pinta();
-        avisa(`Període ${N.nomQuinzena(q)}${mou.length ? `: ${mou.join(' i ')}` : ''}.`.replace(/\.\.$/, '.'));
+        avisa(`Període ${N.esData(q.inici) && N.esData(q.fi) ? N.nomQuinzena(q) : ''}${mou.length ? `: ${mou.join(' i ')}` : ''}.`);
       });
       return camp(etiqueta, el);
     };
-    /** El que surt a la web amb aquest període: es refà a cada canvi, i diu què en depèn. */
+    /** Què en surt, en una línia: es refà a cada canvi. */
     const efectes = () => {
       if (!N.esData(q.inici) || !N.esData(q.fi)) return h('p.falta', 'El període no té les dues dates.');
       if (q.fi < q.inici) return h('p.falta', 'El període acaba abans de començar.');
       const dies = N.diesEntre(q.inici, q.fi) + 1;
       const l = deQuinzena(M, M).filter((a) => N.esData(a.data));
-      const act = l.filter((a) => ED.acc.blocDe(a) === 'activacio');
-      const com = l.filter((a) => ED.acc.blocDe(a) === 'comunicacio');
-      const nH = com.reduce((n, a) => n + (a.mitjans || []).filter((m) => m.publica !== false).length, 0);
-      const fora = com.flatMap((a) => (a.mitjans || []).filter((m) => m.publica !== false && N.esData(m.data) && (m.data < q.inici || m.data > q.fi))).length;
-      return h('ul.efectes',
-        h('li', h('b', `${dies} dies`), ` · a la portada, «${N.nomQuinzena(q).charAt(0).toUpperCase() + N.nomQuinzena(q).slice(1)}»`),
-        h('li', h('b', N.quants(act.length, 'activació', 'activacions')), ' i ', h('b', N.quants(com.length, 'publicació', 'publicacions')), ' tenen data dins del període'),
-        h('li', 'Calendari de comunicació: ', h('b', `${dies} dies`), `, amb ${N.quants(nH, 'història', 'històries')}`, fora ? h('span.falta', ` (${fora} amb data fora: no fan punt)`) : null),
-        h('li', 'Dies oberts: com a màxim ', h('b', String(dies)), ' · km i pistes, ', h('b', `a dia ${N.curta(q.fi)}`)));
+      const act = l.filter((a) => ED.acc.blocDe(a) === 'activacio').length;
+      const com = l.filter((a) => ED.acc.blocDe(a) === 'comunicacio').length;
+      return h('p.resum-periode', h('b', `${dies} dies`), ` · a la web hi dirà «${majuscula(N.nomQuinzena(q))}» · hi cauen `,
+        h('b', N.quants(act, 'activació', 'activacions')), ' i ', h('b', N.quants(com, 'publicació', 'publicacions')));
     };
     return h('section.bloc.periode', { dataset: { f: 'periode' } },
-      h('div.bloc-cap', h('h2', 'Període')),
-      aLaWeb({ part: 'periode' }, '01', 'Portada', 'sota els logotips, i totes les xifres de la quinzena'),
-      h('p.ajuda', 'Primer de tot. No sempre són quinze dies: posa-hi el primer i l’últim dia de les dades. Totes les xifres de sota en depenen.'),
-      h('div.parell.tres', dia('inici', 'Primer dia', 'periode-inici'), dia('fi', 'Últim dia', 'periode-fi'), dia('publicada', 'Es publica el', 'periode-pub')),
+      pas(n, 'Període'),
+      h('p.ajuda', 'El primer i l’últim dia de les dades d’aquesta quinzena. No cal que siguin quinze dies.'),
+      h('div.parell', dia('inici', 'Primer dia', 'periode-inici'), dia('fi', 'Últim dia', 'periode-fi')),
       viu(efectes),
-      h('p.ajuda', `El període és el mateix per a les tres marques${ED.marques.length > 1 ? '' : ' (Nescafé, ISDIN i EBRO)'}: si el canvies aquí, canvia a totes. Si el període del costat hi era enganxat, s’hi mou amb ell.`));
+      h('p.ajuda', 'És el mateix per a les tres marques: si el canvies aquí, canvia a totes.'));
   }
 
   /* ---------- els dos desplegables de la web: activacions i comunicació ---------- */
-  function blocAcc(M, k, veu) {
+  function blocAcc(M, k, veu, n) {
     const te = deLaWeb();
     const com = k === 'comunicacio';
     const l = () => deQuinzena(M, M).filter((a) => ED.acc.blocDe(a) === k);
@@ -248,12 +233,12 @@
     const resum = () => {
       const x = l().filter((a) => N.esData(a.data));
       if (com) {
-        const n = x.reduce((t, a) => t + (a.mitjans || []).filter((m) => m.publica !== false).length, 0);
+        const nh = x.reduce((t, a) => t + (a.mitjans || []).filter((m) => m.publica !== false).length, 0);
         const dies = new Set(x.flatMap(ED.acc.diesDe)).size;
-        return n ? `${N.quants(n, 'història', 'històries')} en ${N.quants(dies, 'dia', 'dies')}` : 'cap història: no surt';
+        return nh ? `${N.quants(nh, 'història', 'històries')} en ${N.quants(dies, 'dia', 'dies')}` : '';
       }
       const est = ED.comu.ordre.filter((e) => x.some((a) => (a.estacions || []).includes(e))).map((e) => ED.comu.estacions[e].nom);
-      return x.length ? `${N.quants(x.length, 'activació', 'activacions')}${est.length ? ` · ${est.join(' · ')}` : ''}` : 'cap activació: no surt';
+      return x.length ? `${N.quants(x.length, 'activació', 'activacions')}${est.length ? ` · ${est.join(' · ')}` : ''}` : '';
     };
     const visible = h('input', {
       type: 'checkbox', checked: !(Array.isArray(veu.amaga) && veu.amaga.includes(k)), dataset: { f: `apartat-${k}` },
@@ -267,70 +252,61 @@
     const tipus = ED.doc.tipus.find((t) => t.bloc === k) || ED.doc.tipus[0] || {};
     const files = l();
     return h('section.bloc.bloc-acc-ed', { dataset: { f: `bloc-${k}` } },
-      h('div.bloc-cap', h('h2', te(com ? 'nov.comunicacio' : 'nov.activacions')), viu(resum, 'p.compte')),
-      aLaWeb({ part: `bloc-${k}` }, '02', 'Continguts', `desplegable «${te(com ? 'nov.comunicacio' : 'nov.activacions')}»`),
-      h('label.casella', visible, h('span', 'Surt a la web aquesta quinzena')),
+      pas(n, te(com ? 'nov.comunicacio' : 'nov.activacions'), viu(resum, 'p.compte')),
       h('p.ajuda', com
-        ? 'Cada publicació porta les seves captures: cada captura és una història, i el dia de cada una posa el punt al calendari. El nombre d’històries i el calendari es fan sols.'
-        : 'Una fila per activació: data, estació, títol i fins a quatre xifres. Si n’hi ha una de sola, la web l’ensenya oberta. La llista d’estacions de dalt es fa sola.'),
-      files.length ? h('ol.files', files.map((a) => ED.acc.filaBloc(a, k))) : h('p.ajuda.buit', com ? 'Cap publicació aquesta quinzena.' : 'Cap activació aquesta quinzena.'),
-      h('div.p-botons', U.boto(com ? 'Afegeix una publicació' : 'Afegeix una activació', () => ED.acc.nova({ tipus: tipus.id || '' }), { classe: 'afegeix', f: `nova-${k}` })));
+        ? 'Una fila per publicació. Cada captura que hi puges és una història a la web, i el dia de la captura posa el punt al calendari. Una publicació sense captures no surt.'
+        : 'Una fila per activació. Clica-la per canviar-ne el text, la data, les xifres o les fotografies.'),
+      files.length ? h('ol.files', files.map((a) => ED.acc.filaBloc(a, k))) : h('p.buit', com ? 'Encara no hi ha cap publicació en aquesta quinzena.' : 'Encara no hi ha cap activació en aquesta quinzena.'),
+      h('div.p-botons.entre',
+        U.boto(com ? 'Afegeix una publicació' : 'Afegeix una activació', () => ED.acc.nova(com ? { tipus: tipus.id || '', totes: true, estacions: [] } : { tipus: tipus.id || '' }), { classe: 'afegeix', f: `nova-${k}` }),
+        h('label.casella.discreta', visible, h('span', 'Surt a la web aquesta quinzena'))));
   }
 
-  /* ---------- dades de les estacions del període ----------
-     Visites: FGC dona l'acumulat de la temporada; les del període són l'acumulat d'ara menys el del tall
-     anterior. Es pot escriure l'acumulat (i les visites es fan soles) o directament les visites.
-     Dies oberts, km i pistes: a mà mentre no hi hagi captura automàtica. */
-  function estacionsQ(M, q) {
+  /* ---------- dades de les estacions ----------
+     Visites: només l'acumulat de la temporada que dona FGC, fins a l'últim dia del període (és el que surt a
+     la web). Dies oberts, km i pistes: a mà mentre l'editor no llegeixi la captura diària. */
+  function estacionsQ(M, q, n) {
     const { comu, doc } = ED;
+    const Q = comu.quinzenes;
     const est = comu.ordre.filter((k) => doc.marca.estacions.includes(k));
     const te = deLaWeb();
-    const ant = comu.quinzenes[M - 1];
     const dies = N.esData(q.inici) && N.esData(q.fi) ? N.diesEntre(q.inici, q.fi) + 1 : 0;
+    const a = (d) => (N.esData(d) ? N.curta(d) : '—');
     const fila = (k) => {
       const e = comu.estacions[k];
-      // l'acumulat del tall anterior: el del període d'abans (el primer període compta des de zero)
-      const accA = () => (ant ? ED.cella(k, ant.id, 'acumulat').v : 0);
-      const visites = U.numero(ED.cella(k, q.id, 'visites'), 'v', { f: `visites-${k}`, placeholder: '—' });
+      const abans = () => (M > 0 ? N.acumulatDe(e, Q, M - 1) : null);
       const nota = h('small.calcul');
-      /** Visites = acumulat d'ara − acumulat d'abans. Només s'escriu si surt un número vàlid. */
-      const calcula = (escriu = true) => {
-        const a = ED.cella(k, q.id, 'acumulat').v;
-        const b = accA();
+      /** Sota la casella, l'acumulat del període anterior: la xifra nova no pot ser més petita. */
+      const mira = () => {
+        const x = ED.acumulat(k, M).v;
+        const b = abans();
         nota.className = 'calcul';
-        if (!N.esNum(a)) { nota.textContent = ''; return; }
-        if (!N.esNum(b)) { nota.textContent = 'falta l’acumulat d’abans'; nota.className = 'calcul falta'; return; }
-        if (a - b < 0) { nota.textContent = 'és menor que el d’abans'; nota.className = 'calcul falta'; return; }
-        nota.textContent = `${N.fmt(a)} − ${N.fmt(b)}`;
-        if (escriu && ED.cella(k, q.id, 'visites').v !== a - b) { ED.cella(k, q.id, 'visites').v = a - b; visites.value = U.escriuNumero(a - b); }
+        nota.textContent = '';
+        if (!N.esNum(b)) return;
+        if (N.esNum(x) && x < b) { nota.textContent = `menys que l’anterior (${N.fmt(b)})`; nota.className = 'calcul falta'; } else nota.textContent = `l’anterior: ${N.fmt(b)}`;
       };
-      const acumulat = U.numero(ED.cella(k, q.id, 'acumulat'), 'v', { f: `acumulat-${k}`, placeholder: '—', despres: () => calcula() });
-      const anterior = ant ? U.numero(ED.cella(k, ant.id, 'acumulat'), 'v', { f: `acumulat-ant-${k}`, placeholder: '—', despres: () => calcula() }) : h('span.calcul', '0');
-      for (const [el, nom] of [[anterior, `acumulat a ${ant ? N.curta(ant.fi) : 'l’inici'}`], [acumulat, `acumulat a ${N.curta(q.fi)}`], [visites, 'visites del període']]) if (el.setAttribute) el.setAttribute('aria-label', `${e.nom}, ${nom}`);
-      calcula(false);
-      const n = (c, nom, o) => { const el = U.numero(ED.cella(k, q.id, c), 'v', { f: `${c}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom}`); return el; };
+      const acumulat = U.numero(ED.acumulat(k, M), 'v', { f: `acumulat-${k}`, placeholder: '—', despres: mira });
+      acumulat.setAttribute('aria-label', `${e.nom}, visites acumulades a ${a(q.fi)}`);
+      mira();
+      const c = (camp0, nom, o) => { const el = U.numero(ED.cella(k, q.id, camp0), 'v', { f: `${camp0}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom}`); return el; };
       return h('tr', { dataset: { f: `est-q-${k}` } },
         h('th', { scope: 'row' }, e.nom),
-        h('td', anterior),
-        h('td', acumulat),
-        h('td', visites, nota),
-        h('td', n('diesOberts', 'dies oberts'), h('small', dies ? `de ${dies}` : '')),
-        h('td', n('km', 'km oberts', { decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : '')),
-        h('td', n('pistes', 'pistes obertes'), h('small', e.domini ? `de ${e.domini.pistes}` : '')));
+        h('td', acumulat, nota),
+        h('td', c('diesOberts', 'dies oberts'), h('small', dies ? `de ${dies}` : '')),
+        h('td', c('km', 'km oberts', { decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : '')),
+        h('td', c('pistes', 'pistes obertes'), h('small', e.domini ? `de ${e.domini.pistes}` : '')));
     };
-    const a = (d) => (N.esData(d) ? N.curta(d) : '—');
+    const col = (titol, sota) => h('th', titol, h('small', sota));
     return h('section.bloc', { dataset: { f: 'estacions-q' } },
-      h('div.bloc-cap', h('h2', te('est.titol'))),
-      aLaWeb({ seccio: 'estacions' }, '03', te('est.titol'), 'la taula del període'),
-      h('p.ajuda', `Dades d’FGC, comunes a les tres marques. Totes opcionals: una columna buida no surt a la web.`),
-      h('div.taula-dades', h('table',
-        h('thead', h('tr', h('th', 'Estació'), h('th', `Acumulat FGC a ${ant ? a(ant.fi) : 'l’inici'}`), h('th', `Acumulat FGC a ${a(q.fi)}`), h('th', 'Visites del període'), h('th', 'Dies oberts'), h('th', `Km a ${a(q.fi)}`), h('th', `Pistes a ${a(q.fi)}`))),
+      pas(n, te('est.titol')),
+      h('p.ajuda', 'Dades d’FGC, les mateixes per a les tres marques: s’escriuen un sol cop. Una columna buida no surt a la web.'),
+      h('div.taula-dades.taula-estacions', h('table',
+        h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `temporada, fins al ${a(q.fi)}`), col('Dies oberts', 'del període'), col('Km oberts', `el ${a(q.fi)}`), col('Pistes obertes', `el ${a(q.fi)}`))),
         h('tbody', est.map(fila)))),
-      h('p.ajuda', `Visites: FGC dona l’acumulat de la temporada. Escriu el d’ara i les visites del període es fan soles, restant-hi el del tall anterior${ant ? ` (${a(ant.fi)}, que queda desat de l’última vegada)` : ''}. Si no tens acumulats, escriu les visites directament.`),
-      h('p.ajuda', 'Dies oberts, km i pistes s’ompliran sols quan funcioni la captura diària de les webs de les estacions. Mentrestant, a mà.'));
+      h('p.ajuda', 'Visites: l’acumulat de la temporada que dona FGC, tal com ve. Dies oberts, km i pistes: de moment s’entren a mà.'));
   }
 
-  /* ---------- què falta ---------- */
+  /* ---------- últim pas: què falta i cap a «Publicar» ---------- */
   function pendents() {
     const r = ED.revisio().filter((x) => x.nivell !== 'nota');
     const b = r.filter((x) => x.nivell === 'bloqueja').length;
@@ -339,6 +315,33 @@
       r.length ? h('p.ajuda', b ? `${b === 1 ? 'Hi ha un punt que impedeix' : `Hi ha ${b} punts que impedeixen`} publicar.` : 'Res no impedeix publicar. Aquests avisos convé mirar-los.') : null,
       U.avisos(r, { ves: true }),
     ];
+  }
+  function publica(n) {
+    return h('section.bloc', { dataset: { f: 'pendents' } }, pas(n, 'Publica'),
+      h('p.ajuda', 'El que escrius es desa sol, però el client no veu res fins que publiques.'),
+      viu(pendents),
+      h('div.p-botons', boto('Revisa i publica', () => ED.ves({ p: 'publicar' }), { classe: 'principal', f: 'ves-publicar' })));
+  }
+
+  /** L'índex dels passos: queda enganxat a dalt, porta a cada bloc i marca el que es té al davant. */
+  let espia = null;
+  function index(blocs) {
+    const pantalla = U.$('#pantalla');
+    const nav = h('nav.est-index.passos', { 'aria-label': 'Passos de la quinzena' },
+      blocs.map(([nom, el], i) => h('button', { type: 'button', onclick: () => {
+        const d = el.getBoundingClientRect().top - pantalla.getBoundingClientRect().top;
+        pantalla.scrollTo({ top: pantalla.scrollTop + d - nav.offsetHeight - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      } }, h('b', String(i + 1)), nom)));
+    if (espia) espia.abort();
+    espia = new AbortController();
+    const marca = () => {
+      if (!nav.isConnected) return;
+      const on = blocs.findIndex(([, el]) => el === ED.vista.blocAlDavant());
+      [...nav.children].forEach((b, i) => { if (i === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    pantalla.addEventListener('scroll', marca, { passive: true, signal: espia.signal });
+    setTimeout(marca, 0);
+    return nav;
   }
 
   P.quinzena = function (arrel) {
@@ -351,30 +354,36 @@
     const seguent = Q[M + 1];
 
     let estat;
-    if (Mp < 0) estat = 'Encara no s’ha publicat cap versió de la web.';
-    else if (Mp === M) estat = 'És la quinzena que ara veu el client: el que hi canviïs són correccions.';
+    if (Mp < 0) estat = 'Encara no s’ha publicat res: el client no veu cap web.';
+    else if (Mp === M) estat = 'És la quinzena que el client veu ara. El que hi canviïs no es veurà fins que tornis a publicar.';
     else if (Mp < M) estat = `És una quinzena nova: el client encara veu la quinzena ${nomQ(Q[Mp])}.`;
     else estat = `Atenció: el client ja veu una quinzena posterior (${nomQ(Q[Mp])}). Si publiques aquesta, la web tornarà enrere.`;
 
     const selector = h('select', { dataset: { f: 'tria-quinzena' }, onchange: () => obre(selector.value) },
       Q.map((x, i) => h('option', { value: x.id, selected: i === M }, `${i + 1} · ${nomQ(x)}${i === Mp ? ' · publicada' : ''}`)));
 
-    const perBlocs = !!(window.HERO && (window.HERO.de(ED.doc.marca.id) || {}).blocs);
+    const hero = window.HERO ? window.HERO.de(ED.doc.marca.id) : null;
+    const perBlocs = !!(hero && hero.blocs);
     const capcalera = h('header.p-cap',
         h('p.p-sobre', `Quinzena ${M + 1} de ${Q.length} · Temporada ${comu.temporada.nom || ''}`),
         h('h1', `Quinzena ${nomQ(q)}`),
-        h('p.p-nota', estat, N.esData(q.publicada) ? ` Dia de publicació previst: ${N.llarga(q.publicada)}.` : ''),
+        h('p.p-nota', estat),
         h('div.p-botons',
-          Mp === M && seguent ? boto(`Obre la quinzena següent: ${nomQ(seguent)}`, () => obre(seguent.id), { classe: 'principal', f: 'obre-seguent' }) : null,
+          Mp === M && seguent ? boto(`Comença la quinzena següent: ${nomQ(seguent)}`, () => obre(seguent.id), { classe: 'principal', f: 'obre-seguent' }) : null,
           Mp >= 0 && Mp !== M ? boto('Torna a la quinzena publicada', () => obre(Q[Mp].id)) : null,
-          camp('Prepara una altra quinzena', selector, { classe: 'en-linia' })));
-    const abans = h('section.bloc', { dataset: { f: 'pendents' } }, h('h2', 'Abans de publicar'), viu(pendents),
-      h('div.p-botons', boto('Ves a «Publicar»', () => ED.ves({ p: 'publicar' }), { classe: 'principal', f: 'ves-publicar' })));
-    // En l'ordre de la web: el període (portada), els dos desplegables (02 · Continguts) i les estacions (03).
+          camp('Canvia de quinzena', selector, { classe: 'en-linia' })));
     if (perBlocs) {
-      arrel.append(capcalera, periode(M, q), blocAcc(M, 'activacio', veu), blocAcc(M, 'comunicacio', veu), estacionsQ(M, q), abans, altres(M));
+      // En l'ordre de la web de la marca (hero.ordre): si les estacions hi van primer, aquí també.
+      const estPrimer = Array.isArray(hero.ordre) && hero.ordre.indexOf('estacions') > -1 && hero.ordre.indexOf('estacions') < hero.ordre.indexOf('novetats');
+      const te = deLaWeb();
+      const fets = [['Període', (n) => periode(M, q, n)]];
+      const est = [te('est.titol'), (n) => estacionsQ(M, q, n)];
+      const acc = [[te('nov.activacions'), (n) => blocAcc(M, 'activacio', veu, n)], [te('nov.comunicacio'), (n) => blocAcc(M, 'comunicacio', veu, n)]];
+      fets.push(...(estPrimer ? [est, ...acc] : [...acc, est]), ['Publica', (n) => publica(n)]);
+      const blocs = fets.map(([nom, fes], i) => [nom, fes(i + 1)]);
+      arrel.append(capcalera, index(blocs), blocs.map(([, el]) => el), altres(M));
       return;
     }
-    arrel.append(capcalera, portada(M, q, veu), accions(M), visites(q), abans, altres(M));
+    arrel.append(capcalera, portada(M, q, veu), accions(M), estacionsQ(M, q, 0), publica(0), altres(M));
   };
 })();

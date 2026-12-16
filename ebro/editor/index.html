@@ -21,14 +21,13 @@
   </div>
 </header>
 
-<nav class="tasques" id="tasques" aria-label="Tasques">
-  <!-- Els números són els dels apartats de la web. «Manteniment» és el que no cal tocar cada quinzena. -->
-  <button type="button" data-p="quinzena"><b>01</b> Aquesta quinzena</button>
+<nav class="tasques" id="tasques" aria-label="Pantalles">
+  <!-- El camí de cada quinzena és «Aquesta quinzena» i «Publicar». «On es veu la marca» es toca quan canvia un suport.
+       «Configuració» (calendari, marca i textos) es deixa feta a l'inici de temporada. -->
+  <button type="button" data-p="quinzena">Aquesta quinzena</button>
+  <button type="button" data-p="marca">On es veu la marca</button>
   <button type="button" data-p="publicar">Publicar <span class="insignia" id="insignia-publicar"></span></button>
-  <span class="tasques-grup">Manteniment</span>
-  <button type="button" data-p="marca"><b>02</b> On es veu la marca</button>
-  <button type="button" data-p="estacions"><b>03</b> Les estacions</button>
-  <button type="button" data-p="textos">Textos</button>
+  <button type="button" class="tasques-config" data-p="textos">Configuració</button>
   <button type="button" class="tasques-vista" id="vista-mostra" hidden>Mostra la vista prèvia</button>
 </nav>
 

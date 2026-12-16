@@ -154,7 +154,8 @@
   }
 
   const capcalera = (v) => `// Versió publicada el ${v.quan}. La genera l’editor en publicar: no l’editis a mà.\nwindow.DADES = `;
-  const dadesJs = (v) => `${capcalera(v)}${json(v.dades).trimEnd()};\n`;
+  // DADES_QUAN: quan s'ha publicat. La web hi posa «Actualitzat el»; ningú no ha d'escriure el dia a mà.
+  const dadesJs = (v) => `${capcalera(v)}${json(v.dades).trimEnd()};\nwindow.DADES_QUAN = ${JSON.stringify(v.quan)};\n`;
   const avisWeb = 'La web del client s’actualitza en un parell de minuts.';
 
   async function publica() {

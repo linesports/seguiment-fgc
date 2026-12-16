@@ -26,9 +26,9 @@
   const llarga = (s) => `${dia(s)} ${MES_DE[mes(s)]} de ${s.slice(0, 4)}`;
   const interval = (a, b) => (!b || b === a ? curta(a) : mes(a) === mes(b) ? `${dia(a)}–${dia(b)} ${MES[mes(a)]}` : `${curta(a)} – ${curta(b)}`);
   const apostrofa = (n) => n === 1 || n === 11;
-  // «de l’1 al 15 de febrer», «del 16 al 28 de febrer»
-  const nomQuinzena = (q) => `${apostrofa(dia(q.inici)) ? 'de l’' : 'del '}${dia(q.inici)} ${apostrofa(dia(q.fi)) ? 'a l’' : 'al '}${dia(q.fi)} ${MES_DE[mes(q.fi)]}`;
-  const curtQuinzena = (q) => `${dia(q.inici)}–${dia(q.fi)} ${MES[mes(q.fi)]}`;
+  // «de l’1 al 15 de febrer», «del 16 al 28 de febrer» i, si passa de mes, «del 20 de desembre al 5 de gener»
+  const nomQuinzena = (q) => `${apostrofa(dia(q.inici)) ? 'de l’' : 'del '}${dia(q.inici)}${mes(q.inici) === mes(q.fi) ? '' : ` ${MES_DE[mes(q.inici)]}`} ${apostrofa(dia(q.fi)) ? 'a l’' : 'al '}${dia(q.fi)} ${MES_DE[mes(q.fi)]}`;
+  const curtQuinzena = (q) => (mes(q.inici) === mes(q.fi) ? `${dia(q.inici)}–${dia(q.fi)} ${MES[mes(q.fi)]}` : `${curta(q.inici)} – ${curta(q.fi)}`);
   /** A quina quinzena (índex) cau una data: la primera que no ha acabat aquell dia. */
   const quinzenaDe = (Q, d) => { const i = Q.findIndex((q) => d <= q.fi); return i < 0 ? Q.length - 1 : i; };
   const net = (t) => String(t == null ? '' : t).trim();
@@ -36,57 +36,71 @@
   const clona = (x) => JSON.parse(JSON.stringify(x));
   const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+  /** Visites acumulades de la temporada d'una estació al final del període Q[i]: la xifra que dona FGC
+      (periodes.<id>.acumulat). Les dades d'abans del 16/12 només tenien les visites de cada període:
+      per a aquelles, l'acumulat és la suma fins a aquell període. null si no n'hi ha cap dada. */
+  function acumulatDe(e, Q, i) {
+    const P = (e && e.periodes) || {};
+    const p = P[(Q[i] || {}).id] || {};
+    if (esNum(p.acumulat)) return p.acumulat;
+    if (!esNum(p.visites)) return null;
+    let s = 0;
+    for (let j = 0; j <= i; j++) { const x = P[Q[j].id] || {}; if (esNum(x.acumulat)) s = x.acumulat; else if (esNum(x.visites)) s += x.visites; }
+    return s;
+  }
+
   /* ---------- textos fixos de la web ----------
      «base» és el text per defecte; doc.textos només desa els que el PM ha canviat.
      Entre claus, les dades que la web hi posa: {marca}, {data}, {estacio}… */
   const TEXTOS = [
     ['Capçalera', 'pagina.titol', 'Títol de la pestanya del navegador', '{marca} a les estacions d’FGC · {data}'],
     ['Capçalera', 'nav.novetats', 'Menú · apartat de les accions', 'Continguts'],
-    ['Capçalera', 'nav.presencia', 'Menú · apartat 02', 'On es veu'],
-    ['Capçalera', 'nav.estacions', 'Menú · apartat 03', 'Estacions'],
+    ['Capçalera', 'nav.presencia', 'Menú · on es veu la marca', 'On es veu'],
+    ['Capçalera', 'nav.estacions', 'Menú · les estacions', 'Estacions'],
     ['Capçalera', 'barra.actualitzat', 'Data d’actualització', 'Actualitzat el {data}'],
     ['Capçalera', 'salta', 'Enllaç per saltar al contingut (teclat)', 'Ves al contingut'],
 
-    ['01 · Aquesta quinzena', 'nov.titol', 'Títol de l’apartat', 'Aquesta quinzena'],
-    ['01 · Aquesta quinzena', 'nov.titularBuit', 'Titular quan no se n’escriu cap', 'Quinzena {quinzena}'],
-    ['01 · Aquesta quinzena', 'nov.compte', 'Comptador de quinzena', 'Quinzena {n} de {total}'],
-    ['01 · Aquesta quinzena', 'nov.fotos', 'Què hi ha en obrir una acció: fotografies', '{fotografies}'],
-    ['01 · Aquesta quinzena', 'nov.fotosVideo', 'Què hi ha en obrir una acció: fotografies i vídeo', '{fotografies} i vídeo'],
-    ['01 · Aquesta quinzena', 'nov.llista', 'Títol de la llista d’accions', 'Les accions, una a una'],
-    ['01 · Aquesta quinzena', 'nov.activacions', 'Desplegable d’activacions (marques amb accions en dos blocs)', 'Activacions'],
-    ['01 · Aquesta quinzena', 'nov.comunicacio', 'Desplegable de comunicació (marques amb accions en dos blocs)', 'Comunicació'],
-    ['01 · Aquesta quinzena', 'nov.comCanal', 'Comunicació · canal que surt a la capçalera', 'Instagram'],
-    ['01 · Aquesta quinzena', 'nov.comCal', 'Comunicació · títol del minicalendari', 'Dies de publicació'],
-    ['01 · Aquesta quinzena', 'nov.comAnt', 'Comunicació · botó del carrusel cap enrere', 'Històries anteriors'],
-    ['01 · Aquesta quinzena', 'nov.comSeg', 'Comunicació · botó del carrusel endavant', 'Històries següents'],
-    ['01 · Aquesta quinzena', 'nov.grupComu', 'Grup de les accions comunes (newsletter, sortejos)', 'A totes les estacions'],
-    ['01 · Aquesta quinzena', 'nov.sense', 'Estacions sense cap acció pròpia', 'Sense acció pròpia aquesta quinzena: {estacions}. La marca hi continua visible cada dia amb {suports}.', 1],
-    ['01 · Aquesta quinzena', 'nov.buit', 'Quinzena sense cap acció', 'Aquesta quinzena no hi ha hagut accions noves. La marca continua visible a les estacions amb {suports}.', 1],
+    ['Aquesta quinzena', 'nov.titol', 'Títol de l’apartat', 'Aquesta quinzena'],
+    ['Aquesta quinzena', 'nov.titularBuit', 'Titular quan no se n’escriu cap', 'Quinzena {quinzena}'],
+    ['Aquesta quinzena', 'nov.compte', 'Comptador de quinzena', 'Quinzena {n} de {total}'],
+    ['Aquesta quinzena', 'nov.fotos', 'Què hi ha en obrir una acció: fotografies', '{fotografies}'],
+    ['Aquesta quinzena', 'nov.fotosVideo', 'Què hi ha en obrir una acció: fotografies i vídeo', '{fotografies} i vídeo'],
+    ['Aquesta quinzena', 'nov.llista', 'Títol de la llista d’accions', 'Les accions, una a una'],
+    ['Aquesta quinzena', 'nov.activacions', 'Desplegable d’activacions (marques amb accions en dos blocs)', 'Activacions'],
+    ['Aquesta quinzena', 'nov.comunicacio', 'Desplegable de comunicació (marques amb accions en dos blocs)', 'Comunicació'],
+    ['Aquesta quinzena', 'nov.comCanal', 'Comunicació · canal que surt a la capçalera', 'Instagram'],
+    ['Aquesta quinzena', 'nov.comCal', 'Comunicació · títol del minicalendari', 'Dies de publicació'],
+    ['Aquesta quinzena', 'nov.comAnt', 'Comunicació · botó del carrusel cap enrere', 'Històries anteriors'],
+    ['Aquesta quinzena', 'nov.comSeg', 'Comunicació · botó del carrusel endavant', 'Històries següents'],
+    ['Aquesta quinzena', 'nov.grupComu', 'Grup de les accions comunes (newsletter, sortejos)', 'A totes les estacions'],
+    ['Aquesta quinzena', 'nov.sense', 'Estacions sense cap acció pròpia', 'Sense acció pròpia aquesta quinzena: {estacions}. La marca hi continua visible cada dia amb {suports}.', 1],
+    ['Aquesta quinzena', 'nov.buit', 'Quinzena sense cap acció', 'Aquesta quinzena no hi ha hagut accions noves. La marca continua visible a les estacions amb {suports}.', 1],
 
-    ['02 · On es veu la marca', 'on.titol', 'Títol de l’apartat', 'On es veu la marca'],
-    ['02 · On es veu la marca', 'on.meta', 'Subtítol', 'Suports i punts de venda actius el {data}.'],
-    ['02 · On es veu la marca', 'selector.totes', 'Selector d’estació · primera opció', 'Totes les estacions'],
-    ['02 · On es veu la marca', 'on.total', 'Text del total de suports', '{suports} de marca a {n} estacions'],
-    ['02 · On es veu la marca', 'on.puntsUn', 'Punts de venda · un', 'cafeteria amb {marca} a la carta'],
-    ['02 · On es veu la marca', 'on.puntsMolts', 'Punts de venda · diversos', 'cafeteries amb {marca} a la carta'],
-    ['02 · On es veu la marca', 'on.estacioTotal', 'Fitxa d’estació · text del total', '{suports} en {emplacaments}'],
-    ['02 · On es veu la marca', 'on.puntFitxa', 'Fitxa d’estació · punt de venda', '{marca} a la carta'],
-    ['02 · On es veu la marca', 'on.estacioPeu', 'Fitxa d’estació · peu del relleu', '{estacio} · corbes de nivell cada 50 m'],
+    ['On es veu la marca', 'on.titol', 'Títol de l’apartat', 'On es veu la marca'],
+    ['On es veu la marca', 'on.meta', 'Subtítol', 'Suports i punts de venda actius el {data}.'],
+    ['On es veu la marca', 'selector.totes', 'Selector d’estació · primera opció', 'Totes les estacions'],
+    ['On es veu la marca', 'on.total', 'Text del total de suports', '{suports} de marca a {n} estacions'],
+    ['On es veu la marca', 'on.puntsUn', 'Punts de venda · un', 'cafeteria amb {marca} a la carta'],
+    ['On es veu la marca', 'on.puntsMolts', 'Punts de venda · diversos', 'cafeteries amb {marca} a la carta'],
+    ['On es veu la marca', 'on.estacioTotal', 'Fitxa d’estació · text del total', '{suports} en {emplacaments}'],
+    ['On es veu la marca', 'on.puntFitxa', 'Fitxa d’estació · punt de venda', '{marca} a la carta'],
+    ['On es veu la marca', 'on.estacioPeu', 'Fitxa d’estació · peu del relleu', '{estacio} · corbes de nivell cada 50 m'],
 
-    ['03 · Les estacions', 'est.titol', 'Títol de l’apartat', 'Les estacions'],
-    ['03 · Les estacions', 'est.meta', 'Subtítol', 'Com han anat les estacions d’FGC aquesta quinzena, amb dades de l’operador.', 1],
-    ['03 · Les estacions', 'est.colEstacio', 'Taula · estació', 'Estació'],
-    ['03 · Les estacions', 'est.colDies', 'Taula · dies oberts', 'Dies oberts'],
-    ['03 · Les estacions', 'est.colVisites', 'Taula · visites', 'Visites'],
-    ['03 · Les estacions', 'est.colKm', 'Taula · km oberts', 'Km oberts'],
-    ['03 · Les estacions', 'est.colPistes', 'Taula · pistes', 'Pistes'],
-    ['03 · Les estacions', 'est.subQuinzena', 'Taula · el període (sota dies oberts i visites)', '{periode}'],
-    ['03 · Les estacions', 'est.subDia', 'Taula · el dia (sota km i pistes)', 'el {data}'],
-    ['03 · Les estacions', 'est.de', 'Taula · «de» (3,5 de 45)', 'de {total}'],
+    ['Les estacions', 'est.titol', 'Títol de l’apartat', 'Les estacions'],
+    ['Les estacions', 'est.meta', 'Subtítol', 'Com han anat les estacions d’FGC aquesta quinzena, amb dades de l’operador.', 1],
+    ['Les estacions', 'est.colEstacio', 'Taula · estació', 'Estació'],
+    ['Les estacions', 'est.colDies', 'Taula · dies oberts', 'Dies oberts'],
+    ['Les estacions', 'est.colVisites', 'Taula · visites acumulades de la temporada', 'Visites acumulades'],
+    ['Les estacions', 'est.colKm', 'Taula · km oberts', 'Km oberts'],
+    ['Les estacions', 'est.colPistes', 'Taula · pistes', 'Pistes'],
+    ['Les estacions', 'est.subQuinzena', 'Taula · el període (sota dies oberts)', '{periode}'],
+    ['Les estacions', 'est.subAcumulat', 'Taula · fins quan compten les visites acumulades', 'temporada, fins al {data}'],
+    ['Les estacions', 'est.subDia', 'Taula · el dia (sota km i pistes)', 'el {data}'],
+    ['Les estacions', 'est.de', 'Taula · «de» (3,5 de 45)', 'de {total}'],
 
     ['Peu', 'peu.contacteTitol', 'Títol del contacte', 'El teu contacte'],
     ['Peu', 'peu.xifresTitol', 'Títol de «com es llegeixen les xifres»', 'Com es llegeixen les xifres'],
-    ['Peu', 'peu.xifres', 'Com es llegeixen les xifres', 'Les impressions són de les publicacions als canals de les estacions. La newsletter es mesura en obertures i els sortejos, en participacions. Les visites compten accessos a l’estació i són dades d’FGC.', 1],
+    ['Peu', 'peu.xifres', 'Com es llegeixen les xifres', 'Les impressions són de les publicacions als canals de les estacions. La newsletter es mesura en obertures i els sortejos, en participacions. Les visites són accessos a l’estació acumulats des de l’inici de la temporada, amb dades d’FGC.', 1],
     ['Peu', 'peu.legal', 'Línia legal', 'Seguiment privat del patrocini de {marca} a les estacions d’FGC · Temporada {temporada} · LINE Sports & Entertainment', 1],
     ['Peu', 'peu.drets', 'Drets i confidencialitat (marques amb disseny sobri)', '© {any} LINE Sports & Entertainment. Tots els drets reservats. Document confidencial per a ús intern de {marca}: no se’n permet la difusió sense autorització. Dades de les estacions: FGC.', 1],
 
@@ -195,7 +209,7 @@
       cal(esNum(s.lat) && esNum(s.lon), `L’estació ${k} no té posició.`);
       cal(s.periodes == null || obj(s.periodes), `Les dades de l’estació ${k} no tenen el format esperat.`);
       for (const [id, p] of Object.entries(s.periodes || {})) {
-        for (const c of ['visites', 'diesOberts', 'km', 'pistes']) cal(p[c] == null || (esNum(p[c]) && p[c] >= 0), `${s.nom}, ${id}: «${c}» no és un número.`);
+        for (const c of ['visites', 'acumulat', 'diesOberts', 'km', 'pistes']) cal(p[c] == null || (esNum(p[c]) && p[c] >= 0), `${s.nom}, ${id}: «${c}» no és un número.`);
       }
     }
     cal(obj(doc.marca) && net(doc.marca.id) && net(doc.marca.nom), 'La marca no té identificador o nom.');
@@ -219,7 +233,8 @@
 
   /* ---------- revisió abans de publicar ---------- */
 
-  const CAMPS_ESTACIO = [['visites', 'visites'], ['diesOberts', 'dies oberts'], ['km', 'km oberts'], ['pistes', 'pistes']];
+  /* Les columnes de la taula d'estacions. «visites» és l'acumulat de la temporada (acumulatDe). */
+  const CAMPS_ESTACIO = [['visites', 'visites acumulades'], ['diesOberts', 'dies oberts'], ['km', 'km oberts'], ['pistes', 'pistes']];
 
   /** Llista de { nivell: 'bloqueja' | 'avisa' | 'nota', text, ves } per a la quinzena que es publica. */
   function revisa(comu, doc, pub) {
@@ -231,13 +246,12 @@
 
     // calendari
     Q.forEach((q, i) => {
-      const ves = { p: 'estacions', bloc: 'calendari' };
+      const ves = i === M ? { p: 'quinzena', camp: 'periode' } : { p: 'textos', bloc: 'calendari' };
       if (!esData(q.inici) || !esData(q.fi)) return add('bloqueja', `La quinzena ${i + 1} del calendari no té les dates completes.`, ves);
       if (q.fi < q.inici) add('bloqueja', `La quinzena ${i + 1} del calendari acaba abans de començar.`, ves);
       if (i && esData(Q[i - 1].fi) && q.inici <= Q[i - 1].fi) add('bloqueja', `La quinzena ${i + 1} del calendari se solapa amb l’anterior.`, ves);
       else if (i && esData(Q[i - 1].fi) && diesEntre(Q[i - 1].fi, q.inici) > 1) add('avisa', `Entre les quinzenes ${i} i ${i + 1} del calendari queden dies sense assignar.`, ves);
       if (q.inici < T.inici || q.fi > T.fi) add('avisa', `La quinzena ${i + 1} surt de les dates de la temporada.`, ves);
-      if (i <= M && !esData(q.publicada)) add('bloqueja', `La quinzena ${i + 1} no té dia de publicació.`, ves);
     });
     if (M < 0) { add('bloqueja', 'No hi ha cap quinzena triada per publicar.', { p: 'quinzena' }); return it; }
     const q = Q[M];
@@ -324,24 +338,25 @@
     // Les dades d'estació són opcionals: una columna sense cap dada no surt a la web i, si no n'hi
     // ha cap, l'apartat 03 tampoc. Només s'avisa d'una columna a mig omplir.
     const periode = (k) => ((comu.estacions[k].periodes || {})[q.id]) || {};
+    const dada = (k, c) => (c === 'visites' ? acumulatDe(comu.estacions[k], Q, M) : periode(k)[c]);
+    const casella = (k, c) => ({ p: 'quinzena', camp: `${c === 'visites' ? 'acumulat' : c}-${k}` });
     const sense = [];
     for (const [c, nomC] of CAMPS_ESTACIO) {
-      const falten = ordre.filter((k) => !esNum(periode(k)[c]));
+      const falten = ordre.filter((k) => !esNum(dada(k, c)));
       if (falten.length === ordre.length) sense.push(nomC);
-      else if (falten.length) add('avisa', `Falten ${nomC === 'visites' ? 'les visites' : nomC === 'pistes' ? 'les pistes' : `els ${nomC}`} ${deNom(llista(falten.map((k) => comu.estacions[k].nom)))}: a la taula hi sortirà un guió.`, c === 'visites' ? { p: 'quinzena', camp: `visites-${falten[0]}` } : { p: 'estacions', q: q.id, k: falten[0] });
+      else if (falten.length) add('avisa', `Falten ${nomC === 'visites acumulades' ? 'les visites acumulades' : nomC === 'pistes' ? 'les pistes' : `els ${nomC}`} ${deNom(llista(falten.map((k) => comu.estacions[k].nom)))}: a la taula hi sortirà un guió.`, casella(falten[0], c));
     }
-    if (ordre.length && sense.length === CAMPS_ESTACIO.length) add('nota', 'No hi ha dades de les estacions per a aquesta quinzena: l’apartat «Les estacions» no sortirà a la web.', { p: 'estacions', q: q.id });
-    else if (sense.length) add('nota', `La taula de «Les estacions» sortirà sense ${llista(sense)}: no n’hi ha cap dada.`, { p: 'estacions', q: q.id });
+    if (ordre.length && sense.length === CAMPS_ESTACIO.length) add('nota', 'No hi ha dades de les estacions per a aquesta quinzena: l’apartat «Les estacions» no sortirà a la web.', { p: 'quinzena', camp: 'estacions-q' });
+    else if (sense.length) add('nota', `La taula de «Les estacions» sortirà sense ${llista(sense)}: no n’hi ha cap dada.`, { p: 'quinzena', camp: 'estacions-q' });
     for (const k of ordre) {
       const e = comu.estacions[k];
       const p = periode(k);
-      const ves = { p: 'estacions', q: q.id, k };
-      // l'acumulat de visites d'FGC (opcional) no pot baixar d'un tall a l'altre
-      const pa = M > 0 ? ((comu.estacions[k].periodes || {})[Q[M - 1].id] || {}).acumulat : 0;
-      if (esNum(p.acumulat) && esNum(pa) && p.acumulat < pa) add('avisa', `${e.nom}: l’acumulat de visites és menor que el del tall anterior.`, { p: 'quinzena', camp: `acumulat-${k}` });
-      if (esNum(p.diesOberts) && p.diesOberts > diesEntre(q.inici, q.fi) + 1) add('avisa', `${e.nom}: més dies oberts que dies té la quinzena.`, ves);
-      if (e.domini && esNum(p.km) && p.km > e.domini.km) add('avisa', `${e.nom}: més km oberts que km té l’estació.`, ves);
-      if (e.domini && esNum(p.pistes) && p.pistes > e.domini.pistes) add('avisa', `${e.nom}: més pistes obertes que pistes té l’estació.`, ves);
+      // les visites acumulades no poden baixar d'un període al següent
+      const pa = M > 0 ? acumulatDe(e, Q, M - 1) : 0;
+      if (esNum(p.acumulat) && esNum(pa) && p.acumulat < pa) add('avisa', `${e.nom}: les visites acumulades (${fmt(p.acumulat)}) són menys que les del període anterior (${fmt(pa)}).`, casella(k, 'visites'));
+      if (esNum(p.diesOberts) && p.diesOberts > diesEntre(q.inici, q.fi) + 1) add('avisa', `${e.nom}: més dies oberts que dies té la quinzena.`, casella(k, 'diesOberts'));
+      if (e.domini && esNum(p.km) && p.km > e.domini.km) add('avisa', `${e.nom}: més km oberts que km té l’estació.`, casella(k, 'km'));
+      if (e.domini && esNum(p.pistes) && p.pistes > e.domini.pistes) add('avisa', `${e.nom}: més pistes obertes que pistes té l’estació.`, casella(k, 'pistes'));
       if (!doc.suports.some((s) => s.estacio === k && actiu(s, q.fi))) add('avisa', `${e.nom} no té cap suport de marca actiu el ${curta(q.fi)}.`, { p: 'marca', k });
     }
 
@@ -354,12 +369,11 @@
         const r = a.valor / v.valor;
         if (r > 1.5 || r < 0.67) add('avisa', `La xifra de «${net(a.titol)}» (${curta(a.data)}) canvia molt respecte de la publicada: de ${fmt(v.valor)} a ${fmt(a.valor)}.`, { p: 'accions', id: a.id });
       }
+      const iPub = pub.comu.quinzenes.findIndex((x) => x.id === q.id);
       for (const k of ordre) {
-        const ara = comu.estacions[k].periodes || {};
-        const vell = ((pub.comu.estacions[k] || {}).periodes) || {};
-        const a = (vell[q.id] || {}).visites;
-        const b = (ara[q.id] || {}).visites;
-        if (a > 0 && esNum(b) && a !== b && (b / a > 1.3 || b / a < 0.77)) add('avisa', `Les visites ${deNom(comu.estacions[k].nom)} canvien molt respecte de les publicades: de ${fmt(a)} a ${fmt(b)}.`, { p: 'quinzena', camp: `visites-${k}` });
+        const a = iPub < 0 || !pub.comu.estacions[k] ? null : acumulatDe(pub.comu.estacions[k], pub.comu.quinzenes, iPub);
+        const b = acumulatDe(comu.estacions[k], Q, M);
+        if (a > 0 && esNum(b) && a !== b && (b / a > 1.3 || b / a < 0.77)) add('avisa', `Les visites acumulades ${deNom(comu.estacions[k].nom)} canvien molt respecte de les publicades: de ${fmt(a)} a ${fmt(b)}.`, casella(k, 'visites'));
       }
     }
     if (comu.mostra) add('nota', 'Les dades estan marcades com a dades de mostra: la web ho indica amb una etiqueta.', { p: 'textos', bloc: 'marca' });
@@ -442,9 +456,9 @@
         const a = ((A.estacions[k] || {}).periodes || {})[q.id];
         const b = (B.estacions[k].periodes || {})[q.id];
         if (!a || !b || igual(a, b)) continue;
-        const parts = CAMPS_ESTACIO.filter(([c]) => a[c] !== b[c]).map(([c, n]) => { const v = (x) => (x == null ? '—' : c === 'visites' ? fmt(x) : dec(x)); return `${n}, de ${v(a[c])} a ${v(b[c])}`; });
-        // l'acumulat de visites (opcional) no surt a la web: si només canvia això, n'hi ha prou de dir-ho
-        if (a.acumulat !== b.acumulat) parts.push(`acumulat de visites d’FGC, de ${a.acumulat == null ? '—' : fmt(a.acumulat)} a ${b.acumulat == null ? '—' : fmt(b.acumulat)}`);
+        // les visites del període (a.visites) són la resta de dos acumulats i es fan soles: no es diuen
+        const parts = CAMPS_ESTACIO.filter(([c]) => c !== 'visites' && a[c] !== b[c]).map(([c, n]) => `${n}, de ${a[c] == null ? '—' : dec(a[c])} a ${b[c] == null ? '—' : dec(b[c])}`);
+        if (a.acumulat !== b.acumulat) parts.unshift(`visites acumulades, de ${a.acumulat == null ? '—' : fmt(a.acumulat)} a ${b.acumulat == null ? '—' : fmt(b.acumulat)}`);
         if (parts.length) f.push(`Has canviat les dades ${deNom(nomEst(k))} de la quinzena ${nomQuinzena(q)}: ${parts.join('; ')}.`);
       }
     }
@@ -452,7 +466,7 @@
     const fitxa = (e) => ({ nom: e.nom, comarca: e.comarca, cota: e.cota, domini: e.domini });
     const fitxes = B.ordre.filter((k) => A.estacions[k] && !igual(fitxa(A.estacions[k]), fitxa(B.estacions[k])));
     if (fitxes.length) f.push(`Has canviat la fitxa ${deNom(llista(fitxes.map(nomEst)))}.`);
-    const cal = (q) => [q.id, q.inici, q.fi, q.publicada];
+    const cal = (q) => [q.id, q.inici, q.fi];
     if (!igual(A.quinzenes.map(cal), B.quinzenes.map(cal)) || !igual(A.temporada, B.temporada)) f.push('Has canviat el calendari de la temporada.');
     // textos i configuració
     const claus = new Set([...Object.keys(A.textos || {}), ...Object.keys(B.textos || {})]);
@@ -468,6 +482,6 @@
   g.NUCLI = {
     MES, MES_DE, MES_NOM, DIA, NUM, TEXTOS, BASE,
     utc, esData, dia, mes, mesDia, diesEntre, fmt, dec, curta, llarga, interval, nomQuinzena, curtQuinzena, quinzenaDe, net, esNum, clona, igual, llista, quants,
-    deNom, textos, compon, talla, publicable, fitxers, actiu, visibles, valida, revisa, canvis, CAMPS_ESTACIO,
+    deNom, textos, acumulatDe, compon, talla, publicable, fitxers, actiu, visibles, valida, revisa, canvis, CAMPS_ESTACIO,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

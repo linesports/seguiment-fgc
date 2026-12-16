@@ -1,9 +1,10 @@
-/* «03 · Les estacions» (manteniment): dades d'FGC per estació i quinzena, comunes a totes les marques,
-   calendari de la temporada i fitxa de cada estació. Totes les dades de la quinzena són opcionals. */
+/* Dades d'FGC per estació i quinzena (comunes a totes les marques) i calendari de la temporada.
+   No té pantalla pròpia (checkpoint del 15/12): les dades de cada quinzena s'entren a «Aquesta quinzena»
+   i el calendari és a «Configuració». La fitxa de cada estació (nom, cotes, domini, posició al mapa) no
+   canvia durant la temporada i ja no s'edita des d'aquí: és a dades/comu.json. */
 (function () {
-  const { N, h, camp, entrada, data, tria, numero, boto, viu, detalls, avisa, confirma } = window.U;
+  const { N, h, camp, entrada, data, boto } = window.U;
   const ED = window.ED;
-  const P = (window.PANTALLES = window.PANTALLES || {});
 
   const nomQ = (q) => (N.esData(q.inici) && N.esData(q.fi) ? N.nomQuinzena(q) : 'sense dates');
 
@@ -18,42 +19,34 @@
       if (!Object.keys(p).length) delete Pd[qid];
     },
   });
-  ED.cella = cella; // «Aquesta quinzena» hi entra les visites
+  ED.cella = cella;
 
-  function dades(arrel) {
-    const { comu, doc } = ED;
-    const Q = comu.quinzenes;
-    const M = Math.max(0, ED.idx(doc.quinzena));
-    const qid = Q.some((q) => q.id === ED.sel.qEst) ? ED.sel.qEst : Q[M].id;
-    const i = ED.idx(qid);
-    const q = Q[i];
-    const dies = N.esData(q.inici) && N.esData(q.fi) ? N.diesEntre(q.inici, q.fi) + 1 : 0;
-    const sel = h('select', { dataset: { f: 'tria-q-estacions' }, onchange: () => { ED.sel.qEst = sel.value; ED.pinta(); } },
-      Q.map((x, j) => h('option', { value: x.id, selected: x.id === qid }, `${j + 1} · ${nomQ(x)}${j === M ? ' · la que es prepara' : ''}`)));
-    const fila = (k) => {
-      const e = comu.estacions[k];
-      const fora = !doc.marca.estacions.includes(k);
-      const nom = `${e.nom}, `;
-      const n = (c, o) => { const el = numero(cella(k, qid, c), 'v', { f: `${c}-${k}`, ...o }); el.setAttribute('aria-label', nom + o.nom); return el; };
-      return h('tr', { dataset: { f: `est-${k}` } },
-        h('th', { scope: 'row' }, e.nom, fora ? h('small', 'No surt a la web d’aquesta marca') : null),
-        h('td', n('diesOberts', { nom: 'dies oberts' }), h('small', dies ? `de ${dies}` : '')),
-        h('td', n('visites', { nom: 'visites' })),
-        h('td', n('km', { nom: 'km oberts', decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : '')),
-        h('td', n('pistes', { nom: 'pistes obertes' }), h('small', e.domini ? `de ${e.domini.pistes}` : '')));
-    };
-    arrel.append(h('section.bloc',
-      h('h2', 'Dades de la quinzena'),
-      h('p.ajuda', `Són dades d’FGC, comunes a totes les marques: s’escriuen un sol cop${ED.marques.length > 1 ? ' i serveixen per a totes' : ''}.`),
-      camp('Quinzena', sel, { classe: 'en-linia' }),
-      h('div.taula-dades', h('table',
-        h('thead', h('tr', h('th', 'Estació'), h('th', 'Dies oberts'), h('th', 'Visites'), h('th', 'Km oberts'), h('th', 'Pistes obertes'))),
-        h('tbody', comu.ordre.map(fila)))),
-      h('p.ajuda', `Dies oberts i visites, durant la quinzena. Km i pistes, els oberts el ${N.esData(q.fi) ? N.curta(q.fi) : 'darrer dia'}. Les visites també es poden entrar des de «Aquesta quinzena».`),
-      h('p.ajuda', 'Tot és opcional: una columna sense cap dada no surt a la web i, si no n’hi ha cap, l’apartat 03 tampoc. En una columna a mig omplir, la web posa un guió on falta la dada.')));
+  /* Visites acumulades de la temporada, que és l'única xifra de visites que s'escriu i que surt a la web.
+     Ensenya el mateix que la web (N.acumulatDe): la xifra escrita o, en dades d'abans, la suma dels períodes.
+     Les visites de cada període (acumulat menys l'acumulat anterior) es dedueixen soles i es guarden per al
+     report de final de temporada: no s'escriuen ni es veuen enlloc. */
+  function derivaVisites(k) {
+    const Q = ED.comu.quinzenes;
+    const e = ED.comu.estacions[k];
+    Q.forEach((q, i) => {
+      const a = cella(k, q.id, 'acumulat').v;
+      if (!N.esNum(a)) return;
+      const abans = i ? N.acumulatDe(e, Q, i - 1) : 0;
+      cella(k, q.id, 'visites').v = N.esNum(abans) && a >= abans ? a - abans : null;
+    });
   }
+  ED.acumulat = (k, i) => ({
+    get v() { return N.acumulatDe(ED.comu.estacions[k], ED.comu.quinzenes, i); },
+    set v(x) {
+      const qid = ED.comu.quinzenes[i].id;
+      cella(k, qid, 'acumulat').v = x;
+      if (x == null) cella(k, qid, 'visites').v = null; // buidar la casella buida també la web
+      derivaVisites(k);
+    },
+  });
 
-  function calendari() {
+  /** El calendari de la temporada: les dates de cada quinzena. El dia de publicació no s'escriu: és el dia que es publica. */
+  ED.calendari = function () {
     const { comu, doc } = ED;
     const Q = comu.quinzenes;
     const usada = (q) => q.id === doc.quinzena || (ED.publicat && ED.publicat.font.doc.quinzena === q.id) || N.net(((doc.quinzenes || {})[q.id] || {}).titular)
@@ -64,53 +57,23 @@
       while (Q.some((q) => q.id === `q${String(n).padStart(2, '0')}`)) n++;
       const inici = N.esData(u.fi) ? N.mesDia(u.fi, 1) : '';
       const fi = inici ? N.mesDia(inici, 14) : '';
-      Q.push({ id: `q${String(n).padStart(2, '0')}`, inici, fi, publicada: fi ? N.mesDia(fi, 3) : '' });
+      Q.push({ id: `q${String(n).padStart(2, '0')}`, inici, fi });
       if (fi && fi > comu.temporada.fi) comu.temporada.fi = fi;
       ED.canvi(); ED.pinta();
     };
     return [
-      h('p.ajuda', 'Les dates de cada quinzena i el dia que es publica. La web posa «Actualitzat el» amb el dia de publicació.'),
+      h('p.ajuda', `Les dates de cada quinzena. Són les mateixes per a les tres marques. La que es prepara també es pot canviar des de «Aquesta quinzena».`),
       h('div.parell.tres',
         camp('Nom de la temporada', entrada(comu.temporada, 'nom', { placeholder: '2026–27' })),
         camp('Primer dia', data(comu.temporada, 'inici')), camp('Darrer dia', data(comu.temporada, 'fi'))),
       h('div.taula-dades', h('table',
-        h('thead', h('tr', h('th', 'Quinzena'), h('th', 'Comença'), h('th', 'Acaba'), h('th', 'Es publica el'), h('th', ''))),
+        h('thead', h('tr', h('th', 'Quinzena'), h('th', 'Comença'), h('th', 'Acaba'), h('th', ''))),
         h('tbody', Q.map((q, i) => h('tr',
           h('th', { scope: 'row' }, String(i + 1), q.id === doc.quinzena ? h('small', 'la que es prepara') : null),
-          h('td', data(q, 'inici', { f: `cal-inici-${q.id}` })), h('td', data(q, 'fi', { f: `cal-fi-${q.id}` })), h('td', data(q, 'publicada', { f: `cal-pub-${q.id}` })),
+          h('td', data(q, 'inici', { f: `cal-inici-${q.id}` })), h('td', data(q, 'fi', { f: `cal-fi-${q.id}` })),
           h('td', i === Q.length - 1 && Q.length > 1 && !usada(q) ? boto('Treu', () => { Q.pop(); ED.canvi(); ED.pinta(); }, { classe: 'discret' }) : null)))))),
       boto('Afegeix una quinzena al final', afegeix),
     ];
-  }
-
-  function fitxes() {
-    const { comu } = ED;
-    const COSTATS = [['', 'Automàtic'], ['dreta', 'A la dreta'], ['esquerra', 'A l’esquerra'], ['dalt', 'A dalt'], ['baix', 'A baix']];
-    return [
-      h('p.ajuda', 'El que la web diu de cada estació. La posició situa el punt al mapa; el costat de l’etiqueta només cal tocar-lo si dos noms se solapen.'),
-      comu.ordre.map((k) => {
-        const e = comu.estacions[k];
-        e.domini = e.domini || { km: null, pistes: null };
-        e.cota = Array.isArray(e.cota) ? e.cota : [null, null];
-        const etq = { get v() { return e.etiqueta || ''; }, set v(x) { if (x) e.etiqueta = x; else delete e.etiqueta; } };
-        return h('div.anterior', h('h3', e.nom),
-          h('div.parell.quatre',
-            camp('Nom', entrada(e, 'nom')), camp('Comarca', entrada(e, 'comarca')),
-            camp('Cota mínima (m)', numero(e.cota, 0)), camp('Cota màxima (m)', numero(e.cota, 1)),
-            camp('Km esquiables', numero(e.domini, 'km', { decimals: true })), camp('Pistes', numero(e.domini, 'pistes')),
-            camp('Latitud', numero(e, 'lat', { decimals: true })), camp('Longitud', numero(e, 'lon', { decimals: true })),
-            camp('Etiqueta al mapa', tria(etq, 'v', COSTATS))));
-      }),
-      h('p.ajuda', 'Donar d’alta una estació nova demana també el seu fitxer de relleu: es fa una vegada, amb suport tècnic.'),
-    ];
-  }
-
-  P.estacions = function (arrel) {
-    arrel.append(h('header.p-cap', h('p.p-sobre', 'Manteniment · apartat 03 de la web'), h('h1', 'Les estacions'),
-      h('p.p-nota', 'Com han anat les estacions durant la quinzena, amb dades de l’operador. No cal tocar-ho cada quinzena: si no hi ha dades, l’apartat no surt.')));
-    dades(arrel);
-    arrel.append(
-      detalls('calendari', 'Calendari de la temporada', calendari(), { classe: 'bloc' }),
-      detalls('fitxes', 'Fitxa de cada estació', fitxes(), { classe: 'bloc' }));
   };
+  ED.nomQ = nomQ;
 })();

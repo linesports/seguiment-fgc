@@ -6,7 +6,7 @@
   const ED = window.ED;
   const P = window.PANTALLES;
 
-  const SECCIO = { quinzena: 'novetats', accions: 'novetats', marca: 'presencia', estacions: 'estacions', publicar: 'novetats' };
+  const SECCIO = { quinzena: 'novetats', accions: 'novetats', marca: 'presencia', publicar: 'novetats' };
 
   ED.pinta = function (o = {}) {
     const arrel = $('#pantalla');
@@ -37,6 +37,8 @@
 
   /** Porta a la pantalla i al camp que assenyala un avís de la revisió. */
   ED.ves = function (v) {
+    // «Les estacions» ja no té pantalla: les dades són a «Aquesta quinzena» i el calendari, a «Configuració»
+    if (v && v.p === 'estacions') v = v.bloc === 'calendari' ? { p: 'textos', bloc: 'calendari' } : { p: 'quinzena', camp: v.k ? `acumulat-${v.k}` : 'estacions-q' };
     if (!v || !P[v.p]) return;
     // les accions no tenen pantalla de llista: són a «Aquesta quinzena»
     if (v.p === 'accions' && !v.id) { v = { p: 'quinzena', camp: 'accions' }; ED.sel.oberts.add('altres'); }
@@ -57,10 +59,10 @@
       estacio = v.k || (s && s.estacio) || (pv && pv.estacio) || null;
       // la pantalla ensenya una estació cada vegada: s'obre la del suport o punt de venda que s'assenyala
       if (estacio) ED.sel.estMarca = estacio;
-    } else if (v.p === 'estacions') {
-      if (v.bloc) { ED.sel.oberts.add(v.bloc); f = v.bloc; } else { if (v.q) ED.sel.qEst = v.q; f = v.k ? `est-${v.k}` : null; }
     } else if (v.p === 'textos') {
+      // cada bloc de «Configuració» és plegat: s'obre el que s'assenyala
       f = v.bloc || null;
+      if (v.bloc) ED.sel.oberts.add(v.bloc);
       if (v.bloc === 'tipus') ED.sel.oberts.add('ll-tipus');
     }
     ED.pinta({ amunt: true });
