@@ -1,12 +1,12 @@
 {
  "data": "2026-12-16",
- "capturat": "2026-12-16T04:26:29.294Z",
+ "capturat": "2026-12-16T19:31:51.072Z",
  "estacions": {
   "boi-taull": {
    "oberta": true,
-   "km_oberts": 11,
+   "km_oberts": 13,
    "km_total": 45,
-   "pistes_obertes": 9,
+   "pistes_obertes": 10,
    "pistes_total": 43,
    "font": "https://api.pirineu365.cat/api/v1/web/stations/20/report?days_offset=0&format=json&language=ca",
    "estat": "open",
@@ -24,9 +24,9 @@
   },
   "port-aine": {
    "oberta": true,
-   "km_oberts": 7,
+   "km_oberts": 8,
    "km_total": 27,
-   "pistes_obertes": 6,
+   "pistes_obertes": 7,
    "pistes_total": 25,
    "font": "https://api.pirineu365.cat/api/v1/web/stations/19/report?days_offset=0&format=json&language=ca",
    "estat": "open",
