@@ -1,8 +1,8 @@
-// Versió publicada el 2026-12-10T10:19:08.656Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-16T13:01:59.997Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
- "publicada": "q05",
+ "publicada": "q01",
  "marca": {
   "id": "ebro",
   "nom": "EBRO",
@@ -229,7 +229,7 @@ window.DADES = {
  ],
  "temporada": {
   "nom": "2026–27",
-  "inici": "2026-12-05",
+  "inici": "2026-12-20",
   "fi": "2027-04-11",
   "font": "FGC · Turisme de Muntanya"
  },
@@ -243,41 +243,9 @@ window.DADES = {
  "quinzenes": [
   {
    "id": "q01",
-   "inici": "2026-12-05",
-   "fi": "2026-12-15",
-   "publicada": "2026-12-18",
-   "titular": "",
-   "text": ""
-  },
-  {
-   "id": "q02",
-   "inici": "2026-12-16",
-   "fi": "2026-12-31",
-   "publicada": "2027-01-03",
-   "titular": "",
-   "text": ""
-  },
-  {
-   "id": "q03",
-   "inici": "2027-01-01",
-   "fi": "2027-01-15",
-   "publicada": "2027-01-18",
-   "titular": "",
-   "text": ""
-  },
-  {
-   "id": "q04",
-   "inici": "2027-01-16",
-   "fi": "2027-01-31",
-   "publicada": "2027-02-03",
-   "titular": "",
-   "text": ""
-  },
-  {
-   "id": "q05",
-   "inici": "2027-02-01",
-   "fi": "2027-02-15",
-   "publicada": "2027-02-18",
+   "inici": "2026-12-20",
+   "fi": "2027-01-05",
+   "publicada": "2027-01-08",
    "titular": "",
    "text": "",
    "portada": {
@@ -288,7 +256,31 @@ window.DADES = {
    }
   },
   {
-   "id": "q06",
+   "id": "q02",
+   "inici": "2027-01-06",
+   "fi": "2027-01-15",
+   "publicada": "2027-01-18",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q03",
+   "inici": "2027-01-16",
+   "fi": "2027-01-31",
+   "publicada": "2027-02-03",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q04",
+   "inici": "2027-02-01",
+   "fi": "2027-02-15",
+   "publicada": "2027-02-18",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q05",
    "inici": "2027-02-16",
    "fi": "2027-02-28",
    "publicada": "2027-03-03",
@@ -296,7 +288,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q07",
+   "id": "q06",
    "inici": "2027-03-01",
    "fi": "2027-03-15",
    "publicada": "2027-03-18",
@@ -304,7 +296,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q08",
+   "id": "q07",
    "inici": "2027-03-16",
    "fi": "2027-03-31",
    "publicada": "2027-04-03",
@@ -312,7 +304,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q09",
+   "id": "q08",
    "inici": "2027-04-01",
    "fi": "2027-04-11",
    "publicada": "2027-04-14",
@@ -346,30 +338,6 @@ window.DADES = {
    "logo": "recursos/estacions/boi-taull.png",
    "periodes": {
     "q01": {
-     "visites": 8060,
-     "diesOberts": 9,
-     "km": 23.5,
-     "pistes": 23
-    },
-    "q02": {
-     "visites": 31170,
-     "diesOberts": 15,
-     "km": 35.1,
-     "pistes": 34
-    },
-    "q03": {
-     "visites": 20450,
-     "diesOberts": 13,
-     "km": 41,
-     "pistes": 40
-    },
-    "q04": {
-     "visites": 20410,
-     "diesOberts": 16,
-     "km": 42.2,
-     "pistes": 41
-    },
-    "q05": {
      "visites": 19880,
      "diesOberts": 13,
      "km": 44.7,
@@ -394,30 +362,6 @@ window.DADES = {
    "logo": "recursos/estacions/espot.png",
    "periodes": {
     "q01": {
-     "visites": 7090,
-     "diesOberts": 11,
-     "km": 13,
-     "pistes": 13
-    },
-    "q02": {
-     "visites": 22970,
-     "diesOberts": 16,
-     "km": 21.2,
-     "pistes": 20
-    },
-    "q03": {
-     "visites": 17240,
-     "diesOberts": 15,
-     "km": 22,
-     "pistes": 21
-    },
-    "q04": {
-     "visites": 12500,
-     "diesOberts": 14,
-     "km": 24.5,
-     "pistes": 24
-    },
-    "q05": {
      "visites": 15870,
      "diesOberts": 15,
      "km": 24.8,
@@ -442,30 +386,6 @@ window.DADES = {
    "logo": "recursos/estacions/port-aine.png",
    "periodes": {
     "q01": {
-     "visites": 4540,
-     "diesOberts": 9,
-     "km": 15.2,
-     "pistes": 14
-    },
-    "q02": {
-     "visites": 19240,
-     "diesOberts": 16,
-     "km": 21,
-     "pistes": 20
-    },
-    "q03": {
-     "visites": 14260,
-     "diesOberts": 15,
-     "km": 24.2,
-     "pistes": 23
-    },
-    "q04": {
-     "visites": 12920,
-     "diesOberts": 16,
-     "km": 26.2,
-     "pistes": 24
-    },
-    "q05": {
      "visites": 14120,
      "diesOberts": 15,
      "km": 25.5,
@@ -491,30 +411,6 @@ window.DADES = {
    "etiqueta": "esquerra",
    "periodes": {
     "q01": {
-     "visites": 18720,
-     "diesOberts": 9,
-     "km": 38.2,
-     "pistes": 33
-    },
-    "q02": {
-     "visites": 69180,
-     "diesOberts": 15,
-     "km": 59,
-     "pistes": 51
-    },
-    "q03": {
-     "visites": 50870,
-     "diesOberts": 15,
-     "km": 66.4,
-     "pistes": 57
-    },
-    "q04": {
-     "visites": 42260,
-     "diesOberts": 16,
-     "km": 68.4,
-     "pistes": 59
-    },
-    "q05": {
      "visites": 42740,
      "diesOberts": 13,
      "km": 65.7,
@@ -540,30 +436,6 @@ window.DADES = {
    "etiqueta": "baix",
    "periodes": {
     "q01": {
-     "visites": 7100,
-     "diesOberts": 11,
-     "km": 4.1,
-     "pistes": 6
-    },
-    "q02": {
-     "visites": 21000,
-     "diesOberts": 16,
-     "km": 5.7,
-     "pistes": 8
-    },
-    "q03": {
-     "visites": 16010,
-     "diesOberts": 15,
-     "km": 7.1,
-     "pistes": 10
-    },
-    "q04": {
-     "visites": 14180,
-     "diesOberts": 15,
-     "km": 7,
-     "pistes": 10
-    },
-    "q05": {
      "visites": 15790,
      "diesOberts": 15,
      "km": 7.5,
@@ -589,30 +461,6 @@ window.DADES = {
    "etiqueta": "dalt",
    "periodes": {
     "q01": {
-     "visites": 1170,
-     "diesOberts": 4,
-     "km": 7.2,
-     "pistes": 7
-    },
-    "q02": {
-     "visites": 11300,
-     "diesOberts": 16,
-     "km": 11.3,
-     "pistes": 12
-    },
-    "q03": {
-     "visites": 6510,
-     "diesOberts": 13,
-     "km": 12.3,
-     "pistes": 13
-    },
-    "q04": {
-     "visites": 6210,
-     "diesOberts": 14,
-     "km": 12.6,
-     "pistes": 13
-    },
-    "q05": {
      "visites": 7380,
      "diesOberts": 15,
      "km": 13.3,
@@ -623,228 +471,11 @@ window.DADES = {
  },
  "accions": [
   {
-   "id": "ebr-c01",
-   "tipus": "contingut",
-   "titol": "Pujant a pistes: primer dia",
-   "text": "Fotografia des del seient del copilot, el dia d’obertura.",
-   "data": "2026-12-06",
-   "fins": "",
-   "estacions": [
-    "boi-taull"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 15200,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-m01",
-   "tipus": "comunitat",
-   "titol": "EBRO es presenta a la comunitat",
-   "text": "Primer enviament de la temporada, amb el calendari de Drive Market.",
-   "data": "2026-12-10",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 11840,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-c02",
-   "tipus": "contingut",
-   "titol": "Així ens hem despertat",
-   "text": "La vall de bon matí, abans que obri el cremallera.",
-   "data": "2026-12-12",
-   "fins": "",
-   "estacions": [
-    "vall-de-nuria"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 18900,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-s01",
-   "tipus": "sorteig",
-   "titol": "Sorteig de dos forfets de dia",
-   "text": "Sorteig de Nadal entre els seguidors de Pirineu 365.",
-   "data": "2026-12-19",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 3150,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-c03",
-   "tipus": "contingut",
-   "titol": "La primera pujada amb…",
-   "text": "Un esquiador de l’estació explica la seva primera pujada de l’hivern.",
-   "data": "2026-12-22",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 24600,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-d01",
-   "tipus": "drive",
-   "titol": "Drive Market a La Molina",
-   "text": "Exposició de vehicles i proves de conducció a la plaça de l’estació.",
-   "data": "2026-12-26",
-   "fins": "2026-12-27",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 88,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-c04",
-   "tipus": "contingut",
-   "titol": "Ruta en família: de Castellar de n’Hug a La Molina",
-   "text": "Guia descarregable de la ruta pel coll de la Creueta, amb l’S900.",
-   "data": "2027-01-05",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 31700,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/ebro/rutes.webp",
-     "alt": "Guia de la ruta de Castellar de n’Hug a La Molina, amb un EBRO S900 i una família a la neu",
-     "peu": "Imatge conceptual del pla d’activació · mostra",
-     "amplada": 1086,
-     "alcada": 1192,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "ebr-x01",
-   "tipus": "convidats",
-   "titol": "Sunset EBRO a Port Ainé",
-   "text": "Sopar al refugi i baixada amb frontal per a clients de la marca.",
-   "data": "2027-01-09",
-   "fins": "",
-   "estacions": [
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 38,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/ebro/sunset.webp",
-     "alt": "Esquiadors amb frontal baixen per una pista al capvespre",
-     "peu": "Imatge conceptual del pla d’activació · mostra",
-     "amplada": 897,
-     "alcada": 981,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "ebr-c05",
-   "tipus": "contingut",
-   "titol": "POV: només porto l’imprescindible",
-   "text": "Reel del maleter abans de sortir cap a pistes.",
-   "data": "2027-01-10",
-   "fins": "",
-   "estacions": [
-    "vallter"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 19300,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-m02",
-   "tipus": "comunitat",
-   "titol": "Campanya «Forfet de temporada de regal»",
-   "text": "Enviament a la comunitat amb la promoció per a nous clients.",
-   "data": "2027-01-12",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 14020,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-s02",
-   "tipus": "sorteig",
-   "titol": "Sorteig del forfet de temporada",
-   "text": "Segon sorteig de la temporada a Pirineu 365.",
-   "data": "2027-01-20",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 4410,
-   "mitjans": []
-  },
-  {
-   "id": "ebr-x02",
-   "tipus": "convidats",
-   "titol": "Cursa EBRO M Dealer a La Molina",
-   "text": "Jornada amb la xarxa de concessionaris: cursa, forfets i activació a pistes.",
-   "data": "2027-01-23",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 64,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/ebro/cursa-concessionaris.webp",
-     "alt": "Una corredora baixa un eslàlom amb el pitral d’EBRO; al fons, flybanners i un vehicle de la marca",
-     "peu": "Imatge conceptual del pla d’activació · mostra",
-     "amplada": 1086,
-     "alcada": 1192,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "ebr-c06",
-   "tipus": "contingut",
-   "titol": "La mateixa pujada",
-   "text": "El mateix revolt, fotografiat cada setmana de l’hivern.",
-   "data": "2027-01-28",
-   "fins": "",
-   "estacions": [
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 22800,
-   "mitjans": []
-  },
-  {
    "id": "ebr-c07",
    "tipus": "contingut",
    "titol": "Pujant a pistes",
    "text": "Fotografia des del seient del copilot, a punt d’arribar a l’estació.",
-   "data": "2027-02-02",
+   "data": "2026-12-22",
    "fins": "",
    "estacions": [
     "la-molina"
@@ -896,7 +527,7 @@ window.DADES = {
    "tipus": "contingut",
    "titol": "Així ens hem despertat",
    "text": "Post de matinada amb la primera llum sobre les pistes.",
-   "data": "2027-02-04",
+   "data": "2026-12-24",
    "fins": "",
    "estacions": [
     "port-aine"
@@ -939,8 +570,8 @@ window.DADES = {
    "tipus": "drive",
    "titol": "Drive Market a La Molina",
    "text": "Exposició de vehicles, equip comercial i proves de conducció per la carretera d’accés.",
-   "data": "2027-02-06",
-   "fins": "2027-02-07",
+   "data": "2026-12-26",
+   "fins": "2026-12-27",
    "estacions": [
     "la-molina"
    ],
@@ -998,7 +629,7 @@ window.DADES = {
    "tipus": "comunitat",
    "titol": "Recordatori del forfet de temporada de regal",
    "text": "Segon enviament de la campanya de conversió.",
-   "data": "2027-02-09",
+   "data": "2026-12-29",
    "fins": "",
    "estacions": [],
    "totes": true,
@@ -1011,7 +642,7 @@ window.DADES = {
    "tipus": "contingut",
    "titol": "El quiz de la pujada",
    "text": "Story interactiva: «A quina cota trobem neu avui?».",
-   "data": "2027-02-10",
+   "data": "2026-12-30",
    "fins": "",
    "estacions": [
     "espot"
@@ -1063,7 +694,7 @@ window.DADES = {
    "tipus": "sorteig",
    "titol": "Sorteig de dos forfets de dia",
    "text": "Sorteig de la quinzena entre els seguidors de Pirineu 365.",
-   "data": "2027-02-11",
+   "data": "2026-12-31",
    "fins": "",
    "estacions": [],
    "totes": true,
@@ -1098,7 +729,7 @@ window.DADES = {
    "format": "Cúpula de telecadira",
    "ubicacio": "Telecadira Mulleres, cota 2020",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1139,7 +770,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Express",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1149,7 +780,7 @@ window.DADES = {
    "format": "Respatller de telecadira",
    "ubicacio": "Telecadira Mulleres",
    "quantitat": 120,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1159,7 +790,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Paret del solàrium, a l’edifici de serveis de cota 2020",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1180,7 +811,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Paret de l’edifici Taller, al pàrquing inferior",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1211,7 +842,7 @@ window.DADES = {
    "format": "Vehicle exposat",
    "ubicacio": "Plataforma del Pla de Vaques, cota 2020",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1232,7 +863,7 @@ window.DADES = {
    "format": "Banderola",
    "ubicacio": "Pàrquings inferior i superior",
    "quantitat": 8,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1253,7 +884,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira El Bosc",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1274,7 +905,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Jet Cim",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1284,7 +915,7 @@ window.DADES = {
    "format": "Vehicle exposat",
    "ubicacio": "Caseta de serveis de Pista Llarga",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1315,7 +946,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Faldó de la caseta de serveis de Pista Llarga",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1336,7 +967,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Façana frontal de l’edifici d’oficines del Telecabina",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1357,7 +988,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Edifici de Pista Llarga",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1378,7 +1009,7 @@ window.DADES = {
    "format": "Vehicle exposat",
    "ubicacio": "Cap de Comella, estació superior",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1419,7 +1050,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Cap de Comella, estació superior",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1450,7 +1081,7 @@ window.DADES = {
    "format": "Vehicle exposat",
    "ubicacio": "Cap de Comella, estació inferior",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1471,7 +1102,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Cap de Comella, estació inferior",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1492,7 +1123,7 @@ window.DADES = {
    "format": "Cúpula de telecadira",
    "ubicacio": "Telecadira Cap de Comella, estació inferior",
    "quantitat": 3,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1533,7 +1164,7 @@ window.DADES = {
    "format": "Cúpula de telecadira",
    "ubicacio": "Telecadira Cap de Comella, estació superior",
    "quantitat": 3,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1564,7 +1195,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Torrent Negre",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1574,7 +1205,7 @@ window.DADES = {
    "format": "Bandera",
    "ubicacio": "Pàrquing del Telecabina",
    "quantitat": 8,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1584,7 +1215,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Slàlom tecnològic · porta de sortida",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1655,7 +1286,7 @@ window.DADES = {
    "format": "Dibond",
    "ubicacio": "Slàlom tecnològic · darrere de la porta de sortida",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1665,7 +1296,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Slàlom tecnològic · interior de la porta",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1686,7 +1317,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Slàlom tecnològic · lector de forfets",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1707,7 +1338,7 @@ window.DADES = {
    "format": "Pòster",
    "ubicacio": "Slàlom tecnològic · interior de la porta",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1717,7 +1348,7 @@ window.DADES = {
    "format": "Lona perimetral",
    "ubicacio": "Slàlom tecnològic",
    "quantitat": 80,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1727,7 +1358,7 @@ window.DADES = {
    "format": "Porta de competició",
    "ubicacio": "Slàlom tecnològic",
    "quantitat": 32,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1737,7 +1368,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Magatzem de material del slàlom tecnològic",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1758,7 +1389,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira La Pala",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1789,7 +1420,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Jordi Pujol",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1810,15 +1441,16 @@ window.DADES = {
    "id": "ebr-v01",
    "estacio": "la-molina",
    "nom": "Plaça de l’estació",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   },
   {
    "id": "ebr-v02",
    "estacio": "boi-taull",
    "nom": "Base de Boí Taüll",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   }
  ]
 };
+window.DADES_QUAN = "2026-12-16T13:01:59.997Z";
