@@ -835,3 +835,4 @@ window.DADES = {
   }
  ]
 };
+window.DADES_QUAN = "2026-12-15T10:28:47.072Z";
