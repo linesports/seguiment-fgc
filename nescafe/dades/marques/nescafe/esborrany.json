@@ -40,22 +40,6 @@
  "quinzena": "q01",
  "quinzenes": {
   "q01": {
-   "titular": "La temporada arrenca amb Nescafé a les sis estacions.",
-   "text": "Els suports ja són a lloc, el producte ha entrat a cinc cafeteries i han sortit les primeres publicacions des de Boí Taüll i Espot."
-  },
-  "q02": {
-   "titular": "Primer cafè de la temporada a La Molina.",
-   "text": "Dos dies de degustació a peu de pista per Nadal i un sorteig a Pirineu 365 que ha portat 1.290 contactes nous."
-  },
-  "q03": {
-   "titular": "Quinzena de continuïtat a Vall de Núria i Vallter.",
-   "text": "Dues publicacions als canals de les estacions i el bloc de Nescafé a la newsletter de gener."
-  },
-  "q04": {
-   "titular": "Cafè a la base d’Espot i segon sorteig de la temporada.",
-   "text": "Una jornada de degustació en ple cap de setmana i el sorteig dels forfets de temporada a Pirineu 365."
-  },
-  "q05": {
    "titular": "Dos dies de cafè a peu de pista a Boí Taüll.",
    "text": "Degustació, fotografia de record i reportatge en vídeo a la terrassa de la base, amb 410 fotografies impreses.",
    "portada": {
@@ -64,14 +48,6 @@
     "x": 0,
     "y": 50
    }
-  },
-  "q06": {
-   "titular": "",
-   "text": ""
-  },
-  "q07": {
-   "titular": "",
-   "text": ""
   }
  },
  "tipus": [
@@ -206,170 +182,11 @@
  ],
  "accions": [
   {
-   "id": "online-038",
-   "tipus": "contingut",
-   "titol": "Bon dia des de Port Ainé",
-   "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2026-12-18",
-   "fins": "",
-   "estacions": [
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 27400,
-   "mitjans": []
-  },
-  {
-   "id": "online-059",
-   "tipus": "sorteig",
-   "titol": "Sorteig de Nadal: un cap de setmana a la neu",
-   "text": "Sorteig a la web de Pirineu 365 amb registre i consentiment comercial.",
-   "data": "2026-12-18",
-   "fins": "2026-12-31",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 3420,
-   "mitjans": []
-  },
-  {
-   "id": "online-039",
-   "tipus": "contingut",
-   "titol": "Pausa a peu de pista",
-   "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2026-12-24",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 42000,
-   "mitjans": []
-  },
-  {
-   "id": "activacio-062",
-   "tipus": "jornada",
-   "titol": "Primer cafè de la temporada",
-   "text": "Punt Nescafé amb degustació.",
-   "data": "2026-12-27",
-   "fins": "2026-12-28",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 3600,
-   "mitjans": []
-  },
-  {
-   "id": "online-040",
-   "tipus": "contingut",
-   "titol": "Bon dia des de Vall de Núria",
-   "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2027-01-03",
-   "fins": "",
-   "estacions": [
-    "vall-de-nuria"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 13900,
-   "mitjans": []
-  },
-  {
-   "id": "online-041",
-   "tipus": "contingut",
-   "titol": "Pausa a peu de pista",
-   "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2027-01-09",
-   "fins": "",
-   "estacions": [
-    "vallter"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 26100,
-   "mitjans": []
-  },
-  {
-   "id": "online-055",
-   "tipus": "newsletter",
-   "titol": "Bloc Nescafé a la newsletter",
-   "text": "Bloc de marca amb l’agenda d’activacions del mes.",
-   "data": "2027-01-09",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 14180,
-   "mitjans": []
-  },
-  {
-   "id": "online-060",
-   "tipus": "sorteig",
-   "titol": "Sorteig Pirineu 365: forfets de temporada",
-   "text": "Sorteig a la web de Pirineu 365 amb registre i consentiment comercial.",
-   "data": "2027-01-16",
-   "fins": "2027-01-31",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 3180,
-   "mitjans": []
-  },
-  {
-   "id": "online-042",
-   "tipus": "contingut",
-   "titol": "Bon dia des de Boí Taüll",
-   "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2027-01-18",
-   "fins": "",
-   "estacions": [
-    "boi-taull"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 20700,
-   "mitjans": []
-  },
-  {
-   "id": "activacio-063",
-   "tipus": "jornada",
-   "titol": "Cafè a la base d’Espot",
-   "text": "Punt Nescafé amb degustació.",
-   "data": "2027-01-23",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 1200,
-   "mitjans": []
-  },
-  {
-   "id": "online-043",
-   "tipus": "contingut",
-   "titol": "Pausa a peu de pista",
-   "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2027-01-24",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 13200,
-   "mitjans": []
-  },
-  {
    "id": "online-044",
    "tipus": "contingut",
    "titol": "Bon dia des de Port Ainé",
    "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2027-02-03",
+   "data": "2026-12-22",
    "fins": "",
    "estacions": [
     "port-aine"
@@ -412,8 +229,8 @@
    "tipus": "jornada",
    "titol": "Jornada Nescafé a Boí Taüll",
    "text": "Punt Nescafé amb degustació, fotografia de record i reportatge en vídeo.",
-   "data": "2027-02-07",
-   "fins": "2027-02-08",
+   "data": "2026-12-26",
+   "fins": "2026-12-27",
    "estacions": [
     "boi-taull"
    ],
@@ -483,7 +300,7 @@
    "tipus": "contingut",
    "titol": "Pausa a peu de pista",
    "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2027-02-09",
+   "data": "2026-12-28",
    "fins": "",
    "estacions": [
     "la-molina"
@@ -526,38 +343,12 @@
    "tipus": "newsletter",
    "titol": "Bloc Nescafé a la newsletter",
    "text": "Bloc de marca amb l’agenda d’activacions del mes.",
-   "data": "2027-02-09",
+   "data": "2026-12-28",
    "fins": "",
    "estacions": [],
    "totes": true,
    "lloc": "",
    "valor": 12490,
-   "mitjans": []
-  },
-  {
-   "id": "accio-40204518",
-   "tipus": "jornada",
-   "titol": "",
-   "text": "",
-   "data": "2026-12-10",
-   "fins": "",
-   "estacions": [],
-   "totes": false,
-   "lloc": "",
-   "valor": null,
-   "mitjans": []
-  },
-  {
-   "id": "accio-61397004",
-   "tipus": "contingut",
-   "titol": "",
-   "text": "",
-   "data": "",
-   "fins": "",
-   "estacions": [],
-   "totes": false,
-   "lloc": "",
-   "valor": null,
    "mitjans": []
   }
  ],
@@ -568,7 +359,7 @@
    "format": "Lona",
    "ubicacio": "Zona d’escales de la torre de control",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -609,7 +400,7 @@
    "format": "Tòtem",
    "ubicacio": "Caseta del punt de trobada, zona de serveis de cota 2000",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -630,7 +421,7 @@
    "format": "Cartell",
    "ubicacio": "Edifici de lloguer de material",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -651,7 +442,7 @@
    "format": "Lona",
    "ubicacio": "Caseta de l’snowpark",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -661,7 +452,7 @@
    "format": "Lona",
    "ubicacio": "Façana frontal de l’edifici d’oficines del Telecabina",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -692,7 +483,7 @@
    "format": "Vinil",
    "ubicacio": "Portes d’accés als remuntadors",
    "quantitat": 25,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -713,7 +504,7 @@
    "format": "Vinil",
    "ubicacio": "Interior de dos vagons del cremallera",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -754,7 +545,7 @@
    "format": "Lona",
    "ubicacio": "Barana de la zona de pícnic, a l’edifici de serveis",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -775,35 +566,35 @@
    "id": "punt-venda-071",
    "estacio": "boi-taull",
    "nom": "Cafeteria de Boí Taüll",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   },
   {
    "id": "punt-venda-072",
    "estacio": "espot",
    "nom": "Cafeteria d’Espot",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   },
   {
    "id": "punt-venda-073",
    "estacio": "port-aine",
    "nom": "Cafeteria de Port Ainé",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   },
   {
    "id": "punt-venda-074",
    "estacio": "la-molina",
    "nom": "Cafeteria de La Molina",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   },
   {
    "id": "punt-venda-075",
    "estacio": "vallter",
    "nom": "Cafeteria de Vallter",
-   "inici": "2026-12-12",
+   "inici": "2026-12-27",
    "fi": ""
   }
  ],
