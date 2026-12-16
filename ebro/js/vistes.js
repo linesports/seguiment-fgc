@@ -317,7 +317,7 @@
     function novetats(M, obertes, cfg, oberts, tancades) {
       if (cfg && cfg.blocs && m.deQuinzena(M).length) return blocs(M, obertes, oberts || new Set(), tancades);
       const { grups, sense, total } = m.grups(M);
-      if (!total) return `<p class="veu buit">${te('nov.buit', { suports: m.quants(m.nSuports(M, 'totes'), 'suport') })}</p>`;
+      if (!total) return `<p class="buit">${te('nov.buit')}</p>`;
       const vistes = new Set();
       let h = grups.map((g) => `<section class="grup${m.EST[g.clau] ? ' grup-estacio' : ''}" data-grup="${g.clau}" aria-labelledby="g-${g.clau}">
         ${capGrup(g)}

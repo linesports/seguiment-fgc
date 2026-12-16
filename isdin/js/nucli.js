@@ -74,7 +74,7 @@
     ['Aquesta quinzena', 'nov.comSeg', 'Comunicació · botó del carrusel endavant', 'Històries següents'],
     ['Aquesta quinzena', 'nov.grupComu', 'Grup de les accions comunes (newsletter, sortejos)', 'A totes les estacions'],
     ['Aquesta quinzena', 'nov.sense', 'Estacions sense cap acció pròpia', 'Sense acció pròpia aquesta quinzena: {estacions}. La marca hi continua visible cada dia amb {suports}.', 1],
-    ['Aquesta quinzena', 'nov.buit', 'Quinzena sense cap acció', 'Aquesta quinzena no hi ha hagut accions noves. La marca continua visible a les estacions amb {suports}.', 1],
+    ['Aquesta quinzena', 'nov.buit', 'Quinzena sense cap acció', 'Aquesta quinzena no hi ha hagut accions noves.', 1],
 
     ['On es veu la marca', 'on.titol', 'Títol de l’apartat', 'On es veu la marca'],
     ['On es veu la marca', 'on.meta', 'Subtítol', 'Suports i punts de venda actius el {data}.'],
