@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-16T13:01:25.636Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-16T14:03:00.857Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -42,8 +42,8 @@ window.DADES = {
    }
   },
   "contacte": {
-   "nom": "Roger Baraut",
-   "rol": "Senior Project Manager · LINE"
+   "nom": "Clàudia Gallego",
+   "rol": "Project Manager · LINE"
   },
   "estacions": [
    "boi-taull",
@@ -1200,4 +1200,4 @@ window.DADES = {
   }
  ]
 };
-window.DADES_QUAN = "2026-12-16T13:01:25.636Z";
+window.DADES_QUAN = "2026-12-16T14:03:00.857Z";
