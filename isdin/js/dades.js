@@ -1,8 +1,8 @@
-// Versió publicada el 2026-12-10T10:19:08.472Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-16T13:01:25.636Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
- "publicada": "q05",
+ "publicada": "q01",
  "marca": {
   "id": "isdin",
   "nom": "ISDIN",
@@ -207,7 +207,7 @@ window.DADES = {
  "llocs": [],
  "temporada": {
   "nom": "2026–27",
-  "inici": "2026-12-05",
+  "inici": "2026-12-20",
   "fi": "2027-04-11",
   "font": "FGC · Turisme de Muntanya"
  },
@@ -221,42 +221,10 @@ window.DADES = {
  "quinzenes": [
   {
    "id": "q01",
-   "inici": "2026-12-05",
-   "fi": "2026-12-15",
-   "publicada": "2026-12-18",
-   "titular": "ISDIN ja és a les sis estacions.",
-   "text": "Els 182 suports de la campanya són a lloc i han sortit les primeres publicacions des de La Molina i Boí Taüll."
-  },
-  {
-   "id": "q02",
-   "inici": "2026-12-16",
-   "fi": "2026-12-31",
-   "publicada": "2027-01-03",
-   "titular": "Nadal a la neu, amb protecció.",
-   "text": "El Programa Escoles arrenca amb els cursets de Nadal a La Molina i Port Ainé."
-  },
-  {
-   "id": "q03",
-   "inici": "2027-01-01",
-   "fi": "2027-01-15",
-   "publicada": "2027-01-18",
-   "titular": "Gener de continuïtat als canals de les estacions.",
-   "text": "Dues publicacions i el bloc de la marca a la newsletter de gener."
-  },
-  {
-   "id": "q04",
-   "inici": "2027-01-16",
-   "fi": "2027-01-31",
-   "publicada": "2027-02-03",
-   "titular": "El Programa Escoles arriba a Boí Taüll i Vall de Núria.",
-   "text": "Més de mil alumnes amb diploma i mostra, i dues publicacions de Winter Skin i Ritual de neu."
-  },
-  {
-   "id": "q05",
-   "inici": "2027-02-01",
-   "fi": "2027-02-15",
-   "publicada": "2027-02-18",
-   "titular": "Carnaval a peu de pista amb el Snow Hub.",
+   "inici": "2026-12-20",
+   "fi": "2027-01-05",
+   "publicada": "2027-01-08",
+   "titular": "Cap d’Any a peu de pista amb el Snow Hub.",
    "text": "L’espai de la marca a La Molina i tres jornades de la Ski Crew a Boí Taüll, Espot i Port Ainé, amb 2.270 mostres de fotoprotecció lliurades.",
    "portada": {
     "accio": "activacio-131",
@@ -266,7 +234,31 @@ window.DADES = {
    }
   },
   {
-   "id": "q06",
+   "id": "q02",
+   "inici": "2027-01-06",
+   "fi": "2027-01-15",
+   "publicada": "2027-01-18",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q03",
+   "inici": "2027-01-16",
+   "fi": "2027-01-31",
+   "publicada": "2027-02-03",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q04",
+   "inici": "2027-02-01",
+   "fi": "2027-02-15",
+   "publicada": "2027-02-18",
+   "titular": "",
+   "text": ""
+  },
+  {
+   "id": "q05",
    "inici": "2027-02-16",
    "fi": "2027-02-28",
    "publicada": "2027-03-03",
@@ -274,7 +266,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q07",
+   "id": "q06",
    "inici": "2027-03-01",
    "fi": "2027-03-15",
    "publicada": "2027-03-18",
@@ -282,7 +274,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q08",
+   "id": "q07",
    "inici": "2027-03-16",
    "fi": "2027-03-31",
    "publicada": "2027-04-03",
@@ -290,7 +282,7 @@ window.DADES = {
    "text": ""
   },
   {
-   "id": "q09",
+   "id": "q08",
    "inici": "2027-04-01",
    "fi": "2027-04-11",
    "publicada": "2027-04-14",
@@ -324,30 +316,6 @@ window.DADES = {
    "logo": "recursos/estacions/boi-taull.png",
    "periodes": {
     "q01": {
-     "visites": 8060,
-     "diesOberts": 9,
-     "km": 23.5,
-     "pistes": 23
-    },
-    "q02": {
-     "visites": 31170,
-     "diesOberts": 15,
-     "km": 35.1,
-     "pistes": 34
-    },
-    "q03": {
-     "visites": 20450,
-     "diesOberts": 13,
-     "km": 41,
-     "pistes": 40
-    },
-    "q04": {
-     "visites": 20410,
-     "diesOberts": 16,
-     "km": 42.2,
-     "pistes": 41
-    },
-    "q05": {
      "visites": 19880,
      "diesOberts": 13,
      "km": 44.7,
@@ -372,30 +340,6 @@ window.DADES = {
    "logo": "recursos/estacions/espot.png",
    "periodes": {
     "q01": {
-     "visites": 7090,
-     "diesOberts": 11,
-     "km": 13,
-     "pistes": 13
-    },
-    "q02": {
-     "visites": 22970,
-     "diesOberts": 16,
-     "km": 21.2,
-     "pistes": 20
-    },
-    "q03": {
-     "visites": 17240,
-     "diesOberts": 15,
-     "km": 22,
-     "pistes": 21
-    },
-    "q04": {
-     "visites": 12500,
-     "diesOberts": 14,
-     "km": 24.5,
-     "pistes": 24
-    },
-    "q05": {
      "visites": 15870,
      "diesOberts": 15,
      "km": 24.8,
@@ -420,30 +364,6 @@ window.DADES = {
    "logo": "recursos/estacions/port-aine.png",
    "periodes": {
     "q01": {
-     "visites": 4540,
-     "diesOberts": 9,
-     "km": 15.2,
-     "pistes": 14
-    },
-    "q02": {
-     "visites": 19240,
-     "diesOberts": 16,
-     "km": 21,
-     "pistes": 20
-    },
-    "q03": {
-     "visites": 14260,
-     "diesOberts": 15,
-     "km": 24.2,
-     "pistes": 23
-    },
-    "q04": {
-     "visites": 12920,
-     "diesOberts": 16,
-     "km": 26.2,
-     "pistes": 24
-    },
-    "q05": {
      "visites": 14120,
      "diesOberts": 15,
      "km": 25.5,
@@ -469,30 +389,6 @@ window.DADES = {
    "etiqueta": "esquerra",
    "periodes": {
     "q01": {
-     "visites": 18720,
-     "diesOberts": 9,
-     "km": 38.2,
-     "pistes": 33
-    },
-    "q02": {
-     "visites": 69180,
-     "diesOberts": 15,
-     "km": 59,
-     "pistes": 51
-    },
-    "q03": {
-     "visites": 50870,
-     "diesOberts": 15,
-     "km": 66.4,
-     "pistes": 57
-    },
-    "q04": {
-     "visites": 42260,
-     "diesOberts": 16,
-     "km": 68.4,
-     "pistes": 59
-    },
-    "q05": {
      "visites": 42740,
      "diesOberts": 13,
      "km": 65.7,
@@ -518,30 +414,6 @@ window.DADES = {
    "etiqueta": "baix",
    "periodes": {
     "q01": {
-     "visites": 7100,
-     "diesOberts": 11,
-     "km": 4.1,
-     "pistes": 6
-    },
-    "q02": {
-     "visites": 21000,
-     "diesOberts": 16,
-     "km": 5.7,
-     "pistes": 8
-    },
-    "q03": {
-     "visites": 16010,
-     "diesOberts": 15,
-     "km": 7.1,
-     "pistes": 10
-    },
-    "q04": {
-     "visites": 14180,
-     "diesOberts": 15,
-     "km": 7,
-     "pistes": 10
-    },
-    "q05": {
      "visites": 15790,
      "diesOberts": 15,
      "km": 7.5,
@@ -567,30 +439,6 @@ window.DADES = {
    "etiqueta": "dalt",
    "periodes": {
     "q01": {
-     "visites": 1170,
-     "diesOberts": 4,
-     "km": 7.2,
-     "pistes": 7
-    },
-    "q02": {
-     "visites": 11300,
-     "diesOberts": 16,
-     "km": 11.3,
-     "pistes": 12
-    },
-    "q03": {
-     "visites": 6510,
-     "diesOberts": 13,
-     "km": 12.3,
-     "pistes": 13
-    },
-    "q04": {
-     "visites": 6210,
-     "diesOberts": 14,
-     "km": 12.6,
-     "pistes": 13
-    },
-    "q05": {
      "visites": 7380,
      "diesOberts": 15,
      "km": 13.3,
@@ -601,189 +449,11 @@ window.DADES = {
  },
  "accions": [
   {
-   "id": "online-101",
-   "tipus": "contingut",
-   "titol": "El sol de la neu, primer dia de temporada",
-   "text": "Post d’obertura amb la lona de campanya.",
-   "data": "2026-12-06",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 8900,
-   "mitjans": []
-  },
-  {
-   "id": "online-102",
-   "tipus": "contingut",
-   "titol": "Ritual de neu: abans de pujar, protecció",
-   "text": "Story amb el gest de cada matí a peu de telecadira.",
-   "data": "2026-12-12",
-   "fins": "",
-   "estacions": [
-    "boi-taull"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 5400,
-   "mitjans": []
-  },
-  {
-   "id": "online-151",
-   "tipus": "newsletter",
-   "titol": "ISDIN a la newsletter d’inici de temporada",
-   "text": "Bloc de marca amb els consells de fotoprotecció a la neu.",
-   "data": "2026-12-11",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 6320,
-   "mitjans": []
-  },
-  {
-   "id": "online-103",
-   "tipus": "contingut",
-   "titol": "Winter Skin: fred, vent i sol",
-   "text": "Post amb la rutina de pell per als dies de més fred.",
-   "data": "2026-12-20",
-   "fins": "",
-   "estacions": [
-    "vall-de-nuria"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 6100,
-   "mitjans": []
-  },
-  {
-   "id": "online-104",
-   "tipus": "contingut",
-   "titol": "Famílies a la neu",
-   "text": "Story amb els més petits abans de la classe.",
-   "data": "2026-12-28",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 4700,
-   "mitjans": []
-  },
-  {
-   "id": "escoles-121",
-   "tipus": "escoles",
-   "titol": "Programa Escoles: cursets de Nadal",
-   "text": "Diploma i mostra de fotoprotecció per als alumnes dels cursets.",
-   "data": "2026-12-27",
-   "fins": "2026-12-31",
-   "estacions": [
-    "la-molina",
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 980,
-   "mitjans": []
-  },
-  {
-   "id": "online-105",
-   "tipus": "contingut",
-   "titol": "Snow Lifestyle: el dinar a la terrassa",
-   "text": "Post a la terrassa del solàrium amb la marquesina de la marca.",
-   "data": "2027-01-05",
-   "fins": "",
-   "estacions": [
-    "espot"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 5800,
-   "mitjans": []
-  },
-  {
-   "id": "online-106",
-   "tipus": "contingut",
-   "titol": "Benestar i rendiment a 2.500 m",
-   "text": "Story amb la Ski Crew preparant la temporada.",
-   "data": "2027-01-13",
-   "fins": "",
-   "estacions": [
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 7200,
-   "mitjans": []
-  },
-  {
-   "id": "online-152",
-   "tipus": "newsletter",
-   "titol": "ISDIN a la newsletter de gener",
-   "text": "Bloc de marca amb l’agenda de la Ski Crew.",
-   "data": "2027-01-08",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 5880,
-   "mitjans": []
-  },
-  {
-   "id": "online-107",
-   "tipus": "contingut",
-   "titol": "Ritual de neu a Vallter",
-   "text": "Post de matinada amb el primer remuntador.",
-   "data": "2027-01-19",
-   "fins": "",
-   "estacions": [
-    "vallter"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 4300,
-   "mitjans": []
-  },
-  {
-   "id": "online-108",
-   "tipus": "contingut",
-   "titol": "Winter Skin: la pell després d’esquiar",
-   "text": "Story amb la rutina de tarda.",
-   "data": "2027-01-27",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 9800,
-   "mitjans": []
-  },
-  {
-   "id": "escoles-122",
-   "tipus": "escoles",
-   "titol": "Programa Escoles: caps de setmana de gener",
-   "text": "Diploma i mostra per als alumnes de les escoles d’esquí.",
-   "data": "2027-01-16",
-   "fins": "2027-01-31",
-   "estacions": [
-    "boi-taull",
-    "vall-de-nuria"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 1120,
-   "mitjans": []
-  },
-  {
    "id": "activacio-131",
    "tipus": "hub",
-   "titol": "ISDIN Snow Hub per Carnaval",
+   "titol": "ISDIN Snow Hub de Cap d’Any",
    "text": "Espai de marca a peu de pista: iglú, ruleta de premis, UV Cam i mostres de fotoprotecció durant tot el dissabte de Carnaval.",
-   "data": "2027-02-13",
+   "data": "2027-01-02",
    "fins": "",
    "estacions": [
     "la-molina"
@@ -835,7 +505,7 @@ window.DADES = {
    "tipus": "skicrew",
    "titol": "Ski Crew a Boí Taüll",
    "text": "L’equip de la Ski Crew recorre les pistes amb la UV Cam i mostres de fotoprotecció.",
-   "data": "2027-02-06",
+   "data": "2026-12-26",
    "fins": "",
    "estacions": [
     "boi-taull"
@@ -869,7 +539,7 @@ window.DADES = {
    "tipus": "skicrew",
    "titol": "Ski Crew a Espot",
    "text": "Jornada de la Ski Crew a la terrassa del solàrium i a peu de telecadira.",
-   "data": "2027-02-07",
+   "data": "2026-12-27",
    "fins": "",
    "estacions": [
     "espot"
@@ -884,7 +554,7 @@ window.DADES = {
    "tipus": "skicrew",
    "titol": "Ski Crew a Port Ainé",
    "text": "Jornada de la Ski Crew amb UV Cam a la cota 2.100.",
-   "data": "2027-02-14",
+   "data": "2027-01-03",
    "fins": "",
    "estacions": [
     "port-aine"
@@ -897,10 +567,10 @@ window.DADES = {
   {
    "id": "escoles-123",
    "tipus": "escoles",
-   "titol": "Programa Escoles: setmana blanca",
+   "titol": "Programa Escoles: cursets de Nadal",
    "text": "Diploma i mostra de fotoprotecció per als alumnes de les escoles d’esquí.",
-   "data": "2027-02-08",
-   "fins": "2027-02-12",
+   "data": "2026-12-28",
+   "fins": "2027-01-01",
    "estacions": [
     "la-molina",
     "boi-taull"
@@ -915,7 +585,7 @@ window.DADES = {
    "tipus": "contingut",
    "titol": "Ritual de neu: protegeix-te abans de pujar",
    "text": "Post i story amb el gest de cada matí.",
-   "data": "2027-02-03",
+   "data": "2026-12-23",
    "fins": "",
    "estacions": [
     "la-molina"
@@ -958,7 +628,7 @@ window.DADES = {
    "tipus": "contingut",
    "titol": "Winter Skin: el sol també crema a l’hivern",
    "text": "Post des del cremallera, amb els vinils de la marca.",
-   "data": "2027-02-10",
+   "data": "2026-12-30",
    "fins": "",
    "estacions": [
     "vall-de-nuria"
@@ -1001,7 +671,7 @@ window.DADES = {
    "tipus": "contingut",
    "titol": "Famílies a la neu",
    "text": "Story amb els més petits abans de la classe.",
-   "data": "2027-02-12",
+   "data": "2027-01-01",
    "fins": "",
    "estacions": [
     "vallter"
@@ -1042,9 +712,9 @@ window.DADES = {
   {
    "id": "online-153",
    "tipus": "newsletter",
-   "titol": "ISDIN a la newsletter de febrer",
+   "titol": "ISDIN a la newsletter de desembre",
    "text": "Bloc de marca amb l’agenda del Snow Hub i de la Ski Crew.",
-   "data": "2027-02-04",
+   "data": "2026-12-24",
    "fins": "",
    "estacions": [],
    "totes": true,
@@ -1060,7 +730,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Mulleres",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1070,7 +740,7 @@ window.DADES = {
    "format": "Vinil",
    "ubicacio": "Portes d’accés: Mulleres (3), Neret (3), Irgo (1) i Roies (2)",
    "quantitat": 9,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1091,7 +761,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Terrassa de la cafeteria",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1112,7 +782,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Tanca de fusta del lloguer de material",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1143,7 +813,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira La Roca",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1153,7 +823,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Terrassa del solàrium",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1194,7 +864,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Pilar de la cúpula del telecadira Jet Cim, a la sortida",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1215,7 +885,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Jet Cim",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1246,7 +916,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Marquesina d’informació de cota 2100",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1267,7 +937,7 @@ window.DADES = {
    "format": "Lona",
    "ubicacio": "Façana lateral de l’edifici d’oficines, a la plaça del Telecabina",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1288,7 +958,7 @@ window.DADES = {
    "format": "Cúpula de telecadira",
    "ubicacio": "Telecadira Pista Llarga, a la sortida",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1298,7 +968,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Comella",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1339,7 +1009,7 @@ window.DADES = {
    "format": "Respatller de telecadira",
    "ubicacio": "Telecadira Pista Llarga",
    "quantitat": 111,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1380,7 +1050,7 @@ window.DADES = {
    "format": "Bandera",
    "ubicacio": "Pàrquing de Roc Blanc",
    "quantitat": 3,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1401,7 +1071,7 @@ window.DADES = {
    "format": "Cartell",
    "ubicacio": "Accés a la zona central de l’estació",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1411,7 +1081,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Exterior de l’edifici de serveis",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1432,7 +1102,7 @@ window.DADES = {
    "format": "Cartell",
    "ubicacio": "Edifici de serveis",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1442,7 +1112,7 @@ window.DADES = {
    "format": "Vinil",
    "ubicacio": "Interior de dos vagons del cremallera",
    "quantitat": 2,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1463,7 +1133,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira La Pala",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1473,7 +1143,7 @@ window.DADES = {
    "format": "Pilona",
    "ubicacio": "Telecadira Jordi Pujol",
    "quantitat": 6,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": []
   },
@@ -1483,7 +1153,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Marquesines d’accés a Vallter",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1504,7 +1174,7 @@ window.DADES = {
    "format": "Plafó",
    "ubicacio": "Caseta d’arribada del telecadira Jordi Pujol",
    "quantitat": 1,
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": "",
    "mitjans": [
     {
@@ -1525,8 +1195,9 @@ window.DADES = {
    "id": "punt-venda-201",
    "estacio": "port-aine",
    "nom": "Botiga de Port Ainé",
-   "inici": "2026-12-05",
+   "inici": "2026-12-20",
    "fi": ""
   }
  ]
 };
+window.DADES_QUAN = "2026-12-16T13:01:25.636Z";
