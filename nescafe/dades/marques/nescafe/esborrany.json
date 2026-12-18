@@ -350,6 +350,19 @@
    "lloc": "",
    "valor": 12490,
    "mitjans": []
+  },
+  {
+   "id": "accio-49256288",
+   "tipus": "contingut",
+   "titol": "",
+   "text": "",
+   "data": "",
+   "fins": "",
+   "estacions": [],
+   "totes": true,
+   "lloc": "",
+   "valor": null,
+   "mitjans": []
   }
  ],
  "suports": [
@@ -559,24 +572,14 @@
      "publica": true
     }
    ]
-  },
-  {
-   "id": "suport-49620049",
-   "estacio": "boi-taull",
-   "format": "",
-   "ubicacio": "",
-   "quantitat": 1,
-   "inici": "",
-   "fi": "",
-   "mitjans": []
   }
  ],
  "punts": [
   {
    "id": "punt-venda-071",
    "estacio": "boi-taull",
-   "nom": "Cafeteria de Boí Taüll",
-   "inici": "2026-12-20",
+   "nom": "",
+   "inici": "",
    "fi": ""
   },
   {
@@ -610,7 +613,6 @@
  ],
  "textos": {
   "on.titol": "Suports actius",
-  "nav.presencia": "Suports",
-  "on.puntFitxa": "-"
+  "nav.presencia": "Suports"
  }
 }
