@@ -350,19 +350,6 @@
    "lloc": "",
    "valor": 12490,
    "mitjans": []
-  },
-  {
-   "id": "accio-49256288",
-   "tipus": "contingut",
-   "titol": "",
-   "text": "",
-   "data": "",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": null,
-   "mitjans": []
   }
  ],
  "suports": [
@@ -572,6 +559,16 @@
      "publica": true
     }
    ]
+  },
+  {
+   "id": "suport-49620049",
+   "estacio": "boi-taull",
+   "format": "",
+   "ubicacio": "",
+   "quantitat": 1,
+   "inici": "",
+   "fi": "",
+   "mitjans": []
   }
  ],
  "punts": [
