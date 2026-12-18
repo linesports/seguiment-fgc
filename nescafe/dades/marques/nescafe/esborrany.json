@@ -571,15 +571,7 @@
    "mitjans": []
   }
  ],
- "punts": [
-  {
-   "id": "punt-venda-075",
-   "estacio": "vallter",
-   "nom": "Cafeteria de Vallter",
-   "inici": "2026-12-27",
-   "fi": ""
-  }
- ],
+ "punts": [],
  "textos": {
   "on.titol": "Suports actius",
   "nav.presencia": "Suports",
