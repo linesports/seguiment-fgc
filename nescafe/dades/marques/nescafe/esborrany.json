@@ -326,6 +326,19 @@
    "lloc": "",
    "valor": 200,
    "mitjans": []
+  },
+  {
+   "id": "accio-39929904",
+   "tipus": "contingut",
+   "titol": "",
+   "text": "",
+   "data": "",
+   "fins": "",
+   "estacions": [],
+   "totes": true,
+   "lloc": "",
+   "valor": null,
+   "mitjans": []
   }
  ],
  "suports": [
