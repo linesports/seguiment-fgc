@@ -236,6 +236,12 @@
     }
     if (cami === 'publica') return publica();
     if (cami === 'recupera') return recupera(q.get('versio') || '', q.get('esborrany') === '1');
+    if (cami === 'versio') { // una versió publicada sencera, per mirar-la (vista ràpida de «Publicar»)
+      const id = q.get('versio') || '';
+      const v = /^[0-9T-]{19}$/.test(id) ? await jsonDe(G.web, `${dir()}/versions/${id}.json`) : null;
+      if (!v || !v.font) throw error('No trobo aquesta versió.', 404);
+      return { id: v.id, quan: v.quan, quinzena: v.quinzena, resum: v.resum, font: v.font };
+    }
     if (cami === 'fitxer' && cos instanceof Blob) return pujaFitxer(cos, String(q.get('ext') || '').toLowerCase());
     throw error('Des de la web encara no es poden pujar vídeos ni fotografies HEIC: puja’n una captura o un JPEG.', 400);
   }

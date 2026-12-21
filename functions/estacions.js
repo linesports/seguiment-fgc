@@ -2,7 +2,8 @@
    Pública i només de lectura: no demana sessió, no rep cap dada i no escriu enlloc. És fora de /api/*, que és darrere
    de Cloudflare Access; la web del client no té sessió.
 
-   Què torna: { avui, generat, dies: { <AAAA-MM-DD>: { <estació>: { oberta, km, pistes } } }, directe: [<estació>…] }
+   Què torna: { avui, generat, dies: { <AAAA-MM-DD>: { <estació>: { oberta, km, pistes[, cremallera] } } }, directe: [<estació>…] }
+     · cremallera (cert o fals) només hi és a Vall de Núria: si el Cremallera funciona aquell dia.
      · dies: les captures diàries dels darrers DIES dies (branca «captures» del repositori, les escriu eines/captura.mjs).
        Una estació que aquell dia va fallar no hi surt: mai no s'inventa cap valor.
      · Si avui encara no hi ha captura d'alguna estació (el cron de GitHub arriba amb hores de retard), es demana el parte
@@ -31,7 +32,7 @@ export const ESTACIONS = {
   espot: { id: 18, nom: 'Espot' },
   'port-aine': { id: 19, nom: 'Port Ainé' },
   'la-molina': { id: 15, nom: 'La Molina' },
-  'vall-de-nuria': { id: 16, nom: 'Vall de Núria' },
+  'vall-de-nuria': { id: 16, nom: 'Vall de Núria', cremallera: true },
   vallter: { id: 17, nom: 'Vallter' },
 };
 
@@ -50,7 +51,7 @@ const diaAbans = (data, n) => new Date(Date.parse(`${data}T00:00:00Z`) - n * 864
 /** El registre d'una estació tal com el desa la captura → el que es dona a la web. Null si no és una dada bona. */
 export function deCaptura(e) {
   if (!e || typeof e !== 'object' || e.error || typeof e.oberta !== 'boolean' || !esRecompte(e.km_oberts) || !esRecompte(e.pistes_obertes)) return null;
-  return { oberta: e.oberta, km: e.km_oberts, pistes: e.pistes_obertes };
+  return { oberta: e.oberta, km: e.km_oberts, pistes: e.pistes_obertes, ...(typeof e.cremallera === 'boolean' ? { cremallera: e.cremallera } : {}) };
 }
 
 /** De la resposta de la font al mateix registre. El mateix criteri que «normalitza» d'eines/captura.mjs (hi ha una prova
@@ -65,7 +66,8 @@ export function deFont(resposta, nom, avui) {
   if (km.open > km.total || pistes.open > pistes.total || !Number.isInteger(pistes.open) || !Number.isInteger(pistes.total)) return null;
   const m = /^(\d{2})\/(\d{2})\/(\d{4}) /.exec(String(d.updated || ''));
   if (!m || `${m[3]}-${m[2]}-${m[1]}` !== avui) return null; // encara és el parte d'un altre dia
-  return { oberta: d.is_open, km: km.open, pistes: pistes.open };
+  const crem = d.valldenuria_cremallera; // 1 funciona, 0 no; -1 a les estacions que no en tenen
+  return { oberta: d.is_open, km: km.open, pistes: pistes.open, ...(crem === 1 || crem === 0 ? { cremallera: crem === 1 } : {}) };
 }
 
 /** Els fitxers d'un arxiu tar (ja descomprimit): { nom, dades }. Només fitxers normals. */
@@ -135,12 +137,16 @@ export async function estat(env, ara = new Date(), baixa = fetch) {
     }
   }
   // El parte surt entre les 08:00 i les 08:35: abans, la font encara dona el d'ahir.
-  const falten = hora >= 8 ? Object.keys(ESTACIONS).filter((k) => !(dies[avui] || {})[k] || dubtoses.has(k)) : [];
+  // També es torna a demanar el d'una estació amb Cremallera si la captura d'avui encara no en diu res.
+  const incomplet = (k) => { const e = (dies[avui] || {})[k]; return !e || dubtoses.has(k) || (ESTACIONS[k].cremallera && typeof e.cremallera !== 'boolean'); };
+  const falten = hora >= 8 ? Object.keys(ESTACIONS).filter(incomplet) : [];
   const llegides = [];
   await Promise.all(falten.map(async (k) => {
     const e = await directe(k, avui, baixa);
     if (!e) return;
-    (dies[avui] = dies[avui] || {})[k] = e;
+    const desada = (dies[avui] || {})[k];
+    // una captura bona d'avui mana (és la que quedarà): de la font només se n'agafa el que li falta
+    (dies[avui] = dies[avui] || {})[k] = desada && !dubtoses.has(k) ? { ...desada, ...(typeof e.cremallera === 'boolean' ? { cremallera: e.cremallera } : {}) } : e;
     llegides.push(k);
   }));
   return { avui, generat: ara.toISOString(), dies, directe: llegides.sort() };

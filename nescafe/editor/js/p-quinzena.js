@@ -302,6 +302,7 @@
         if (!r) return;
         ara.dies.textContent = r.de ? `ara a la web: ${r.dies} de ${r.de}` : '';
         ara.km.textContent = `ara a la web: ${r.km == null ? '—' : N.dec(r.km)}`;
+        if (r.cremallera != null) ara.km.textContent = `ara a la web: ${r.km == null ? '' : `${N.dec(r.km)} · `}Cremallera ${r.cremallera ? 'obert' : 'tancat'}`;
         ara.pistes.textContent = `ara a la web: ${r.pistes == null ? '—' : r.pistes}`;
       });
       return h('tr', { dataset: { f: `est-q-${k}` } },
@@ -339,9 +340,9 @@
       pas(n, te('est.titol')),
       h('p.ajuda', 'Dades d’FGC, les mateixes per a les tres marques. Només cal escriure-hi les visites acumulades: la resta surt sola.'),
       h('div.taula-dades.taula-estacions', h('table',
-        h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `temporada, fins al ${a(q.fi)}`), col('Dies oberts', 'automàtic'), col('Km oberts', 'automàtic'), col('Pistes obertes', 'automàtic'))),
+        h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `s’escriuen a mà · fins al ${a(q.fi)}`), col('Dies oberts', 'automàtic'), col('Km oberts', 'automàtic'), col('Pistes obertes', 'automàtic'))),
         h('tbody', est.map(fila)))),
-      h('p.ajuda', 'Visites: l’acumulat de la temporada que dona FGC, tal com ve. Dies oberts, km i pistes: la web els agafa cada dia del parte d’FGC, sense haver de publicar. Els dies oberts es compten des de l’inici del període; els km i les pistes són els del dia, amb la data al costat, i una estació tancada hi surt amb un guió. El que escriguis en aquestes tres columnes només es veu si la captura falla.'),
+      h('p.ajuda', 'Visites: l’acumulat de la temporada que dona FGC, tal com ve. Dies oberts, km i pistes: la web els agafa cada dia del parte d’FGC, sense haver de publicar. Els dies oberts es compten des de l’inici del període; els km i les pistes són els del dia, amb la data al costat, i una estació tancada hi surt amb un guió. A Vall de Núria compta el Cremallera: un dia obert és un dia amb el Cremallera en marxa, i la web diu si avui funciona. El que escriguis en aquestes tres columnes només es veu si la captura falla.'),
       estatCaptura);
   }
 

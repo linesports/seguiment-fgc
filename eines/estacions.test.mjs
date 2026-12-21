@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { normalitza } from './captura.mjs';
 import { estat, deFont, deCaptura, fitxersTar, ESTACIONS, onRequest } from '../functions/estacions.js';
 
-const parte = (nom, oberta, km, pistes, quan) => ({ success: true, data: { station_name: nom, is_open: oberta, open_status: oberta ? 'open' : 'closed', kilometers: { open: km, total: 50 }, skislopes: { stats: { open: pistes, total: 40 } }, updated: quan } });
+const parte = (nom, oberta, km, pistes, quan, cremallera = -1) => ({ success: true, data: { station_name: nom, is_open: oberta, open_status: oberta ? 'open' : 'closed', valldenuria_cremallera: cremallera, kilometers: { open: km, total: 50 }, skislopes: { stats: { open: pistes, total: 40 } }, updated: quan } });
 const captura = (oberta, km, pistes, extra = {}) => ({ oberta, km_oberts: km, km_total: 50, pistes_obertes: pistes, pistes_total: 40, font: 'x', ...extra });
 
 /** Un tar.gz com el que dona GitHub: una carpeta amb el nom del commit i captures/<dia>.json a dins. */
@@ -58,7 +58,8 @@ test('llegeix l’arxiu tar de GitHub i només en treu els fitxers', () => {
 });
 
 test('amb la captura d’avui feta, no es demana res a la font', async () => {
-  const x = xarxa({ captures: { '2026-12-20': totes(() => captura(true, 10, 5)), '2026-12-21': totes(() => captura(true, 12, 6)) } });
+  const avui = totes((k) => captura(true, 12, 6, k === 'vall-de-nuria' ? { cremallera: true } : {}));
+  const x = xarxa({ captures: { '2026-12-20': totes(() => captura(true, 10, 5)), '2026-12-21': avui } });
   const r = await estat({}, MIGDIA, x.baixa);
   assert.equal(x.peticions.length, 1);
   assert.equal(r.avui, '2026-12-21');
@@ -128,8 +129,26 @@ test('la clau de GitHub només va a GitHub, mai a la font', async () => {
   assert.equal(vist.filter(([u, a]) => !u.includes('api.github.com') && a).length, 0);
 });
 
+test('Vall de Núria: el Cremallera surt de la captura i, si la d’avui no en diu res, de la font', async () => {
+  const ahir = totes(() => captura(true, 10, 5));
+  ahir['vall-de-nuria'] = captura(true, 0, 0, { cremallera: false });
+  const avui = totes(() => captura(true, 10, 5)); // captura d'avui feta abans de desar el Cremallera
+  const x = xarxa({ captures: { '2026-12-20': ahir, '2026-12-21': avui }, font: { 'vall-de-nuria': parte('Vall de Núria', true, 0, 0, '21/12/2026 08:24', 1) } });
+  const r = await estat({}, MIGDIA, x.baixa);
+  assert.deepEqual(r.dies['2026-12-20']['vall-de-nuria'], { oberta: true, km: 0, pistes: 0, cremallera: false });
+  assert.deepEqual(r.dies['2026-12-21']['vall-de-nuria'], { oberta: true, km: 10, pistes: 5, cremallera: true }); // la captura mana; només s'hi afegeix el Cremallera
+  assert.equal(r.dies['2026-12-21']['la-molina'].cremallera, undefined);
+  assert.deepEqual(r.directe, ['vall-de-nuria']);
+  assert.equal(x.peticions.length, 2);
+  // amb el Cremallera ja a la captura d'avui no es demana res
+  avui['vall-de-nuria'] = captura(true, 0, 0, { cremallera: true });
+  const y = xarxa({ captures: { '2026-12-21': avui } });
+  await estat({}, MIGDIA, y.baixa);
+  assert.equal(y.peticions.length, 1);
+});
+
 test('amb una clau caducada es torna a provar sense clau', async () => {
-  const x = xarxa({ captures: { '2026-12-21': totes(() => captura(true, 1, 1)) } });
+  const x = xarxa({ captures: { '2026-12-21': totes((k) => captura(true, 1, 1, k === 'vall-de-nuria' ? { cremallera: true } : {})) } });
   const vist = [];
   const r = await estat({ GITHUB_TOKEN: 'caducada' }, MIGDIA, (u, o) => { const a = (o.headers || {}).Authorization; vist.push(a || ''); return a ? new Response('no', { status: 401 }) : x.baixa(u); });
   assert.deepEqual(vist, ['Bearer caducada', '']);
@@ -140,6 +159,8 @@ test('llegeix la font amb el mateix criteri que la captura diària', () => {
   const casos = [
     parte('Boí Taüll', true, 14, 11, '21/12/2026 08:00'),
     parte('Vallter', false, 0, 0, '21/12/2026 08:16'),
+    parte('Boí Taüll', true, 0, 0, '21/12/2026 08:24', 1), // amb Cremallera (com Vall de Núria)
+    parte('Boí Taüll', true, 3, 2, '21/12/2026 08:24', 0),
     parte('Una altra', true, 1, 1, '21/12/2026 08:00'), // la font respon per una altra estació
     { success: false },
     { success: true, data: { station_name: 'Boí Taüll', is_open: 'si' } },

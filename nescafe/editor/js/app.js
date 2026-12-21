@@ -61,17 +61,20 @@
       f = v.id ? 'accio' : null;
     } else if (v.p === 'marca') {
       const s = v.id && ED.doc.suports.find((x) => x.id === v.id);
-      const pv = v.id && !s && ED.doc.punts.find((x) => x.id === v.id);
       if (s) ED.sel.suport = s.id;
       f = v.id ? `s-${v.id}` : v.k ? `e-${v.k}` : null;
-      estacio = v.k || (s && s.estacio) || (pv && pv.estacio) || null;
-      // la pantalla ensenya una estació cada vegada: s'obre la del suport o punt de venda que s'assenyala
+      estacio = v.k || (s && s.estacio) || null;
+      // la pantalla ensenya una estació cada vegada: s'obre la del suport que s'assenyala
       if (estacio) ED.sel.estMarca = estacio;
     } else if (v.p === 'textos') {
       // cada bloc de «Configuració» és plegat: s'obre el que s'assenyala
-      f = v.bloc || null;
+      // «camp» assenyala una casella de dins del bloc (i «grup», el desplegable on és)
+      f = v.camp || v.bloc || null;
       if (v.bloc) ED.sel.oberts.add(v.bloc);
+      if (v.grup) ED.sel.oberts.add(v.grup);
       if (v.bloc === 'tipus') ED.sel.oberts.add('ll-tipus');
+    } else if (v.p === 'publicar') {
+      f = v.camp || null;
     }
     ED.pinta({ amunt: true });
     if (v.p === 'accions' && v.id) ED.vista.ves({ accio: v.id });
@@ -130,6 +133,7 @@
   $('#tasques').addEventListener('click', (ev) => { const b = ev.target.closest('[data-p]'); if (b) obre(b.dataset.p); });
   $('#desfes').addEventListener('click', () => ED.desfes());
   $('#refes').addEventListener('click', () => ED.refes());
+  $('#cap-publica').addEventListener('click', () => ED.ves({ p: 'publicar' }));
   $('#vista-pestanya').addEventListener('click', () => ED.vista.obrePestanya());
   const amaga = (si) => { $('#taula').classList.toggle('sense-vista', si); $('#vista-mostra').hidden = !si; if (!si) ED.vista.escala(); };
   $('#vista-amaga').addEventListener('click', () => amaga(true));

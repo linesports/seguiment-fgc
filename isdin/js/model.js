@@ -100,7 +100,8 @@
     /* Presència física */
     const suports = (i, s) => D.suports.filter((x) => ORDRE.includes(x.estacio) && N.actiu(x, Q[i].fi) && (s === 'totes' || x.estacio === s));
     const nSuports = (i, s) => suports(i, s).reduce((x, y) => x + (y.quantitat || 0), 0);
-    const punts = (i, s) => D.punts.filter((p) => ORDRE.includes(p.estacio) && N.actiu(p, Q[i].fi) && (s === 'totes' || p.estacio === s));
+    // Els punts de venda es van treure el 21/12/2026: la web no n'ensenya cap, encara que les dades en portin.
+    const punts = () => [];
     const fotosSuports = (i, s) => suports(i, s).flatMap((x) => N.visibles(x.mitjans, Q[i].fi).filter((f) => f.tipus === 'imatge'));
     /* els suports que tenen alguna fotografia visible, cadascun amb les seves (la primera és la del quadre) */
     const ambFotos = (i, s) => suports(i, s).map((x) => ({ x, fotos: N.visibles(x.mitjans, Q[i].fi).filter((f) => f.tipus === 'imatge') })).filter((y) => y.fotos.length);

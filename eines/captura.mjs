@@ -62,6 +62,8 @@ export function normalitza(resposta, { nom, font, data }) {
   if (!Number.isInteger(pistes.open) || !Number.isInteger(pistes.total)) return falla('El nombre de pistes no és enter.');
   const r = { oberta: d.is_open, km_oberts: km.open, km_total: km.total, pistes_obertes: pistes.open, pistes_total: pistes.total, font };
   if (typeof d.open_status === 'string') r.estat = d.open_status;
+  // Vall de Núria: si el Cremallera funciona (1) o no (0). A les altres estacions la font hi posa -1 i no es desa.
+  if (d.valldenuria_cremallera === 1 || d.valldenuria_cremallera === 0) r.cremallera = d.valldenuria_cremallera === 1;
   // «updated» ve com a dd/mm/aaaa hh:mm (hora d'Europe/Madrid): si no és d'avui, el parte encara és el d'un altre dia
   const m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/.exec(String(d.updated || ''));
   if (m) {

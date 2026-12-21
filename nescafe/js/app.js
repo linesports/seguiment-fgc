@@ -6,6 +6,8 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const previa = new URLSearchParams(location.search).has('vista-previa');
+  // «lectura»: la vista ràpida d'una versió publicada, des de «Publicar». Només es mira: res no porta a l'editor.
+  const lectura = previa && new URLSearchParams(location.search).has('lectura');
   const quiet = previa || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -785,7 +787,8 @@
     const editor = window.parent !== window ? window.parent : window.opener;
     if (!editor) return;
     document.documentElement.classList.add('vista-previa');
-    const dins = window.parent !== window; // dins de l'editor; si no, és la pestanya que s'obre a part
+    if (lectura) document.documentElement.classList.add('lectura');
+    const dins = window.parent !== window && !lectura; // dins de l'editor; si no, és la pestanya que s'obre a part (o la vista ràpida d'una versió)
     let ara = null; // el que l'editor té al davant: es torna a marcar cada vegada que la web es repinta
     /** Marca el tros (només dins de l'editor: la pestanya a part és la web tal com la veurà el client) i el torna. */
     const marca = () => {
@@ -808,6 +811,12 @@
         const primer = !m;
         if (!carrega(msg.dades)) return;
         if (!$('#visor').hidden) tancaVisor();
+        // a la vista ràpida, activacions i comunicació surten desplegades: es veu tot el que es va publicar
+        if (lectura) {
+          estat.blocs.add('activacio'); estat.blocs.add('comunicacio');
+          for (const a of msg.dades.accions || []) estat.obertes.add(a.id); // i cada acció, oberta: es veu tot el que hi havia
+          window.scrollTo(0, 0);
+        }
         pintaTot(false);
         marca();
         if (primer) arrenca();
@@ -823,6 +832,14 @@
         porta(el, { behavior: 'auto', block: msg.seguint && curt ? 'center' : 'start' });
       }
     });
+    // A la vista ràpida, Esc la tanca i les fletxes passen de versió (si no hi ha el visor de fotografies obert).
+    if (lectura) {
+      document.addEventListener('keydown', (ev) => {
+        if (!$('#visor').hidden || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+        const tecla = { Escape: 'tanca', ArrowLeft: 'abans', ArrowRight: 'despres' }[ev.key];
+        if (tecla) { ev.preventDefault(); editor.postMessage({ tipus: 'quadern:tecla', tecla }, location.origin); }
+      });
+    }
     // Dins de l'editor, clicar un tros de la web hi porta el camp on es canvia. El clic continua fent el que fa a la web.
     if (dins) {
       document.documentElement.classList.add('dins-editor');

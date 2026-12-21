@@ -77,7 +77,7 @@
     ['Aquesta quinzena', 'nov.buit', 'Quinzena sense cap acció', 'Aquesta quinzena no hi ha hagut accions noves.', 1],
 
     ['On es veu la marca', 'on.titol', 'Títol de l’apartat', 'On es veu la marca'],
-    ['On es veu la marca', 'on.meta', 'Subtítol', 'Suports i punts de venda actius el {data}.'],
+    ['On es veu la marca', 'on.meta', 'Subtítol', 'Suports actius el {data}.'],
     ['On es veu la marca', 'selector.totes', 'Selector d’estació · primera opció', 'Totes les estacions'],
     ['On es veu la marca', 'on.total', 'Text del total de suports', '{suports} de marca a {n} estacions'],
     ['On es veu la marca', 'on.puntsUn', 'Punts de venda · un', 'cafeteria amb {marca} a la carta'],
@@ -97,6 +97,8 @@
     ['Les estacions', 'est.subAcumulat', 'Taula · fins quan compten les visites acumulades', 'temporada, fins al {data}'],
     ['Les estacions', 'est.subDia', 'Taula · el dia (sota km i pistes)', 'el {data}'],
     ['Les estacions', 'est.de', 'Taula · «de» (3,5 de 45)', 'de {total}'],
+    ['Les estacions', 'est.cremalleraObert', 'Vall de Núria · el Cremallera funciona', 'Cremallera obert'],
+    ['Les estacions', 'est.cremalleraTancat', 'Vall de Núria · el Cremallera no funciona', 'Cremallera tancat'],
 
     ['Peu', 'peu.contacteTitol', 'Títol del contacte', 'El teu contacte'],
     ['Peu', 'peu.xifresTitol', 'Títol de «com es llegeixen les xifres»', 'Com es llegeixen les xifres'],
@@ -167,7 +169,8 @@
     }
     D.accions = D.accions.filter((a) => esData(a.data) && a.data <= fi).map((a) => ({ ...a, mitjans: visibles(a.mitjans, '9999') }));
     D.suports = D.suports.filter((s) => esData(s.inici) && s.inici <= fi).map((s) => ({ ...s, mitjans: visibles(s.mitjans, fi) }));
-    D.punts = D.punts.filter((p) => esData(p.inici) && p.inici <= fi);
+    // Els punts de venda es van treure el 21/12/2026 (no n'hi haurà): si l'esborrany encara en té, no es publiquen.
+    D.punts = [];
     return D;
   }
   const publicable = (comu, doc) => talla(compon(comu, doc));
@@ -332,16 +335,7 @@
       else if (net(s.fi) && (!esData(s.fi) || s.fi < s.inici)) add('bloqueja', `${nom} té una data de baixa anterior a l’alta.`, ves);
       for (const m of visibles(s.mitjans, q.fi)) mitja(m, nom.replace(/^El/, 'el'), ves);
     }
-    for (const p of doc.punts) {
-      const ves = { p: 'marca', id: p.id };
-      if (!net(p.nom) && !net(p.inici) && !net(p.fi)) {
-        add('nota', `Hi ha un punt de venda buit${aOn(p.estacio)}: no es publica. Omple’l o esborra’l.`, ves);
-        continue;
-      }
-      if (!net(p.nom)) add('bloqueja', 'Un punt de venda no té nom.', ves);
-      if (!doc.marca.estacions.includes(p.estacio)) add('bloqueja', `El punt de venda «${net(p.nom) || 'sense nom'}» no té estació.`, ves);
-      if (!esData(p.inici)) add('bloqueja', `El punt de venda «${net(p.nom) || 'sense nom'}» no té data d’alta.`, ves);
-    }
+    // (els punts de venda ja no es revisen: no es publiquen)
 
     // estacions
     const ordre = comu.ordre.filter((k) => doc.marca.estacions.includes(k));
@@ -494,6 +488,7 @@
                a obert ni com a tancat);   de   quants dies del període tenen dada;   fins   el darrer d'aquests dies;
         km i pistes   els del darrer parte (dia), que és el d'avui encara que el període ja s'hagi acabat; mai
                acumulats. null (un guió a la web) si aquell dia l'estació era tancada o no tenia cap km ni cap pista.
+        cremallera   a Vall de Núria, si el Cremallera funcionava aquell dia (cert o fals); null a la resta.
       Torna null si el període encara no ha començat o no hi ha cap dada d'aquesta estació des que va començar:
       llavors la web ensenya el que hi ha publicat. */
   function resumViu(viu, k, q) {
@@ -508,14 +503,15 @@
       if (!esData(d) || d < q.inici || (avui && d > avui)) continue;
       const e = (viu.dies[d] || {})[k];
       if (!e || typeof e.oberta !== 'boolean') continue;
-      if (d <= q.fi) { de++; if (e.oberta) dies++; fins = d; }
+      // on hi ha Cremallera (Vall de Núria), un dia obert és un dia amb el Cremallera en marxa
+      if (d <= q.fi) { de++; if (typeof e.cremallera === 'boolean' ? e.cremallera : e.oberta) dies++; fins = d; }
       darrer = e;
       dia = d;
     }
     if (!darrer) return null;
     const oberts = (x) => (esNum(x) && x >= 0 ? x : null);
     const res = !darrer.oberta || !(darrer.km > 0 || darrer.pistes > 0);
-    return { dies, de, fins, dia, km: res ? null : oberts(darrer.km), pistes: res ? null : oberts(darrer.pistes) };
+    return { dies, de, fins, dia, km: res ? null : oberts(darrer.km), pistes: res ? null : oberts(darrer.pistes), cremallera: typeof darrer.cremallera === 'boolean' ? darrer.cremallera : null };
   }
 
   g.NUCLI = {

@@ -1,4 +1,4 @@
-/* «On es veu la marca»: suports de marca i punts de venda de cada estació.
+/* «On es veu la marca»: suports de marca de cada estació.
    Es veu una estació cada vegada (pestanyes), com al selector de l'apartat 02 de la web. */
 (function () {
   const U = window.U;
@@ -13,13 +13,10 @@
     if (!m) return h('p.ajuda', 'Ara mateix no es poden calcular els totals.');
     const dia = N.curta(m.Q[m.M].fi);
     const n = m.nSuports(m.M, 'totes');
-    const np = m.punts(m.M, 'totes').length;
     return [
       surt('total-suports', [h('b', N.fmt(n)), ` ${n === 1 ? 'suport' : 'suports'} de marca actius el ${dia}`],
         m.ORDRE.map((k) => ({ text: `${nomEst(k)} · ${N.quants(m.suports(m.M, k).length, 'emplaçament', 'emplaçaments')}`, valor: N.fmt(m.nSuports(m.M, k)), ves: { p: 'marca', k } })),
         'La suma de les quantitats dels suports que ja tenen alta i no tenen baixa aquell dia.'),
-      surt('total-punts', [h('b', N.fmt(np)), np === 1 ? ' punt de venda actiu' : ' punts de venda actius'],
-        m.punts(m.M, 'totes').map((p) => ({ text: `${p.nom} · ${nomEst(p.estacio)}`, valor: '1', ves: { p: 'marca', id: p.id } }))),
     ];
   }
 
@@ -59,28 +56,14 @@
       obert ? U.galeria({ troba: () => ED.doc.suports.find((x) => x.id === s.id), ambData: true, buit: 'Aquest suport encara no té fotografies. A la web surten a la fitxa de l’estació.' }) : null);
   }
 
-  function punt(p) {
-    return h('li.suport', { dataset: { f: `s-${p.id}` } },
-      h('div.suport-camps',
-        camp('Nom del punt de venda', entrada(p, 'nom', { f: `nom-${p.id}` }), { classe: 'ample' }),
-        camp('Alta', data(p, 'inici', { f: `inici-${p.id}` })), camp('Baixa', data(p, 'fi'))),
-      h('div.suport-peu', boto('Esborra', () => { ED.doc.punts = ED.doc.punts.filter((x) => x.id !== p.id); ED.canvi(); ED.pinta(); avisa('Punt de venda esborrat. Pots desfer-ho amb «Desfés».'); }, { classe: 'discret' })));
-  }
-
   function estacio(k, orfes) {
     const { doc } = ED;
     const sup = doc.suports.filter((s) => (orfes ? !doc.marca.estacions.includes(s.estacio) : s.estacio === k));
-    const pv = doc.punts.filter((p) => (orfes ? !doc.marca.estacions.includes(p.estacio) : p.estacio === k));
-    if (orfes && !sup.length && !pv.length) return null;
+    if (orfes && !sup.length) return null;
     const afegeixSuport = () => {
       const s = { id: uid('suport'), estacio: k, format: '', ubicacio: '', quantitat: 1, inici: '', fi: '', mitjans: [] };
       doc.suports.push(s); ED.canvi(); ED.pinta();
       const el = document.querySelector(`[data-f="format-${s.id}"]`); if (el) el.focus();
-    };
-    const afegeixPunt = () => {
-      const p = { id: uid('punt'), estacio: k, nom: '', inici: '', fi: '' };
-      doc.punts.push(p); ED.canvi(); ED.pinta();
-      const el = document.querySelector(`[data-f="nom-${p.id}"]`); if (el) el.focus();
     };
     const nom = orfes ? 'Sense estació' : nomEst(k);
     // el mateix bloc d'estació que a «Aquesta quinzena»: la capçalera diu sempre de quina estació és el que es toca
@@ -89,7 +72,7 @@
         h('div.est-nom', h('h3', nom), orfes ? null : h('span', (ED.comu.estacions[k] || {}).comarca || '')),
         orfes ? null : viu(() => {
           const m = ED.model();
-          return m && m.ORDRE.includes(k) ? `${N.quants(m.nSuports(m.M, k), 'suport actiu', 'suports actius')} · ${N.quants(m.punts(m.M, k).length, 'punt de venda', 'punts de venda')}` : '';
+          return m && m.ORDRE.includes(k) ? N.quants(m.nSuports(m.M, k), 'suport actiu', 'suports actius') : '';
         }, 'span.est-compte')),
       h('div.est-cos',
         orfes ? h('p.ajuda', 'Són d’una estació que la marca ja no té. Esborra’ls o torna a activar l’estació a «Configuració».') : viu(() => {
@@ -98,10 +81,7 @@
         }, 'p.ajuda'),
         h('h3', 'Suports de marca'),
         sup.length ? h('ul.suports', sup.map(suport)) : h('p.buit', orfes ? 'Cap suport.' : `Cap suport a ${nom}.`),
-        orfes ? null : h('div.p-botons', boto(`Afegeix un suport a ${nom}`, afegeixSuport, { f: `nou-suport-${k}` })),
-        h('h3', 'Punts de venda'),
-        pv.length ? h('ul.suports', pv.map(punt)) : h('p.buit', orfes ? 'Cap punt de venda.' : `Cap punt de venda a ${nom}.`),
-        orfes ? null : h('div.p-botons', boto(`Afegeix un punt de venda a ${nom}`, afegeixPunt, { f: `nou-punt-${k}` }))));
+        orfes ? null : h('div.p-botons', boto(`Afegeix un suport a ${nom}`, afegeixSuport, { f: `nou-suport-${k}` }))));
   }
 
   /** Pestanyes d'estació: es veu una estació cada vegada, com al selector de l'apartat 02 de la web. */
@@ -132,10 +112,10 @@
     ED.sel.estMarca = k;
     arrel.append(
       h('header.p-cap', h('h1', 'On es veu la marca'),
-        h('p.p-nota', 'Suports de marca i punts de venda de cada estació. Es carreguen a l’inici de temporada; després només cal entrar-hi quan es posa o es retira un suport.')),
+        h('p.p-nota', 'Suports de marca de cada estació. Es carreguen a l’inici de temporada; després només cal entrar-hi quan es posa o es retira un suport.')),
       h('section.bloc', h('h2', 'Totals que veu el client'), viu(total)),
       h('section.accions-q',
-        h('div.bloc-cap', h('h2', 'Suports i punts de venda, per estació')),
+        h('div.bloc-cap', h('h2', 'Suports, per estació')),
         h('p.ajuda', 'Tria l’estació. El número és el de suports actius; un suport retirat no s’esborra: se li posa la data de baixa.'),
         h('div.pestanyes-ancora'),
         pestanyes(est, k, !!orfes),

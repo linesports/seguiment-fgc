@@ -427,6 +427,10 @@
     const diaViu = (files) => files.map((e) => (e.viu ? e.viu.dia : '')).sort().pop() || null;
     const finsViu = (files) => files.map((e) => (e.viu && e.viu.de ? e.viu.fins : '')).sort().pop() || null;
     const rang = (a, b) => (a === b ? m.curta(a) : N.curtQuinzena({ inici: a, fi: b }));
+    /* Vall de Núria: es diu si el Cremallera funciona (la marca hi té suports). Va a la casella dels km: sense
+       pistes obertes hi surt en lloc del guió; amb km oberts, a sota. «dv» és el dia de l'etiqueta. */
+    const cremallera = (e, dv) => (e.viu && e.viu.cremallera != null
+      ? `<span class="tv-nota" data-obert="${e.viu.cremallera ? 'si' : 'no'}">${te(e.viu.cremallera ? 'est.cremalleraObert' : 'est.cremalleraTancat')}${e.viu.dia !== dv ? ` · ${esc(m.curta(e.viu.dia))}` : ''}</span>` : '');
 
     function estacions(M, cfg) {
       const { files, camps } = m.taulaEstacions(M);
@@ -452,7 +456,7 @@
             <th scope="row">${esc(e.nom)}<small>${esc(e.comarca)}</small></th>
             ${hi('dies') ? `<td class="d">${v(e.dies)}</td>` : ''}
             ${hi('visites') ? `<td class="d">${v(e.visites, fmt)}</td>` : ''}
-            ${hi('km') ? `<td class="d">${v(e.km, dec)}${e.km == null ? '' : de(e.kmTotal)}</td>` : ''}
+            ${hi('km') ? `<td class="d">${e.km == null && cremallera(e, dv) ? '' : v(e.km, dec)}${e.km == null ? '' : de(e.kmTotal)}${cremallera(e, dv)}</td>` : ''}
             ${hi('pistes') ? `<td class="d">${v(e.pistes)}${e.pistes == null ? '' : de(e.pistesTotal)}</td>` : ''}
           </tr>`)
           .join('')}</tbody>
@@ -498,7 +502,8 @@
           </header>
           <dl class="tv-dades">${FILES.map(([c, nom], i) => {
             const d = FILES[i][3](e);
-            return `<div class="tv-c" data-f="${c}" style="grid-row:${i + 1}"><dt>${nom}</dt><dd>${d ? `<b>${d.v}</b>${d.de ? `<small>${esc(d.de)}</small>` : ''}<span class="tv-barra" style="--p:${Math.min(1, d.p).toFixed(3)}"><i></i></span>${d.mes ? `<em title="${esc(d.mes)}">${esc(d.mes.split(' ')[0])} %</em>` : ''}` : '<b class="tv-buit">—</b>'}</dd></div>`;
+            const nota = c === 'km' ? cremallera(e, dv) : '';
+            return `<div class="tv-c" data-f="${c}" style="grid-row:${i + 1}"><dt>${nom}</dt><dd>${d ? `<b>${d.v}</b>${d.de ? `<small>${esc(d.de)}</small>` : ''}<span class="tv-barra" style="--p:${Math.min(1, d.p).toFixed(3)}"><i></i></span>${d.mes ? `<em title="${esc(d.mes)}">${esc(d.mes.split(' ')[0])} %</em>` : ''}${nota}` : nota || '<b class="tv-buit">—</b>'}</dd></div>`;
           }).join('')}</dl>
           <p class="tv-peu">${ns ? `<button type="button" class="enllac tv-on" data-tria="${e.k}" data-presencia title="On es veu la marca a ${esc(e.nom)}">${esc(m.quants(ns, 'suport'))}</button>` : ''}</p>
         </section>`;

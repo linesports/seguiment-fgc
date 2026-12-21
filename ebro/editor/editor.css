@@ -446,3 +446,52 @@ details.bloc > .detalls-cos { display: flex; flex-direction: column; gap: 14px; 
 .dies button:disabled { opacity: .35; cursor: default; }
 .dies button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; }
 .dies button[aria-pressed="true"] small { color: #fff; opacity: .8; }
+
+
+/* ---------- publicar: el camí de tres passos, les versions plegades i la vista ràpida (21/12) ---------- */
+.cap .boto.cap-publica { background: #fff; border-color: #fff; color: var(--tinta); font-weight: 700; margin-left: 8px; }
+.cap .boto.cap-publica:hover { background: #e9e5dd; }
+.cap .boto.cap-publica::after { content: " →"; }
+.tasques button.pendent { color: var(--acc); font-weight: 700; }
+.pub-ara { gap: 8px; border-left: 6px solid var(--ratlla); }
+.pub-ara .estat-gran { font-size: 24px; }
+.pub-ara[data-estat="pendent"], .pub-ara[data-estat="mai"] { border-left-color: #e0a52c; }
+.pub-ara[data-estat="net"], .pub-ara[data-estat="fet"] { border-left-color: var(--be); }
+.pub-ara[data-estat="fet"] { background: var(--be-fons); border-color: var(--be); }
+.pub-ara[data-estat="fet"] .estat-gran { color: var(--be); }
+.passos-pub { display: flex; flex-direction: column; gap: 0; list-style: none; margin: 0; padding: 0; }
+.ppas { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 22px; }
+.ppas:last-child { padding-bottom: 0; }
+.ppas:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 46px; bottom: 2px; width: 2px; background: var(--ratlla); }
+.ppas-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ratlla); font-size: 19px; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ppas[data-estat="ok"] .ppas-n { background: var(--be); border-color: var(--be); color: #fff; }
+.ppas[data-estat="falta"] .ppas-n { background: var(--bloqueja); border-color: var(--bloqueja); color: #fff; }
+.ppas[data-estat="ara"] .ppas-n { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ppas-cos { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 18px 22px 20px; background: var(--paper); border: 1px solid var(--ratlla); border-radius: 10px; }
+.ppas-cos > h2 { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.ppas-ordre { font-weight: 400; color: var(--tinta-3); }
+.ppas[data-estat="ara"] .ppas-cos { border-color: var(--acc); background: var(--acc-fons); }
+.ppas[data-estat="espera"] .ppas-cos { background: var(--fons); }
+.ppas .boto.gran { font-size: 19px; padding: 14px 26px; }
+.versions > li { cursor: pointer; }
+.versions > li:hover { border-color: var(--acc); }
+.versions > li:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.versio-cap { flex-wrap: wrap; }
+
+.mirada { width: min(1240px, 94vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--paper); color: var(--tinta); box-shadow: 0 30px 90px rgba(0, 0, 0, .5); }
+.mirada[open] { display: flex; flex-direction: column; }
+.mirada::backdrop { background: rgba(25, 21, 20, .72); }
+.mirada-dalt { flex: none; border-bottom: 1px solid var(--ratlla); }
+.mirada-cap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 20px; }
+.mirada-titol { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mirada-titol h2 { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.mirada-titol > p:last-child { font-size: 14px; color: var(--tinta-2); }
+.mirada-botons { display: flex; align-items: center; gap: 8px; flex: none; }
+.mirada-compte { min-width: 54px; text-align: center; font-size: 13px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+details.mirada-resum { padding: 0 20px 12px; font-size: 14px; }
+details.mirada-resum > summary { font-weight: 700; }
+details.mirada-resum > .detalls-cos { margin-top: 10px; max-height: 22vh; overflow-y: auto; }
+.mirada-marc { background: #191514; }
+.mirada-espera { position: absolute; inset: 0; display: none; place-items: center; margin: 0; padding: 20px; text-align: center; color: #e9e5dd; background: #191514; }
+.mirada-marc.carregant .mirada-espera { display: grid; }
+.mirada-peu { flex: none; margin: 0; padding: 8px 20px; font-size: 12px; color: var(--tinta-3); border-top: 1px solid var(--ratlla); }

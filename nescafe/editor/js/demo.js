@@ -76,6 +76,11 @@
       base.versions.push(v); base.actual = id; base.activada = ara.toISOString(); desa();
       return { versio: id, falten: [], resum: v.resum, publicat: publicat(), versions: versions() };
     }
+    if (ruta === 'versio') { // una versió publicada sencera, per mirar-la (vista ràpida de «Publicar»)
+      const v = base.versions.find((x) => x.id === q.get('versio'));
+      if (!v) throw error('No trobo aquesta versió.', 404);
+      return copia({ id: v.id, quan: v.quan, quinzena: v.quinzena, resum: v.resum, font: v.font });
+    }
     if (ruta === 'recupera') {
       const v = base.versions.find((x) => x.id === q.get('versio'));
       if (!v) throw error('No trobo aquesta versió.', 404);

@@ -36,6 +36,8 @@ html.vista-previa *, html.vista-previa *::before, html.vista-previa *::after { a
 /* Dins de l'editor: la web salta al tros que s'edita (sense animació) i el marca amb el mateix blau que l'editor.
    Les zones que van de banda a banda duen el requadre per dins; la resta, per fora. */
 html.vista-previa { scroll-behavior: auto; }
+/* la vista ràpida d'una versió publicada (des de «Publicar»): una sola pàgina per recórrer amunt i avall */
+html.lectura { overflow-x: clip; }
 html.vista-previa .en-edicio { outline: 5px solid #2f7df6; outline-offset: 10px; border-radius: 3px; }
 html.vista-previa .zona.en-edicio, html.vista-previa section.s.en-edicio, html.vista-previa .s-novetats.en-edicio { outline-offset: -5px; border-radius: 0; }
 /* l'entrada de marca té la imatge en una capa pròpia que taparia el contorn: el requadre va per sobre */
@@ -480,6 +482,13 @@ a { color: inherit; text-decoration: none; }
 .tv-c b { font-weight: 300; font-size: clamp(22px, 1.8vw, 30px); line-height: 1; letter-spacing: -.03em; }
 .tv-c small { margin-left: 6px; font-size: 12px; color: var(--fg2); }
 .tv-c .tv-buit { color: var(--fg2); }
+/* Vall de Núria: «Cremallera obert» a la casella dels km (en lloc del guió o sota la barra) */
+.tv-nota { position: relative; display: block; padding-left: 14px; font-size: 14px; line-height: 1.25; }
+.tv-nota::before { content: ""; position: absolute; left: 0; top: .42em; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.tv-nota[data-obert="no"] { color: var(--fg2); }
+.tv-nota[data-obert="no"]::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.tv-barra + .tv-nota, .tv-c em + .tv-nota { margin-top: 8px; font-size: 12px; }
+.taula .tv-nota { font-size: 12px; }
 .tv-barra { position: relative; display: block; height: 2px; margin-top: 8px; overflow: hidden; background: var(--lin); }
 .tv-barra i { position: absolute; inset: 0; background: color-mix(in srgb, var(--fg) 40%, transparent); transform-origin: left; transform: scaleX(var(--p)); transition: transform .8s var(--suau), background .3s; }
 .tv-c em { position: absolute; top: 15px; right: 16px; font-style: normal; font-size: 11px; white-space: nowrap; color: var(--acc-t); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .5s var(--suau); }

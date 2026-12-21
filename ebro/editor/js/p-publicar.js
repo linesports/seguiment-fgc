@@ -1,7 +1,8 @@
-/* «Publicar»: què falta, què canvia, publicar amb una confirmació i tornar a una versió anterior. */
+/* «Publicar»: un camí de tres passos (revisa, mira què canvia, publica), les versions publicades plegades
+   i la vista ràpida de cadascuna: la web tal com es va publicar, amb activacions i comunicació desplegades. */
 (function () {
   const U = window.U;
-  const { N, h, boto, enllac, viu, detalls, avisa, confirma } = U;
+  const { N, h, $, boto, enllac, viu, detalls, avisa, confirma } = U;
   const ED = window.ED;
   const P = (window.PANTALLES = window.PANTALLES || {});
 
@@ -23,9 +24,13 @@
     ];
   }
 
+  /** Els canvis, en frases. Si n'hi ha molts, els primers i la resta plegada: el botó de publicar no ha de quedar lluny. */
   function canvis() {
     if (!ED.hiHaCanvis()) return h('p.ajuda', 'L’esborrany és igual que la versió publicada: no hi ha res per publicar.');
-    return h('ul.canvis', ED.canvisWeb().map((t) => h('li', t)));
+    const c = ED.canvisWeb();
+    const ul = (l) => h('ul.canvis', l.map((t) => h('li', t)));
+    if (!c.length) return h('p.ajuda', ED.publicat ? 'Canvis menors que no tenen frase pròpia.' : 'Serà la primera versió que veurà el client.');
+    return c.length <= 6 ? ul(c) : [ul(c.slice(0, 5)), detalls('canvis-resta', `I ${N.quants(c.length - 5, 'canvi més', 'canvis més')}`, ul(c.slice(5)), { classe: 'grup' })];
   }
 
   async function publica() {
@@ -47,6 +52,8 @@
       ED.sel.acabaDePublicar = { falten: x.falten || [] };
       ED.despresDePublicar();
       avisa(x.avis || 'Publicat. La web del client ja ensenya aquesta versió.');
+      ED.pinta({ amunt: true });
+      return;
     } catch (e) {
       avisa(`No s’ha publicat: ${e.message}${e.dades && e.dades.bloqueja ? ` ${e.dades.bloqueja[0]}` : ''}`, true);
     }
@@ -114,50 +121,171 @@
     ED.sel.pujant = false; ED.pinta();
   }
 
+  /* ---------- vista ràpida d'una versió publicada ----------
+     Com el «cop d'ull» del Finder: es clica una versió (o espai amb la fila triada) i s'obre la web tal com es va
+     publicar, en una sola pàgina que es pot recórrer. Esc o espai la tanquen; les fletxes passen de versió. */
+  const AMPLADA = 1440;
+  const mirada = { d: null, dalt: null, marc: null, frame: null, llest: false, v: null, dades: null, cau: new Map(), torn: 0, origen: null };
+  const llista = () => ED.versions || [];
+  const fontDe = async (v) => {
+    if (v.actual && ED.publicat && ED.publicat.versio === v.id && ED.publicat.font) return ED.publicat.font;
+    if (!mirada.cau.has(v.id)) mirada.cau.set(v.id, (await ED.api('GET', 'versio', null, `&versio=${encodeURIComponent(v.id)}`)).font);
+    return mirada.cau.get(v.id);
+  };
+  function escalaMirada() {
+    const m = mirada.marc;
+    if (!m) return;
+    const e = Math.min(1, (m.clientWidth || AMPLADA) / AMPLADA);
+    m.style.setProperty('--escala', String(e));
+    m.style.setProperty('--alt', `${(m.clientHeight || 800) / e}px`);
+  }
+  function enviaMirada() {
+    if (!mirada.llest || !mirada.dades || !mirada.frame) return;
+    mirada.frame.contentWindow.postMessage({ tipus: 'quadern:dades', dades: mirada.dades }, location.origin);
+    mirada.marc.classList.remove('carregant');
+  }
+  const veina = (pas) => { const l = llista(); const i = l.findIndex((x) => mirada.v && x.id === mirada.v.id); return i < 0 ? null : l[i + pas] || null; };
+  const passa = (pas) => { const v = veina(pas); if (v) mira(v); };
+  function muntaMirada() {
+    if (mirada.d) return;
+    const d = (mirada.d = h('dialog.mirada', { 'aria-label': 'Vista ràpida de la versió publicada' }));
+    document.body.append(d);
+    d.addEventListener('close', () => {
+      mirada.v = null; mirada.dades = null; mirada.frame = null; mirada.marc = null; mirada.dalt = null; mirada.llest = false; mirada.torn++;
+      d.replaceChildren();
+      if (mirada.origen && mirada.origen.isConnected) mirada.origen.focus();
+    });
+    d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); }); // un clic al fons la tanca
+    d.addEventListener('keydown', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      const control = ev.target.closest && ev.target.closest('button, summary, a');
+      if (ev.key === ' ' && !control) { ev.preventDefault(); d.close(); }
+      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); passa(1); } // la llista va de la més nova a la més antiga
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); passa(-1); }
+    });
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== location.origin || !ev.data || !mirada.frame || ev.source !== mirada.frame.contentWindow) return;
+      if (ev.data.tipus === 'quadern:llesta') { mirada.llest = true; enviaMirada(); }
+      else if (ev.data.tipus === 'quadern:tecla') { if (ev.data.tecla === 'tanca') d.close(); else passa(ev.data.tecla === 'abans' ? 1 : -1); }
+    });
+  }
+  async function mira(v) {
+    muntaMirada();
+    const d = mirada.d;
+    if (!d.open) mirada.origen = document.activeElement;
+    mirada.v = v;
+    mirada.dades = null;
+    const torn = ++mirada.torn;
+    const l = llista();
+    const i = l.findIndex((x) => x.id === v.id);
+    const resum = v.resum || [];
+    const cap = h('header.mirada-cap',
+      h('div.mirada-titol', h('p.p-sobre', v.actual ? 'És la que veu el client' : 'Versió anterior'), h('h2', `Publicat el ${quan(v.quan)}`), h('p', `Quinzena ${nomQ(v.quinzena)}`)),
+      h('div.mirada-botons',
+        l.length > 1 ? [boto('‹', () => passa(1), { disabled: !l[i + 1], title: 'Versió anterior (fletxa esquerra)', aria: 'Versió anterior', f: 'mirada-abans' }),
+          h('span.mirada-compte', `${l.length - i} de ${l.length}`),
+          boto('›', () => passa(-1), { disabled: !l[i - 1], title: 'Versió següent (fletxa dreta)', aria: 'Versió següent', f: 'mirada-despres' })] : null,
+        v.actual ? null : boto('Torna a aquesta versió', () => { d.close(); recupera(v); }, { f: 'mirada-recupera' }),
+        boto('Tanca', () => d.close(), { classe: 'principal', title: 'Esc o espai', f: 'mirada-tanca' })));
+    const queHiHavia = resum.length ? detalls('mirada-resum', [`Què es va publicar aquell dia`, h('span.compte', N.quants(resum.length, 'canvi', 'canvis'))], h('ul.canvis', resum.map((t) => h('li', t))), { classe: 'mirada-resum' }) : null;
+    if (!mirada.frame) {
+      mirada.llest = false;
+      mirada.frame = h('iframe', { title: 'La web tal com es va publicar', src: '../index.html?vista-previa&lectura' });
+      mirada.marc = h('div.vista-marc.mirada-marc.carregant', mirada.frame, h('p.mirada-espera', 'Carregant la versió…'));
+      mirada.dalt = h('div.mirada-dalt');
+      new ResizeObserver(escalaMirada).observe(mirada.marc); // en obrir «Què es va publicar», la web té menys alçada
+      d.replaceChildren(mirada.dalt, mirada.marc,
+        h('p.mirada-peu', 'La web tal com es va publicar, amb activacions i comunicació desplegades. Esc o espai per tancar', l.length > 1 ? ' · fletxes per passar de versió.' : '.'));
+    } else {
+      mirada.marc.classList.add('carregant');
+      $('.mirada-espera', mirada.marc).textContent = 'Carregant la versió…';
+    }
+    mirada.dalt.replaceChildren(...[cap, queHiHavia].filter(Boolean));
+    if (!d.open) d.showModal();
+    escalaMirada();
+    const tanca = $('[data-f="mirada-tanca"]', d);
+    if (tanca) tanca.focus();
+    try {
+      const font = await fontDe(v);
+      if (torn !== mirada.torn) return; // mentrestant s'ha tancat o s'ha passat a una altra versió
+      let dades = N.publicable(font.comu, font.doc);
+      // fotografies que encara no han arribat a la web (acabada de publicar): les ensenya el navegador
+      if (ED.media && ED.media.size) dades = JSON.parse(JSON.stringify(dades), (k, x) => (typeof x === 'string' && ED.media.has(x) ? ED.media.get(x) : x));
+      mirada.dades = dades;
+      enviaMirada();
+    } catch (e) {
+      if (torn !== mirada.torn) return;
+      $('.mirada-espera', mirada.marc).textContent = `No s’ha pogut obrir aquesta versió: ${e.message}`;
+    }
+  }
+
+  /* ---------- la pantalla ---------- */
+  /** Com està la web del client respecte de l'esborrany, a dalt de tot. */
+  function ara() {
+    const pub = ED.publicat;
+    const cfg = ED.config || {};
+    const web = pub ? h('a', { href: cfg.web || '../index.html', target: '_blank', rel: 'noopener' }, 'Obre la web del client') : null;
+    const fet = ED.sel.acabaDePublicar;
+    const canvis0 = ED.hiHaCanvis();
+    const estat = !pub ? 'mai' : canvis0 ? 'pendent' : fet ? 'fet' : 'net';
+    const veu = pub ? `El client veu la quinzena ${nomQ(pub.font.doc.quinzena)}, publicada el ${quan(pub.quan)}.` : '';
+    const n = canvis0 && pub ? ED.canvisWeb().length : 0;
+    return h('section.bloc.pub-ara', { dataset: { estat, f: 'pub-ara' } },
+      h('p.p-sobre', 'Ara mateix'),
+      estat === 'mai' ? [h('p.estat-gran', 'Encara no s’ha publicat res'), h('p.ajuda', 'El client no veu cap web fins que no publiquis. Segueix els tres passos de sota.')]
+        : estat === 'pendent' ? [h('p.estat-gran', n ? `Tens ${N.quants(n, 'canvi', 'canvis')} que el client encara no veu` : 'Tens canvis que el client encara no veu'), h('p.ajuda', veu, ' ', web), h('p.ajuda', 'Per ensenyar-los, segueix els tres passos de sota.')]
+          : estat === 'fet' ? [h('p.estat-gran', 'Publicat'), h('p.ajuda', cfg.web ? 'La web del client s’actualitza sola en un parell de minuts. ' : 'La web del client ja ensenya aquesta versió. ', web),
+            fet.falten.length ? h('p.falta', `Atenció: no s’han trobat aquests fitxers en preparar la web: ${fet.falten.join(', ')}.`) : null,
+            h('p', enllac('Mira el que has publicat', () => { const v = llista().find((x) => x.actual); if (v) mira(v); }))]
+            : [h('p.estat-gran', 'Tot publicat: no hi ha res per publicar'), h('p.ajuda', veu, ' ', web), h('p.ajuda', 'Quan canviïs alguna cosa a «Aquesta quinzena», aquí tindràs els passos per publicar-la.')]);
+  }
+
+  /** El camí per publicar: tres passos, sempre en el mateix ordre. Només surt si hi ha alguna cosa per publicar. */
+  function passos() {
+    if (!ED.hiHaCanvis()) return null;
+    const r = ED.revisio();
+    const b = r.filter((x) => x.nivell === 'bloqueja').length;
+    const a = r.filter((x) => x.nivell === 'avisa').length;
+    const pas = (n, estat, titol, nota, cos, f) => h('li.ppas', { dataset: { estat, f } }, h('span.ppas-n', { 'aria-hidden': 'true' }, estat === 'ok' ? '✓' : estat === 'falta' ? '!' : String(n)),
+      h('div.ppas-cos', h('h2', h('span.ppas-ordre', `Pas ${n} de 3 · `), titol), nota ? h('p.ajuda', nota) : null, cos));
+    return h('ol.passos-pub',
+      pas(1, b ? 'falta' : 'ok', 'Revisa que no falti res',
+        b ? `${b === 1 ? 'Hi ha un punt que impedeix' : `Hi ha ${b} punts que impedeixen`} publicar. Clica’l i l’editor et porta on es resol.` : a ? 'Res no impedeix publicar. Els avisos convé mirar-los.' : null,
+        revisio(), 'revisio'),
+      pas(2, 'mira', 'Mira què canviarà a la web', 'És el que el client veurà de nou. La vista prèvia ensenya la web tal com quedarà.', canvis(), 'canvis'),
+      pas(3, b ? 'espera' : 'ara', 'Publica', null, [
+        boto(`Publica la quinzena ${nomQ(ED.doc.quinzena)}`, publica, { classe: 'principal gran', disabled: !!b, f: 'publica' }),
+        h('p.ajuda', b ? 'El botó s’activa quan el pas 1 no tingui res en vermell.' : 'Et demanarà una confirmació. En publicar, la web del client canvia i la versió d’ara es guarda a «Versions publicades»: sempre hi pots tornar.'),
+        ED.publicat ? h('p', enllac('Descarta els canvis i torna al que hi ha publicat', descarta, { classe: 'descarta' })) : null], 'pas-publica'));
+  }
+
   P.publicar = function (arrel) {
     const pub = ED.publicat;
-    const boto0 = () => {
-      const bloqueja = ED.revisio().filter((x) => x.nivell === 'bloqueja').length;
-      const canvis0 = ED.hiHaCanvis();
-      return [
-        boto(`Publica la quinzena ${nomQ(ED.doc.quinzena)}`, publica, { classe: 'principal gran', disabled: !!bloqueja || !canvis0, f: 'publica' }),
-        h('p.ajuda', bloqueja ? `No es pot publicar: ${bloqueja === 1 ? 'hi ha un punt' : `hi ha ${bloqueja} punts`} per resoldre.` : canvis0 ? 'Se’t demanarà una confirmació. Desar no publica: el client no veu res fins que no publiques.' : 'No hi ha cap canvi per publicar.'),
-      ];
-    };
     arrel.append(
       h('header.p-cap', h('h1', 'Publicar'),
-        h('p.p-nota', 'L’esborrany es desa sol mentre treballes, però el client només veu el que publiques.')),
-      h('section.bloc.estats',
-        h('div.estat-caixa', h('p.p-sobre', 'El que veu el client'),
-          pub ? [h('p.estat-gran', `Quinzena ${nomQ(pub.font.doc.quinzena)}`), h('p.ajuda', `Publicada el ${quan(pub.quan)}.`), h('p', h('a', { href: '../index.html', target: '_blank', rel: 'noopener' }, 'Obre la web publicada'))]
-            : h('p.estat-gran', 'Encara no s’ha publicat res')),
-        h('div.estat-caixa', h('p.p-sobre', 'El teu esborrany'),
-          h('p.estat-gran', `Quinzena ${nomQ(ED.doc.quinzena)}`),
-          viu(() => (ED.hiHaCanvis() ? 'Amb canvis sense publicar.' : 'Igual que la versió publicada.'), 'p.ajuda'),
-          viu(() => (pub && ED.hiHaCanvis() ? enllac('Descarta els canvis', descarta, { classe: 'descarta' }) : null), 'p'))),
-      h('section.bloc', { dataset: { f: 'revisio' } }, h('h2', 'Abans de publicar'), viu(revisio)),
-      h('section.bloc', h('h2', 'Què canviarà a la web'), viu(canvis)),
-      h('section.bloc.publica', viu(boto0)));
+        h('p.p-nota', 'Desar no és publicar. L’esborrany es desa sol mentre treballes; el client només veu els canvis quan prems «Publica».')),
+      viu(ara), viu(passos));
 
-    // on és la web i com es puja
+    // sense web a internet (servidor local): on queda la web i com es puja
     const cfg = ED.config || {};
-    const fet = ED.sel.acabaDePublicar;
-    arrel.append(h('section.bloc', h('h2', 'On és la web'),
-      fet && fet.falten.length ? h('p.falta', `Atenció: no s’han trobat aquests fitxers en preparar la web: ${fet.falten.join(', ')}.`) : null,
-      cfg.web ? [h('p.ajuda', 'En publicar, es desa al repositori de GitHub i la web del client s’actualitza sola en un parell de minuts.'),
-        h('p.cami', h('a', { href: cfg.web, target: '_blank', rel: 'noopener' }, cfg.sortida || 'Obre la web'))]
-        : [h('p.ajuda', 'En publicar, la web queda preparada en aquesta carpeta, a punt per pujar al servidor:'), h('p.cami', cfg.sortida || '')],
-      cfg.web ? null : cfg.puja
+    if (!cfg.web) arrel.append(h('section.bloc', h('h2', 'On és la web'),
+      h('p.ajuda', 'En publicar, la web queda preparada en aquesta carpeta, a punt per pujar al servidor:'), h('p.cami', cfg.sortida || ''),
+      cfg.puja
         ? [boto(ED.sel.pujant ? 'Pujant…' : 'Puja-la al núvol', puja, { disabled: !pub || ED.sel.pujant, f: 'puja' }),
           ED.sel.pujada ? h('pre.sortida', { class: ED.sel.pujada.ok ? '' : 'falta' }, ED.sel.pujada.text) : null]
         : h('p.ajuda', 'Encara no hi ha cap servidor configurat. Quan n’hi hagi, aquí hi haurà el botó «Puja-la al núvol» i publicar-la serà un clic més.')));
 
-    // versions
-    const vs = ED.versions || [];
-    arrel.append(h('section.bloc', { dataset: { f: 'versions' } }, h('h2', 'Versions publicades'),
-      vs.length ? h('ol.versions', vs.map((v) => h('li', { class: v.actual ? 'actual' : '' },
-        h('div.versio-cap', h('b', quan(v.quan)), h('span', `Quinzena ${nomQ(v.quinzena)}`), v.actual ? h('i', 'És la que veu el client') : boto('Torna a aquesta versió', () => recupera(v), { f: `recupera-${v.id}` })),
-        detalls(`v-${v.id}`, 'Què es va publicar', h('ul.canvis', (v.resum || []).map((t) => h('li', t))), { classe: 'grup' }))))
-        : h('p.buit', 'Encara no hi ha cap versió.')));
+    // versions publicades: plegades; cada fila obre la vista ràpida d'aquella versió
+    const vs = llista();
+    const fila = (v) => h('li', { class: v.actual ? 'actual' : '', tabindex: '0', role: 'button', 'aria-label': `Mira la versió publicada el ${quan(v.quan)}`, dataset: { f: `v-${v.id}` },
+      onclick: (ev) => { if (!ev.target.closest('button')) mira(v); },
+      onkeydown: (ev) => { if ((ev.key === ' ' || ev.key === 'Enter') && ev.target === ev.currentTarget) { ev.preventDefault(); mira(v); } } },
+      h('div.versio-cap', h('b', quan(v.quan)), h('span', `Quinzena ${nomQ(v.quinzena)}${(v.resum || []).length ? ` · ${N.quants(v.resum.length, 'canvi', 'canvis')}` : ''}`),
+        v.actual ? h('i', 'És la que veu el client') : null,
+        boto('Mira-la', () => mira(v), { f: `mira-${v.id}` }),
+        v.actual ? null : boto('Torna a aquesta versió', () => recupera(v), { f: `recupera-${v.id}` })));
+    arrel.append(detalls('versions', ['Versions publicades', h('span.compte', vs.length ? N.quants(vs.length, 'versió', 'versions') : 'cap')],
+      vs.length ? [h('p.ajuda', 'Clica una versió per veure la web tal com es va publicar (o tria-la amb el tabulador i prem espai).'), h('ol.versions', vs.map(fila))]
+        : h('p.buit', 'Encara no hi ha cap versió.'), { classe: 'bloc' }));
   };
 })();

@@ -119,9 +119,11 @@
     el.id = U.idUnic('text');
     return h('div.camp', h('label', { for: el.id }, x.nom), el, h('span.camp-peu', nota, torna));
   }
+  /** Textos dels punts de venda: es van treure de la web el 21/12/2026 i ja no s'editen. */
+  const AMAGATS = /^on\.punt/;
   function textos() {
     const grups = [];
-    for (const x of N.TEXTOS) { let g = grups.find((y) => y.nom === x.grup); if (!g) grups.push((g = { nom: x.grup, l: [] })); g.l.push(x); }
+    for (const x of N.TEXTOS) { if (AMAGATS.test(x.clau)) continue; let g = grups.find((y) => y.nom === x.grup); if (!g) grups.push((g = { nom: x.grup, l: [] })); g.l.push(x); }
     return grups.map((g) => {
       const n = g.l.filter((x) => N.net((ED.doc.textos || {})[x.clau])).length;
       return detalls(`textos-${g.nom}`, [h('span', g.nom), h('span.compte', n ? `${N.quants(n, 'text canviat', 'textos canviats')}` : '')], g.l.map(text), { classe: 'grup' });
@@ -200,7 +202,7 @@
     const { comu, doc } = ED;
     const Q = comu.quinzenes;
     const c = doc.marca.contacte || {};
-    const canviats = Object.keys(doc.textos || {}).filter((k) => N.net(doc.textos[k])).length;
+    const canviats = Object.keys(doc.textos || {}).filter((k) => N.net(doc.textos[k]) && !AMAGATS.test(k)).length;
     const bloc = (id, titol, resum, fills) => detalls(id, [h('span', titol), h('span.compte', resum)], fills, { classe: 'bloc' });
     arrel.append(
       h('header.p-cap', h('h1', 'Configuració'),

@@ -125,6 +125,11 @@
     el.textContent = b ? String(b) : a ? String(a) : ED.hiHaCanvis() ? '•' : '';
     el.className = `insignia ${b ? 'bloqueja' : a ? 'avisa' : 'canvis'}`;
     el.title = b ? `${b} punts impedeixen publicar` : a ? `${a} avisos` : ED.hiHaCanvis() ? 'Hi ha canvis sense publicar' : '';
+    // el camí cap a «Publicar», a la capçalera: només hi és quan hi ha canvis que el client encara no veu
+    const cp = $('#cap-publica');
+    if (cp) cp.hidden = !ED.hiHaCanvis();
+    const pestanya = $('#tasques [data-p="publicar"]');
+    if (pestanya) pestanya.classList.toggle('pendent', ED.hiHaCanvis());
   }
   ED.insignies = insignies;
   /** Es crida després de qualsevol canvi a ED.comu o ED.doc. */
