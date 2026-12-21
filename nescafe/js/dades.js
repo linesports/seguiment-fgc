@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-21T07:58:33.633Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-21T08:52:36.089Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -476,52 +476,6 @@ window.DADES = {
    "mitjans": [
     {
      "tipus": "imatge",
-     "src": "recursos/media/boi-ambient.webp",
-     "alt": "Terrassa de la base de Boí Taüll amb els elements de Nescafé.",
-     "peu": "",
-     "amplada": 1440,
-     "alcada": 1080,
-     "publica": true
-    },
-    {
-     "tipus": "video",
-     "src": "recursos/media/boi-activacio.mp4",
-     "poster": "recursos/media/boi-video-poster.webp",
-     "alt": "Vídeo de l’activació de Nescafé a les pistes de Boí Taüll",
-     "peu": "",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/boi-impressio.webp",
-     "alt": "Impressora de fotografies del punt Nescafé",
-     "peu": "",
-     "amplada": 1440,
-     "alcada": 1080,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/boi-producte.webp",
-     "alt": "Dues mostres de cafè Nescafé amb la muntanya nevada al fons",
-     "peu": "",
-     "amplada": 1080,
-     "alcada": 1440,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/boi-senyalistica.webp",
-     "alt": "Gandules i cartell de Nescafé a la terrassa",
-     "peu": "",
-     "amplada": 1080,
-     "alcada": 1440,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
      "src": "recursos/media/boi-records.webp",
      "alt": "Dues fotografies de record impreses durant l’activació",
      "peu": "",
@@ -799,4 +753,4 @@ window.DADES = {
  ],
  "punts": []
 };
-window.DADES_QUAN = "2026-12-21T07:58:33.633Z";
+window.DADES_QUAN = "2026-12-21T08:52:36.089Z";
