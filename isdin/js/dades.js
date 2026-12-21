@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-16T14:03:00.857Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-21T08:09:04.920Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -15,15 +15,15 @@ window.DADES = {
   "colors": {
    "fosc": "#ffffff",
    "foscText": "#ffffff",
-   "clar": "#0078be",
-   "clarText": "#00618f",
+   "clar": "#ff8200",
+   "clarText": "#9a4300",
    "tema": {
     "torrat": {
-     "bg": "#0078be",
-     "fg": "#ffffff",
-     "fg2": "#dff0fb",
-     "fg3": "#eef7fd",
-     "lin": "rgba(255, 255, 255, .24)"
+     "bg": "#ff8200",
+     "fg": "#1c0e00",
+     "fg2": "#4a2600",
+     "fg3": "#2e1700",
+     "lin": "rgba(28, 14, 0, .24)"
     },
     "neu": {
      "bg": "#eaeceb",
@@ -1200,4 +1200,4 @@ window.DADES = {
   }
  ]
 };
-window.DADES_QUAN = "2026-12-16T14:03:00.857Z";
+window.DADES_QUAN = "2026-12-21T08:09:04.920Z";

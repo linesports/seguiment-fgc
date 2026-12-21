@@ -12,15 +12,15 @@
   "colors": {
    "fosc": "#ffffff",
    "foscText": "#ffffff",
-   "clar": "#0078be",
-   "clarText": "#00618f",
+   "clar": "#ff8200",
+   "clarText": "#9a4300",
    "tema": {
     "torrat": {
-     "bg": "#0078be",
-     "fg": "#ffffff",
-     "fg2": "#dff0fb",
-     "fg3": "#eef7fd",
-     "lin": "rgba(255, 255, 255, .24)"
+     "bg": "#ff8200",
+     "fg": "#1c0e00",
+     "fg2": "#4a2600",
+     "fg3": "#2e1700",
+     "lin": "rgba(28, 14, 0, .24)"
     },
     "neu": {
      "bg": "#eaeceb",
