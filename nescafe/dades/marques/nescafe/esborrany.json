@@ -319,10 +319,12 @@
    "text": "fadnjkqrlbveqjfklv",
    "data": "2026-12-12",
    "fins": "",
-   "estacions": [],
+   "estacions": [
+    "boi-taull"
+   ],
    "totes": false,
    "lloc": "",
-   "valor": null,
+   "valor": 200,
    "mitjans": []
   }
  ],
