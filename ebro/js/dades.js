@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-16T13:01:59.997Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-21T09:50:56.271Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -338,10 +338,11 @@ window.DADES = {
    "logo": "recursos/estacions/boi-taull.png",
    "periodes": {
     "q01": {
-     "visites": 19880,
+     "visites": 1000,
      "diesOberts": 13,
      "km": 44.7,
-     "pistes": 44
+     "pistes": 44,
+     "acumulat": 1000
     }
    }
   },
@@ -362,10 +363,11 @@ window.DADES = {
    "logo": "recursos/estacions/espot.png",
    "periodes": {
     "q01": {
-     "visites": 15870,
+     "visites": 1000,
      "diesOberts": 15,
      "km": 24.8,
-     "pistes": 24
+     "pistes": 24,
+     "acumulat": 1000
     }
    }
   },
@@ -386,10 +388,11 @@ window.DADES = {
    "logo": "recursos/estacions/port-aine.png",
    "periodes": {
     "q01": {
-     "visites": 14120,
+     "visites": 1000,
      "diesOberts": 15,
      "km": 25.5,
-     "pistes": 24
+     "pistes": 24,
+     "acumulat": 1000
     }
    }
   },
@@ -411,10 +414,11 @@ window.DADES = {
    "etiqueta": "esquerra",
    "periodes": {
     "q01": {
-     "visites": 42740,
+     "visites": 1000,
      "diesOberts": 13,
      "km": 65.7,
-     "pistes": 56
+     "pistes": 56,
+     "acumulat": 1000
     }
    }
   },
@@ -436,10 +440,11 @@ window.DADES = {
    "etiqueta": "baix",
    "periodes": {
     "q01": {
-     "visites": 15790,
+     "visites": 1000,
      "diesOberts": 15,
      "km": 7.5,
-     "pistes": 11
+     "pistes": 11,
+     "acumulat": 1000
     }
    }
   },
@@ -461,10 +466,11 @@ window.DADES = {
    "etiqueta": "dalt",
    "periodes": {
     "q01": {
-     "visites": 7380,
+     "visites": 1000,
      "diesOberts": 15,
      "km": 13.3,
-     "pistes": 14
+     "pistes": 14,
+     "acumulat": 1000
     }
    }
   }
@@ -1436,21 +1442,6 @@ window.DADES = {
    ]
   }
  ],
- "punts": [
-  {
-   "id": "ebr-v01",
-   "estacio": "la-molina",
-   "nom": "Plaça de l’estació",
-   "inici": "2026-12-20",
-   "fi": ""
-  },
-  {
-   "id": "ebr-v02",
-   "estacio": "boi-taull",
-   "nom": "Base de Boí Taüll",
-   "inici": "2026-12-20",
-   "fi": ""
-  }
- ]
+ "punts": []
 };
-window.DADES_QUAN = "2026-12-16T13:01:59.997Z";
+window.DADES_QUAN = "2026-12-21T09:50:56.271Z";
