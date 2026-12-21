@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-15T10:28:47.072Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-21T07:58:33.633Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -797,42 +797,6 @@ window.DADES = {
    ]
   }
  ],
- "punts": [
-  {
-   "id": "punt-venda-071",
-   "estacio": "boi-taull",
-   "nom": "Cafeteria de Boí Taüll",
-   "inici": "2026-12-20",
-   "fi": ""
-  },
-  {
-   "id": "punt-venda-072",
-   "estacio": "espot",
-   "nom": "Cafeteria d’Espot",
-   "inici": "2026-12-20",
-   "fi": ""
-  },
-  {
-   "id": "punt-venda-073",
-   "estacio": "port-aine",
-   "nom": "Cafeteria de Port Ainé",
-   "inici": "2026-12-20",
-   "fi": ""
-  },
-  {
-   "id": "punt-venda-074",
-   "estacio": "la-molina",
-   "nom": "Cafeteria de La Molina",
-   "inici": "2026-12-20",
-   "fi": ""
-  },
-  {
-   "id": "punt-venda-075",
-   "estacio": "vallter",
-   "nom": "Cafeteria de Vallter",
-   "inici": "2026-12-27",
-   "fi": ""
-  }
- ]
+ "punts": []
 };
-window.DADES_QUAN = "2026-12-15T10:28:47.072Z";
+window.DADES_QUAN = "2026-12-21T07:58:33.633Z";
