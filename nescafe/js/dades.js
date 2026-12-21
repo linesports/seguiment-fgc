@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-21T09:49:12.437Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-21T12:28:35.767Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -78,6 +78,13 @@ window.DADES = {
    "nom": "Convidats",
    "etiqueta": "Convidats",
    "unitat": "convidats",
+   "bloc": "activacio"
+  },
+  {
+   "id": "tipus-86833585",
+   "nom": "macramé",
+   "etiqueta": "Participants",
+   "unitat": "participants",
    "bloc": "activacio"
   }
  ],
@@ -190,8 +197,8 @@ window.DADES = {
  "quinzenes": [
   {
    "id": "q01",
-   "inici": "2026-12-20",
-   "fi": "2027-01-05",
+   "inici": "2026-12-05",
+   "fi": "2026-12-21",
    "publicada": "2027-01-08",
    "titular": "Dos dies de cafè a peu de pista a Boí Taüll.",
    "text": "Degustació, fotografia de record i reportatge en vídeo a la terrassa de la base, amb 410 fotografies impreses.",
@@ -204,7 +211,7 @@ window.DADES = {
   },
   {
    "id": "q02",
-   "inici": "2027-01-06",
+   "inici": "2026-12-22",
    "fi": "2027-01-15",
    "publicada": "2027-01-18",
    "titular": "",
@@ -285,11 +292,11 @@ window.DADES = {
    "logo": "recursos/estacions/boi-taull.png",
    "periodes": {
     "q01": {
-     "visites": 1000,
      "diesOberts": 13,
      "km": 44.7,
      "pistes": 44,
-     "acumulat": 1000
+     "acumulat": 1000,
+     "visites": 1000
     }
    }
   },
@@ -422,132 +429,7 @@ window.DADES = {
    }
   }
  },
- "accions": [
-  {
-   "id": "online-044",
-   "tipus": "contingut",
-   "titol": "Bon dia des de Port Ainé",
-   "text": "Post de matinada amb el primer cafè de la jornada.",
-   "data": "2026-12-22",
-   "fins": "",
-   "estacions": [
-    "port-aine"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 29400,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n044-1.webp",
-     "alt": "Story de Pirineu 365 amb el bon dia des de Port Ainé (1 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n044-2.webp",
-     "alt": "Story de Pirineu 365 amb el bon dia des de Port Ainé (2 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n044-3.webp",
-     "alt": "Story de Pirineu 365 amb el bon dia des de Port Ainé (3 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "activacio-064",
-   "tipus": "jornada",
-   "titol": "Jornada Nescafé a Boí Taüll",
-   "text": "Punt Nescafé amb degustació, fotografia de record i reportatge en vídeo.",
-   "data": "2026-12-26",
-   "fins": "2026-12-27",
-   "estacions": [
-    "boi-taull"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 2380,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/boi-records.webp",
-     "alt": "Dues fotografies de record impreses durant l’activació",
-     "peu": "",
-     "amplada": 1080,
-     "alcada": 1440,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "online-045",
-   "tipus": "contingut",
-   "titol": "Pausa a peu de pista",
-   "text": "Story i post amb el punt de cafè de l’estació.",
-   "data": "2026-12-28",
-   "fins": "",
-   "estacions": [
-    "la-molina"
-   ],
-   "totes": false,
-   "lloc": "",
-   "valor": 39800,
-   "mitjans": [
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n045-1.webp",
-     "alt": "Story de Pirineu 365 amb la pausa de cafè a peu de pista (1 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n045-2.webp",
-     "alt": "Story de Pirineu 365 amb la pausa de cafè a peu de pista (2 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    },
-    {
-     "tipus": "imatge",
-     "src": "recursos/media/nescafe/stories/n045-3.webp",
-     "alt": "Story de Pirineu 365 amb la pausa de cafè a peu de pista (3 de 3)",
-     "peu": "Captura simulada · mostra",
-     "amplada": 720,
-     "alcada": 1280,
-     "publica": true
-    }
-   ]
-  },
-  {
-   "id": "online-056",
-   "tipus": "newsletter",
-   "titol": "Bloc Nescafé a la newsletter",
-   "text": "Bloc de marca amb l’agenda d’activacions del mes.",
-   "data": "2026-12-28",
-   "fins": "",
-   "estacions": [],
-   "totes": true,
-   "lloc": "",
-   "valor": 12490,
-   "mitjans": []
-  }
- ],
+ "accions": [],
  "suports": [
   {
    "id": "nes-sup01",
@@ -759,4 +641,4 @@ window.DADES = {
  ],
  "punts": []
 };
-window.DADES_QUAN = "2026-12-21T09:49:12.437Z";
+window.DADES_QUAN = "2026-12-21T12:28:35.767Z";
