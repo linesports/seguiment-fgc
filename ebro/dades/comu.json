@@ -90,11 +90,9 @@
    "logo": "recursos/estacions/boi-taull.png",
    "periodes": {
     "q01": {
-     "visites": 10000,
      "diesOberts": 13,
      "km": 44.7,
-     "pistes": 44,
-     "acumulat": 10000
+     "pistes": 44
     }
    }
   },
