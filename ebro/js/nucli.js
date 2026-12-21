@@ -351,14 +351,11 @@
     const periode = (k) => ((comu.estacions[k].periodes || {})[q.id]) || {};
     const dada = (k, c) => (c === 'visites' ? acumulatDe(comu.estacions[k], Q, M) : periode(k)[c]);
     const casella = (k, c) => ({ p: 'quinzena', camp: `${c === 'visites' ? 'acumulat' : c}-${k}` });
-    const sense = [];
-    for (const [c, nomC] of CAMPS_ESTACIO) {
-      const falten = ordre.filter((k) => !esNum(dada(k, c)));
-      if (falten.length === ordre.length) sense.push(nomC);
-      else if (falten.length) add('avisa', `Falten ${nomC === 'visites acumulades' ? 'les visites acumulades' : nomC === 'pistes' ? 'les pistes' : `els ${nomC}`} ${deNom(llista(falten.map((k) => comu.estacions[k].nom)))}: a la taula hi sortirà un guió.`, casella(falten[0], c));
-    }
-    if (ordre.length && sense.length === CAMPS_ESTACIO.length) add('nota', 'No hi ha dades de les estacions per a aquesta quinzena: l’apartat «Les estacions» no sortirà a la web.', { p: 'quinzena', camp: 'estacions-q' });
-    else if (sense.length) add('nota', `La taula de «Les estacions» sortirà sense ${llista(sense)}: no n’hi ha cap dada.`, { p: 'quinzena', camp: 'estacions-q' });
+    // Dies oberts, km i pistes surten de la captura diària (/estacions): el que s'hi escriu és només la reserva
+    // per si la captura falla, i no es reclama. Les visites acumulades sí que s'entren a mà.
+    const faltenV = ordre.filter((k) => !esNum(dada(k, 'visites')));
+    if (ordre.length && faltenV.length === ordre.length) add('nota', 'No hi ha visites acumulades d’aquesta quinzena: «Les estacions» sortirà només amb els dies oberts, els km i les pistes de la captura diària.', { p: 'quinzena', camp: 'estacions-q' });
+    else if (faltenV.length) add('avisa', `Falten les visites acumulades ${deNom(llista(faltenV.map((k) => comu.estacions[k].nom)))}: a la taula hi sortirà un guió.`, casella(faltenV[0], 'visites'));
     for (const k of ordre) {
       const e = comu.estacions[k];
       const p = periode(k);
@@ -490,7 +487,40 @@
     return f;
   }
 
+  /* ---------- estat de les estacions en viu ---------- */
+  /** De les captures diàries (el que respon /estacions: { avui, dies: { <dia>: { <estació>: { oberta, km, pistes } } } })
+      al que la web ensenya d'una estació per a un període:
+        dies   dies oberts del període, comptats entre els dies que tenen dada (un dia sense captura no compta ni com
+               a obert ni com a tancat);   de   quants dies del període tenen dada;   fins   el darrer d'aquests dies;
+        km i pistes   els del darrer parte (dia), que és el d'avui encara que el període ja s'hagi acabat; mai
+               acumulats. null (un guió a la web) si aquell dia l'estació era tancada o no tenia cap km ni cap pista.
+      Torna null si el període encara no ha començat o no hi ha cap dada d'aquesta estació des que va començar:
+      llavors la web ensenya el que hi ha publicat. */
+  function resumViu(viu, k, q) {
+    if (!viu || !viu.dies || typeof viu.dies !== 'object' || !q || !esData(q.inici) || !esData(q.fi)) return null;
+    const avui = esData(viu.avui) ? viu.avui : null;
+    let dies = 0;
+    let de = 0;
+    let fins = '';
+    let darrer = null;
+    let dia = '';
+    for (const d of Object.keys(viu.dies).sort()) {
+      if (!esData(d) || d < q.inici || (avui && d > avui)) continue;
+      const e = (viu.dies[d] || {})[k];
+      if (!e || typeof e.oberta !== 'boolean') continue;
+      if (d <= q.fi) { de++; if (e.oberta) dies++; fins = d; }
+      darrer = e;
+      dia = d;
+    }
+    if (!darrer) return null;
+    const oberts = (x) => (esNum(x) && x >= 0 ? x : null);
+    const res = !darrer.oberta || !(darrer.km > 0 || darrer.pistes > 0);
+    return { dies, de, fins, dia, km: res ? null : oberts(darrer.km), pistes: res ? null : oberts(darrer.pistes) };
+  }
+
   g.NUCLI = {
+    viu: null, // el que ha respost /estacions; l'omple js/app.js i el llegeix js/model.js
+    resumViu,
     MES, MES_DE, MES_NOM, DIA, NUM, TEXTOS, BASE,
     utc, esData, dia, mes, mesDia, diesEntre, fmt, dec, curta, llarga, interval, nomQuinzena, curtQuinzena, quinzenaDe, net, esNum, clona, igual, llista, quants,
     deNom, textos, acumulatDe, compon, talla, publicable, fitxers, actiu, visibles, valida, revisa, canvis, CAMPS_ESTACIO,

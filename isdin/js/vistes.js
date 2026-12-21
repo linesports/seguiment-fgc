@@ -422,6 +422,12 @@
     /* ---------- 03 · les estacions ---------- */
 
     /* Una fila per estació amb les dades de la quinzena. Torna '' si no n'hi ha cap. */
+    /* Amb la captura diària (e.viu), «dies oberts» compta fins al darrer dia del període amb parte (finsViu) i «km» i
+       «pistes» són els del darrer parte (diaViu): les etiquetes diuen aquests dies, no el final del període. */
+    const diaViu = (files) => files.map((e) => (e.viu ? e.viu.dia : '')).sort().pop() || null;
+    const finsViu = (files) => files.map((e) => (e.viu && e.viu.de ? e.viu.fins : '')).sort().pop() || null;
+    const rang = (a, b) => (a === b ? m.curta(a) : N.curtQuinzena({ inici: a, fi: b }));
+
     function estacions(M, cfg) {
       const { files, camps } = m.taulaEstacions(M);
       if (!camps.length) return '';
@@ -429,8 +435,10 @@
       const hi = (c) => camps.includes(c);
       const v = (x, f = (y) => y) => (x == null ? '—' : f(x));
       const de = (total) => (total == null ? '' : `<small>${te('est.de', { total: dec(total) })}</small>`);
-      const q = `<small>${te('est.subQuinzena', { periode: Q[M].curt })}</small>`;
-      const d = `<small>${te('est.subDia', { data: m.curta(Q[M].fi) })}</small>`;
+      const dv = diaViu(files);
+      const df = finsViu(files);
+      const q = `<small>${te('est.subQuinzena', { periode: df ? rang(Q[M].inici, df) : Q[M].curt })}</small>`;
+      const d = `<small>${te('est.subDia', { data: m.curta(dv || Q[M].fi) })}</small>`;
       const ac = `<small>${te('est.subAcumulat', { data: m.curta(Q[M].fi) })}</small>`;
       return `<table class="taula">
         <thead><tr><th>${te('est.colEstacio')}</th>
@@ -461,11 +469,20 @@
       const totalVisites = files.reduce((x, e) => x + (e.visites || 0), 0);
       const mesVisites = Math.max(1, ...files.map((e) => e.visites || 0));
       const pc = (x) => `${Math.round(x * 100)} %`;
+      const dv = diaViu(files);
+      const df = finsViu(files);
+      const subDia = te('est.subDia', { data: m.curta(dv || q.fi) });
+      // una estació sense el parte del dia de l'etiqueta: al costat de la xifra es diu de quin dia és
+      const altre = (e) => (e.viu && e.viu.dia !== dv ? `el ${m.curta(e.viu.dia)}` : '');
       const FILES = [
         ['visites', te('est.colVisites'), te('est.subAcumulat', { data: m.curta(q.fi) }), (e) => e.visites == null ? null : { v: fmt(e.visites), p: e.visites / mesVisites, de: '', mes: totalVisites ? `${pc(e.visites / totalVisites)} de les visites` : '' }],
-        ['dies', te('est.colDies'), te('est.subQuinzena', { periode: q.curt }), (e) => e.dies == null ? null : { v: fmt(e.dies), p: diesQ ? e.dies / diesQ : 0, de: diesQ ? `de ${diesQ}` : '', mes: '' }],
-        ['km', te('est.colKm'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.km == null ? null : { v: dec(e.km), p: e.kmTotal ? e.km / e.kmTotal : 0, de: e.kmTotal ? `de ${dec(e.kmTotal)}` : '', mes: e.kmTotal ? `${pc(e.km / e.kmTotal)} del domini` : '' }],
-        ['pistes', te('est.colPistes'), te('est.subDia', { data: m.curta(q.fi) }), (e) => e.pistes == null ? null : { v: fmt(e.pistes), p: e.pistesTotal ? e.pistes / e.pistesTotal : 0, de: e.pistesTotal ? `de ${e.pistesTotal}` : '', mes: '' }],
+        ['dies', te('est.colDies'), te('est.subQuinzena', { periode: df ? rang(q.inici, df) : q.curt }), (e) => {
+          if (e.dies == null) return null;
+          const n = e.viu && e.viu.de ? e.viu.de : diesQ; // amb captura, sobre els dies que tenen parte
+          return { v: fmt(e.dies), p: n ? e.dies / n : 0, de: n ? `de ${n}` : '', mes: '' };
+        }],
+        ['km', te('est.colKm'), subDia, (e) => e.km == null ? null : { v: dec(e.km), p: e.kmTotal ? e.km / e.kmTotal : 0, de: altre(e) || (e.kmTotal ? `de ${dec(e.kmTotal)}` : ''), mes: e.kmTotal ? `${pc(e.km / e.kmTotal)} del domini` : '' }],
+        ['pistes', te('est.colPistes'), subDia, (e) => e.pistes == null ? null : { v: fmt(e.pistes), p: e.pistesTotal ? e.pistes / e.pistesTotal : 0, de: altre(e) || (e.pistesTotal ? `de ${e.pistesTotal}` : ''), mes: '' }],
       ].filter(([c]) => camps.includes(c));
       const fila = (i) => `grid-row:${i + 2}`;
       return `<div class="tv" style="--n:${files.length};--files:${FILES.length}">

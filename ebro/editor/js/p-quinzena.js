@@ -265,6 +265,12 @@
   /* ---------- dades de les estacions ----------
      Visites: només l'acumulat de la temporada que dona FGC, fins a l'últim dia del període (és el que surt a
      la web). Dies oberts, km i pistes: a mà mentre l'editor no llegeixi la captura diària. */
+  /* La captura diària de les estacions (la funció /estacions del lloc, la mateixa que llegeix la web). Es demana un
+     sol cop; en local o en mode de demostració no hi és i no s'ensenya res. */
+  let captura = null;
+  const demanaCaptura = () => captura || (captura = fetch(new URL('../../estacions', location.href), { headers: { Accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.dies && typeof d.dies === 'object' ? d : null)).catch(() => null));
+
   function estacionsQ(M, q, n) {
     const { comu, doc } = ED;
     const Q = comu.quinzenes;
@@ -288,22 +294,55 @@
       const acumulat = U.numero(ED.acumulat(k, M), 'v', { f: `acumulat-${k}`, placeholder: '—', despres: mira });
       acumulat.setAttribute('aria-label', `${e.nom}, visites acumulades a ${a(q.fi)}`);
       mira();
-      const c = (camp0, nom, o) => { const el = U.numero(ED.cella(k, q.id, camp0), 'v', { f: `${camp0}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom}`); return el; };
+      const c = (camp0, nom, o) => { const el = U.numero(ED.cella(k, q.id, camp0), 'v', { f: `${camp0}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom} (reserva, per si falla la captura)`); return el; };
+      // sota cada casella, el que la web ensenya ara mateix amb la captura diària
+      const ara = { dies: h('small.calcul'), km: h('small.calcul'), pistes: h('small.calcul') };
+      demanaCaptura().then((d) => {
+        const r = d && N.resumViu(d, k, q);
+        if (!r) return;
+        ara.dies.textContent = r.de ? `ara a la web: ${r.dies} de ${r.de}` : '';
+        ara.km.textContent = `ara a la web: ${r.km == null ? '—' : N.dec(r.km)}`;
+        ara.pistes.textContent = `ara a la web: ${r.pistes == null ? '—' : r.pistes}`;
+      });
       return h('tr', { dataset: { f: `est-q-${k}` } },
         h('th', { scope: 'row' }, e.nom),
         h('td', acumulat, nota),
-        h('td', c('diesOberts', 'dies oberts'), h('small', dies ? `de ${dies}` : '')),
-        h('td', c('km', 'km oberts', { decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : '')),
-        h('td', c('pistes', 'pistes obertes'), h('small', e.domini ? `de ${e.domini.pistes}` : '')));
+        h('td', c('diesOberts', 'dies oberts'), h('small', dies ? `de ${dies}` : ''), ara.dies),
+        h('td', c('km', 'km oberts', { decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : ''), ara.km),
+        h('td', c('pistes', 'pistes obertes'), h('small', e.domini ? `de ${e.domini.pistes}` : ''), ara.pistes));
     };
+    /* Què ha arribat de la captura en aquest període: fins a quin dia i quins dies s'han perdut. */
+    const estatCaptura = h('p.ajuda', { dataset: { f: 'captura-estat' }, hidden: true });
+    demanaCaptura().then((d) => {
+      if (!d || !N.esData(q.inici) || !N.esData(q.fi) || !N.esData(d.avui) || d.avui < q.inici) return;
+      const fi = d.avui < q.fi ? d.avui : q.fi;
+      const falta = (dia) => est.filter((k) => !((d.dies[dia] || {})[k]));
+      const perduts = [];
+      for (let t = Date.parse(`${q.inici}T00:00:00Z`); t <= Date.parse(`${fi}T00:00:00Z`); t += 864e5) {
+        const dia = new Date(t).toISOString().slice(0, 10);
+        const sense = falta(dia);
+        if (!sense.length || dia === d.avui) continue;
+        perduts.push(sense.length === est.length ? a(dia) : `${a(dia)} (${N.llista(sense.map((k) => comu.estacions[k].nom))})`);
+      }
+      const darrer = Object.keys(d.dies).filter((dia) => dia >= q.inici && falta(dia).length < est.length).sort().pop();
+      const avuiPendent = falta(d.avui).length > 0;
+      estatCaptura.hidden = false;
+      estatCaptura.textContent = [
+        darrer ? `Captura diària · darrer parte: ${a(darrer)}` : 'Captura diària · encara no hi ha cap parte d’aquest període',
+        avuiPendent ? 'el d’avui encara no ha arribat (surt cap a les 8 del matí)' : '',
+        perduts.length ? `sense parte: ${N.llista(perduts)}; aquests dies no compten ni com a oberts ni com a tancats` : '',
+      ].filter(Boolean).join(' · ');
+      estatCaptura.classList.toggle('falta', perduts.length > 0);
+    });
     const col = (titol, sota) => h('th', titol, h('small', sota));
     return h('section.bloc', { dataset: { f: 'estacions-q' } },
       pas(n, te('est.titol')),
-      h('p.ajuda', 'Dades d’FGC, les mateixes per a les tres marques: s’escriuen un sol cop. Una columna buida no surt a la web.'),
+      h('p.ajuda', 'Dades d’FGC, les mateixes per a les tres marques. Només cal escriure-hi les visites acumulades: la resta surt sola.'),
       h('div.taula-dades.taula-estacions', h('table',
-        h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `temporada, fins al ${a(q.fi)}`), col('Dies oberts', 'del període'), col('Km oberts', `el ${a(q.fi)}`), col('Pistes obertes', `el ${a(q.fi)}`))),
+        h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `temporada, fins al ${a(q.fi)}`), col('Dies oberts', 'automàtic'), col('Km oberts', 'automàtic'), col('Pistes obertes', 'automàtic'))),
         h('tbody', est.map(fila)))),
-      h('p.ajuda', 'Visites: l’acumulat de la temporada que dona FGC, tal com ve. Dies oberts, km i pistes: de moment s’entren a mà.'));
+      h('p.ajuda', 'Visites: l’acumulat de la temporada que dona FGC, tal com ve. Dies oberts, km i pistes: la web els agafa cada dia del parte d’FGC, sense haver de publicar. Els dies oberts es compten des de l’inici del període; els km i les pistes són els del dia, amb la data al costat, i una estació tancada hi surt amb un guió. El que escriguis en aquestes tres columnes només es veu si la captura falla.'),
+      estatCaptura);
   }
 
   /* ---------- últim pas: què falta i cap a «Publicar» ---------- */

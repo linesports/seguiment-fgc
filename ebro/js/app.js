@@ -837,6 +837,23 @@
     editor.postMessage({ tipus: 'quadern:llesta' }, location.origin);
   }
 
+  /* ---------- estat de les estacions en viu ---------- */
+  /* Dies oberts, km i pistes surten de la captura diària, que serveix /estacions (una funció del servidor, a l'arrel
+     del lloc). Es demana un cop en obrir la pàgina. Si no respon, no hi és (en local) o no té cap dia del període,
+     no canvia res: es queda el que hi ha publicat. */
+  async function estacionsEnViu() {
+    let d = null;
+    try {
+      const r = await fetch(new URL('../estacions', document.baseURI), { headers: { Accept: 'application/json' } });
+      if (r.ok) d = await r.json();
+    } catch { /* sense xarxa o sense funció */ }
+    if (!d || !d.dies || typeof d.dies !== 'object' || Array.isArray(d.dies)) return;
+    N.viu = d;
+    if (!m) return; // a la vista prèvia, l'esborrany encara no ha arribat: es pintarà amb les dades ja posades
+    // si l'apartat no sortia (cap dada publicada) i ara sí, cal refer l'ordre de la pàgina; si no, n'hi ha prou amb l'apartat
+    if ($('#estacions').hidden !== !m.taulaEstacions(estat.M).camps.length) pintaTot(false); else pinta('est', false);
+  }
+
   /* ---------- arrencada ---------- */
   let arrencat = false;
   function arrenca() {
@@ -849,6 +866,7 @@
   }
 
   if (previa) escoltaEditor();
+  estacionsEnViu();
   if (carrega(window.DADES)) {
     pintaTot(false);
     arrenca();

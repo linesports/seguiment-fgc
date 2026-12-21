@@ -153,16 +153,19 @@
     function estacio(k, i) {
       const p = (EST[k].periodes || {})[Q[i].id] || {};
       const num = (v) => (N.esNum(v) ? v : null);
+      // Dies oberts, km i pistes surten de la captura diària (N.viu) quan n'hi ha del període; si no, del que s'ha publicat.
+      const viu = N.resumViu(N.viu, k, Q[i]);
       return {
-        k, nom: nomEst(k), comarca: EST[k].comarca,
+        k, nom: nomEst(k), comarca: EST[k].comarca, viu,
         // «visites» és l'acumulat de la temporada fins al final del període (checkpoint del 15/12)
-        dies: num(p.diesOberts), visites: num(N.acumulatDe(EST[k], Q, i)), km: num(p.km), pistes: num(p.pistes),
+        dies: viu && viu.de ? viu.dies : num(p.diesOberts), visites: num(N.acumulatDe(EST[k], Q, i)), km: viu ? viu.km : num(p.km), pistes: viu ? viu.pistes : num(p.pistes),
         kmTotal: (EST[k].domini || {}).km, pistesTotal: (EST[k].domini || {}).pistes,
       };
     }
     function taulaEstacions(i) {
       const files = ORDRE.map((k) => estacio(k, i));
-      return { files, camps: ['dies', 'visites', 'km', 'pistes'].filter((c) => files.some((e) => e[c] != null)) };
+      // amb captura, km i pistes es pinten encara que totes les estacions siguin tancades (surt un guió a cadascuna)
+      return { files, camps: ['dies', 'visites', 'km', 'pistes'].filter((c) => files.some((e) => e[c] != null || (e.viu && (c === 'km' || c === 'pistes')))) };
     }
 
     return {
