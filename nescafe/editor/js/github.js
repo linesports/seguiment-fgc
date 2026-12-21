@@ -222,7 +222,7 @@
   async function fes(cami, cos, extra) {
     const q = new URLSearchParams(extra || '');
     if (cami === 'estat') {
-      return { marca: ED.marca, marques: [{ id: ED.marca, nom: base.doc.marca.nom }], comu: copia(base.comu), doc: copia(base.doc), errors: N.valida(base.comu, base.doc),
+      return { marca: ED.marca, marques: ED.marquesDelPM(ED.marca, base.doc.marca.nom, (id) => `../../${encodeURIComponent(id)}/editor/`), comu: copia(base.comu), doc: copia(base.doc), errors: N.valida(base.comu, base.doc),
         publicat: publicat(), versions: versions(), eines: { ffmpeg: false, sips: false },
         config: { principal: true, puja: false, web: G.adreca || `../`, sortida: G.adreca || '' } };
     }

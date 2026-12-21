@@ -322,6 +322,35 @@
     };
   }
 
+  /** El desplegable de tipus acaba amb «Afegeix un tipus…»: el PM en crea un de nou sense sortir de la fitxa
+      (com «Afegeix un format…» als suports). El tipus nou queda al desplegable de la web des d'on es crea. */
+  function triaTipus(a, opcions, k, perBlocs) {
+    const ara = String(a.tipus || '');
+    const llista = opcions.some(([v]) => String(v) === ara) ? opcions : [[ara, '— Tria —'], ...opcions];
+    const el = h('select', { dataset: { f: 'tipus' } }, llista.map(([v, t]) => h('option', { value: v, selected: ara === String(v) }, t)), h('option', { value: '+' }, 'Afegeix un tipus…'));
+    el.addEventListener('change', async () => {
+      if (el.value !== '+') { a.tipus = el.value; ED.canvi(); ED.pinta(); return; }
+      const com = perBlocs && k === 'comunicacio';
+      // la xifra d'una publicació no surt a la web quinzenal: només se'n demana el nom
+      const r = await demana({
+        titol: !perBlocs ? 'Tipus d’acció nou' : com ? 'Tipus de comunicació nou' : 'Tipus d’activació nou',
+        text: `Queda a la llista per a les properes vegades${perBlocs ? ` i surt al desplegable «${com ? 'Comunicació' : 'Activacions'}» de la web` : ''}. Es pot retocar a «Configuració».`,
+        camps: [{ clau: 'nom', etiqueta: 'Nom', placeholder: com ? 'Blog, notificació, web d’FGC…' : 'Tast, taller, cursa…' },
+          ...(com ? [] : [{ clau: 'etiqueta', etiqueta: 'Què compta la seva xifra', valor: 'Participants' }, { clau: 'unitat', etiqueta: 'Unitat, en minúscules', valor: 'participants' }])],
+      });
+      if (!r) { el.value = ara; return; }
+      // si ja n'hi ha un amb aquest nom, es tria aquell: no es duplica
+      const igual = ED.doc.tipus.find((t) => N.net(t.nom).toLowerCase() === r.nom.toLowerCase());
+      const t = igual || { id: uid('tipus'), nom: r.nom, etiqueta: r.etiqueta || 'Impressions', unitat: r.unitat || 'impressions', ...(perBlocs ? { bloc: com ? 'comunicacio' : 'activacio' } : {}) };
+      if (!igual) ED.doc.tipus.push(t);
+      a.tipus = t.id;
+      ED.canvi();
+      ED.pinta();
+      avisa(igual ? `Ja hi havia el tipus «${t.nom}»: és el que ha quedat triat.` : `Tipus «${t.nom}» afegit.`);
+    });
+    return el;
+  }
+
   function fitxa(arrel, a) {
     const { comu, doc } = ED;
     const T = comu.temporada;
@@ -359,7 +388,7 @@
         h('div.p-botons', boto('Duplica', () => duplica(a)), boto('Esborra', () => esborra(a), { classe: 'perill-suau' }))),
       viu(() => avisos(ED.revisio().filter((x) => x.ves && x.ves.p === 'accions' && x.ves.id === a.id))),
       h('section.bloc',
-        camp(perBlocs ? 'Tipus (diu a quin desplegable surt)' : 'Tipus d’acció', tria(a, 'tipus', opcions, { repinta: true, f: 'tipus' })),
+        camp(perBlocs ? 'Tipus (diu a quin desplegable surt)' : 'Tipus d’acció', triaTipus(a, opcions, k, perBlocs)),
         camp('Títol', entrada(a, 'titol', { f: 'titol', max: 120 }), { ajuda: com ? 'Surt damunt de les captures, amb el dia.' : 'És el que el client veu sense haver de clicar.' }),
         com ? null : camp(act ? 'Subtítol' : 'Text', area(a, 'text', { files: 3, f: 'text-accio' }), { ajuda: 'Una o dues frases: què s’ha fet. Es veu en desplegar l’acció.' }),
         h('div.quan', { dataset: { f: 'quan' } },

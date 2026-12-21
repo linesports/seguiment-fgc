@@ -8,6 +8,14 @@
 
   const SECCIO = { quinzena: 'novetats', accions: 'novetats', marca: 'presencia', publicar: 'novetats' };
 
+  /* Marques que porta el mateix PM: a la capçalera es pot saltar de l'una a l'altra. ISDIN la porta una
+     altra persona i té l'editor a part. «adreca(id)» diu on és l'editor de cada marca. */
+  const GRUPS = [[['nescafe', 'Nescafé'], ['ebro', 'EBRO']]];
+  ED.marquesDelPM = function (marca, nom, adreca) {
+    const g = GRUPS.find((x) => x.some(([id]) => id === marca));
+    return g ? g.map(([id, n]) => (id === marca ? { id, nom } : { id, nom: n, url: adreca(id) })) : [{ id: marca, nom }];
+  };
+
   ED.pinta = function (o = {}) {
     const arrel = $('#pantalla');
     const y = arrel.scrollTop;
@@ -105,7 +113,12 @@
     if (x.marques.length > 1) {
       sel.hidden = false;
       sel.replaceChildren(...x.marques.map((m) => h('option', { value: m.id, selected: m.id === x.marca }, m.nom)));
-      sel.addEventListener('change', () => { location.search = `?marca=${encodeURIComponent(sel.value)}`; });
+      sel.addEventListener('change', async () => {
+        const m = x.marques.find((y) => y.id === sel.value);
+        // abans de marxar es desa el que hi hagi pendent; si no es pot, no es canvia de marca
+        try { await ED.desaAra(); } catch (e) { sel.value = x.marca; return avisa(`${e.message} No s’ha canviat de marca.`, true); }
+        if (m && m.url) location.href = m.url; else location.search = `?marca=${encodeURIComponent(sel.value)}`;
+      });
       $('#cap-marca').hidden = true;
     }
     ED.reinicia();

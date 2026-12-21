@@ -53,7 +53,7 @@
   async function fingeix(metode, ruta, cos, extra) {
     const q = new URLSearchParams(extra || '');
     if (ruta === 'estat') {
-      return { marca: ED.marca, marques: [{ id: ED.marca, nom: base.doc.marca.nom }], comu: copia(base.comu), doc: copia(base.doc), errors: N.valida(base.comu, base.doc),
+      return { marca: ED.marca, marques: ED.marquesDelPM(ED.marca, base.doc.marca.nom, (id) => `?marca=${encodeURIComponent(id)}`), comu: copia(base.comu), doc: copia(base.doc), errors: N.valida(base.comu, base.doc),
         publicat: publicat(), versions: versions(), eines: { ffmpeg: false, sips: false }, config: { principal: true, puja: false, sortida: 'només en aquest navegador (demostració)' } };
     }
     if (ruta === 'esborrany') {

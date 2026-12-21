@@ -252,6 +252,8 @@
     /** S'ha clicat un tros de la web: l'editor va a la pantalla i al camp on es canvia, sense moure la web. */
     edita(v) {
       if (!v || typeof v.p !== 'string' || (v.camp != null && !/^[A-Za-z0-9_-]+$/.test(v.camp))) return;
+      // a «Configuració» es mira la web per veure com queda un text: clicar-hi no ha de treure de la pantalla
+      if (ED.pantalla === 'textos') return;
       this.calla = performance.now() + 900;
       if (/^portada-/.test(v.camp || '')) ED.sel.oberts.add(v.camp);
       // des de la fitxa d'una acció, clicar-ne una altra a la web obre la fitxa d'aquella

@@ -314,9 +314,16 @@
     if (futures) add('nota', `${futures === 1 ? 'Una acció té' : `${futures} accions tenen`} data posterior al ${curta(q.fi)} i no es ${futures === 1 ? 'publica' : 'publiquen'} encara.`, { p: 'accions' });
 
     // suports i punts de venda
+    // Un suport o punt de venda acabat d'afegir i sense res escrit no ha de barrar la publicació: no té data d'alta
+    // i, per tant, no surt a la web. Només s'avisa que hi és.
+    const aOn = (k) => (comu.estacions[k] ? ` a ${comu.estacions[k].nom}` : '');
     for (const s of doc.suports) {
       const nom = `El suport «${[net(s.format), net(s.ubicacio)].filter(Boolean).join(' · ') || 'sense nom'}»`;
       const ves = { p: 'marca', id: s.id };
+      if (!net(s.format) && !net(s.ubicacio) && !net(s.inici) && !net(s.fi) && !(s.mitjans || []).length) {
+        add('nota', `Hi ha un suport buit${aOn(s.estacio)}: no es publica. Omple’l o esborra’l.`, ves);
+        continue;
+      }
       if (!doc.marca.estacions.includes(s.estacio)) add('bloqueja', `${nom} no té estació.`, ves);
       if (!net(s.format)) add('bloqueja', `${nom} no té format.`, ves);
       if (!net(s.ubicacio)) add('bloqueja', `${nom} no té emplaçament.`, ves);
@@ -327,6 +334,10 @@
     }
     for (const p of doc.punts) {
       const ves = { p: 'marca', id: p.id };
+      if (!net(p.nom) && !net(p.inici) && !net(p.fi)) {
+        add('nota', `Hi ha un punt de venda buit${aOn(p.estacio)}: no es publica. Omple’l o esborra’l.`, ves);
+        continue;
+      }
       if (!net(p.nom)) add('bloqueja', 'Un punt de venda no té nom.', ves);
       if (!doc.marca.estacions.includes(p.estacio)) add('bloqueja', `El punt de venda «${net(p.nom) || 'sense nom'}» no té estació.`, ves);
       if (!esData(p.inici)) add('bloqueja', `El punt de venda «${net(p.nom) || 'sense nom'}» no té data d’alta.`, ves);

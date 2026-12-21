@@ -34,6 +34,27 @@
     el.addEventListener('input', () => { C[clau] = el.value; ED.canvi(); });
     return camp(etiqueta, el, { classe: 'color' });
   }
+  /* El fons dels apartats de marca (capçalera, portada i «Suports»). En triar-lo, el text es posa blanc o fosc
+     segons quin dels dos s'hi llegeix millor: un taronja o un groc amb lletra blanca no es llegirien. */
+  function fonsMarca() {
+    const C = (ED.doc.marca.colors = ED.doc.marca.colors || {});
+    const ara = ((C.tema || {}).torrat || {}).bg;
+    const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+    const hex = (v) => `#${v.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`;
+    const llum = (x) => rgb(x).map((n) => n / 255).map((n) => (n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)).reduce((t, n, i) => t + n * [0.2126, 0.7152, 0.0722][i], 0);
+    const barreja = (x, cap, pes) => hex(rgb(x).map((n) => n + (cap - n) * pes));
+    const el = h('input', { type: 'color', value: /^#[0-9a-f]{6}$/i.test(ara || '') ? ara : '#191514', dataset: { f: 'color-fons' } });
+    el.addEventListener('input', () => {
+      const bg = el.value;
+      const blanc = 1.05 / (llum(bg) + 0.05) >= 4.5; // contrast mínim per a text petit
+      C.tema = C.tema || {};
+      C.tema.torrat = blanc
+        ? { bg, fg: '#ffffff', fg2: barreja(bg, 255, 0.86), fg3: barreja(bg, 255, 0.93), lin: 'rgba(255, 255, 255, .24)' }
+        : { bg, fg: barreja(bg, 0, 0.89), fg2: barreja(bg, 0, 0.71), fg3: barreja(bg, 0, 0.82), lin: `rgba(${rgb(barreja(bg, 0, 0.89)).join(', ')}, .24)` };
+      ED.canvi();
+    });
+    return camp('Fons de marca', el, { classe: 'color', ajuda: 'Capçalera, portada i «Suports». El text s’hi posa blanc o fosc sol, perquè es llegeixi.' });
+  }
   function marca() {
     const { comu, doc } = ED;
     const m = doc.marca;
@@ -64,7 +85,8 @@
       detalls('marca-imatge', 'Logotip i colors de la marca',
         [h('p.ajuda', 'Es posen un cop, en donar d’alta la marca. El logotip es veu a la capçalera, al costat del de LINE.'),
           h('div.parell', logo('sobreFosc', 'Sobre fons fosc', 'fosc'), logo('sobreClar', 'Sobre fons clar', 'clar')),
-          h('div.parell.quatre', color('fosc', 'Color sobre fosc'), color('foscText', 'Text sobre fosc'), color('clar', 'Color sobre clar'), color('clarText', 'Text sobre clar'))]),
+          h('div.parell.quatre', color('fosc', 'Color sobre fosc'), color('foscText', 'Text sobre fosc'), color('clar', 'Color sobre clar'), color('clarText', 'Text sobre clar')),
+          fonsMarca()]),
       h('h3', 'Dades de mostra'),
       casella(comu, 'mostra', 'Aquestes dades són de mostra, no les reals', { f: 'mostra' }),
       h('p.ajuda', 'Mentre estigui marcat, la web porta l’etiqueta «Dades de mostra». Desmarca-ho quan hi hagi les dades reals.'),
