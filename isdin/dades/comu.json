@@ -92,7 +92,9 @@
     "q01": {
      "diesOberts": 13,
      "km": 44.7,
-     "pistes": 44
+     "pistes": 44,
+     "acumulat": 1000,
+     "visites": 1000
     }
    }
   },
