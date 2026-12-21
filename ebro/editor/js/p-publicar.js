@@ -180,7 +180,7 @@
     const i = l.findIndex((x) => x.id === v.id);
     const resum = v.resum || [];
     const cap = h('header.mirada-cap',
-      h('div.mirada-titol', h('p.p-sobre', v.actual ? 'És la que veu el client' : 'Versió anterior'), h('h2', `Publicat el ${quan(v.quan)}`), h('p', `Quinzena ${nomQ(v.quinzena)}`)),
+      h('div.mirada-titol', h('p.p-sobre', v.actual ? 'És la que veu el client' : 'Versió anterior'), h('h2', `Publicat el ${quan(v.quan)}`), h('p.mirada-quinzena', `Quinzena ${nomQ(v.quinzena)}`)),
       h('div.mirada-botons',
         l.length > 1 ? [boto('‹', () => passa(1), { disabled: !l[i + 1], title: 'Versió anterior (fletxa esquerra)', aria: 'Versió anterior', f: 'mirada-abans' }),
           h('span.mirada-compte', `${l.length - i} de ${l.length}`),
@@ -208,6 +208,10 @@
     try {
       const font = await fontDe(v);
       if (torn !== mirada.torn) return; // mentrestant s'ha tancat o s'ha passat a una altra versió
+      // el nom de la quinzena, amb el calendari d'aquella versió (si després s'han canviat les dates, el d'ara no val)
+      const q0 = ((font.comu || {}).quinzenes || []).find((x) => x.id === font.doc.quinzena);
+      const elQ = $('.mirada-quinzena', mirada.dalt);
+      if (elQ && q0 && N.esData(q0.inici) && N.esData(q0.fi)) elQ.textContent = `Quinzena ${N.nomQuinzena(q0)}`;
       let dades = N.publicable(font.comu, font.doc);
       // fotografies que encara no han arribat a la web (acabada de publicar): les ensenya el navegador
       if (ED.media && ED.media.size) dades = JSON.parse(JSON.stringify(dades), (k, x) => (typeof x === 'string' && ED.media.has(x) ? ED.media.get(x) : x));
