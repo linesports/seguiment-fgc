@@ -85,6 +85,13 @@
    "etiqueta": "Convidats",
    "unitat": "convidats",
    "bloc": "activacio"
+  },
+  {
+   "id": "tipus-86833585",
+   "nom": "macramé",
+   "etiqueta": "Participants",
+   "unitat": "participants",
+   "bloc": "activacio"
   }
  ],
  "pautes": [
@@ -307,7 +314,7 @@
   },
   {
    "id": "accio-79813225",
-   "tipus": "jornada",
+   "tipus": "tipus-86833585",
    "titol": "",
    "text": "",
    "data": "",
