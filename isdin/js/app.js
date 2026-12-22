@@ -295,7 +295,7 @@
        - o bé caixa: { x, ample, dalt, baix } i dibuix: { ample, x, y, cx, cy }, tot en % de l'ample de la
          pantalla: la caixa és on es veu (dalt i baix, des de la frontera) i el centre del dibuix (cx, cy: 0–1)
          va a x, y (y des de la frontera, cap avall); aire (opcional, també en %): l'espai entre la caixa i
-         el títol de Suports actius }. */
+         el títol de Suports actius; colorBaix (opcional): color del traç per sota de la frontera }. */
   const VARS_MORRO = ['--ma', '--mz', '--fx', '--fy', '--bx', '--bw', '--bd', '--bb', '--dw', '--ax', '--ay'];
   function frontera(h) {
     const s = $('#presencia');
@@ -321,6 +321,8 @@
       ? { '--ma': mo.proporcio, '--bx': c.x, '--bw': c.ample, '--bd': c.dalt, '--bb': c.baix, '--dw': d.ample, '--ax': d.x, '--ay': d.y, '--fx': d.cx, '--fy': d.cy }
       : { '--ma': mo.proporcio, '--mz': mo.zoom, '--fx': mo.x, '--fy': mo.y };
     VARS_MORRO.forEach((k) => (typeof v[k] === 'number' ? el.style.setProperty(k, v[k]) : el.style.removeProperty(k)));
+    // colorBaix (opcional): el color del traç per sota de la frontera, quan no ha de ser el del text de l'apartat
+    if (typeof mo.colorBaix === 'string' && mo.colorBaix) el.style.setProperty('--morro-fg', mo.colorBaix); else el.style.removeProperty('--morro-fg');
     if (amb) {
       // l'espai que la caixa ocupa a cada banda de la frontera
       arrel.style.setProperty('--morro-dalt', `max(0px, ${c.dalt}vw)`);

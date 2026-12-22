@@ -14,6 +14,10 @@
        (activacions i comunicació) i les estacions en columnes.
      - Disseny sobri: sense números ni subtítols als apartats i peu reduït amb drets.
      - La frontera de Suports actius porta un dibuix de la marca en traçat, partit per la frontera.
+     Una marca que també patrocina estacions d'un altre operador hi afegeix els seus logotips amb «socis»
+     ([{ src, nom }]): van a la dreta del primer, separats per una X petita (ISDIN × Pirineu365 × Grandvalira).
+     La X gran, la del mig de la pantalla, continua sent l'única per on s'entra. «marcaAlt» fa més alt el
+     logotip de la marca quan porta un lema a sota (1 = la mida de sèrie).
      El logotip de Pirineu365 és una versió d'un sol color vectoritzada d'un PNG: falta el vector oficial.
      Cada marca en té una còpia a la seva carpeta perquè el publicador només copia recursos/heros/<marca>/.
      Les entrades que s'han provat i no es fan servir són a _arxiu_heros/, fora de la web. */
@@ -182,16 +186,28 @@
   function muntaPortal(zona, cfg, opc) {
     const quieta = !!opc.quiet;
     const RECORREGUT = 1.1; // alçades de pantalla de scroll que dura l'entrada
+    /* La X, de mida s (en píxels de pantalla) i centrada a (cx, cy): dotze punts, girats 45°. */
+    const R = Math.SQRT1_2;
+    function puntsX(cx, cy, mida, k) {
+      const a = mida * 0.085 * k; // mig gruix del traç
+      const b = (mida / Math.SQRT2 - mida * 0.085) * k; // mitja llargada del braç
+      const p = [[a, a], [b, a], [b, -a], [a, -a], [a, -b], [-a, -b], [-a, -a], [-b, -a], [-b, a], [-a, a], [-a, b], [a, b]];
+      return 'M' + p.map(([x, y]) => `${(cx + (x - y) * R).toFixed(1)} ${(cy + (x + y) * R).toFixed(1)}`).join('L') + 'Z';
+    }
     zona.setAttribute('data-hero', cfg.tipus);
     zona.classList.toggle('hp-viu', !quieta);
     zona.style.setProperty('--recorregut', RECORREGUT);
+    // els socis: el de sèrie (Pirineu365) i, si la marca en té, els altres, cadascun amb una X petita al davant
+    const socis = [{ src: cfg.soci, nom: cfg.sociNom }, ...(Array.isArray(cfg.socis) ? cfg.socis : [])];
+    const logoSoci = (s) => `<img class="hp-logo hp-soci" src="${esc(s.src)}" alt="${esc(s.nom)}">`;
+    const per = `<span class="hp-per" role="img" aria-label="i"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${puntsX(50, 50, 100, 1)}"/></svg></span>`;
     zona.innerHTML = `<div class="hp${quieta ? ' quieta' : ''}"><div class="hp-fix">
       <svg class="hp-mascara" aria-hidden="true"><path class="hp-fosc" fill-rule="evenodd"/><path class="hp-x"/></svg>
       <div class="hp-cos">
-        <div class="hp-fila">
+        <div class="hp-fila"${cfg.marcaAlt ? ` style="--marca-alt:${Number(cfg.marcaAlt)}"` : ''}>
           <img class="hp-logo hp-marca" src="${esc(cfg.marca)}" alt="${esc(cfg.marcaNom)}">
           <span class="hp-forat" role="img" aria-label="amb"></span>
-          <img class="hp-logo hp-soci" src="${esc(cfg.soci)}" alt="${esc(cfg.sociNom)}">
+          ${socis.length > 1 ? `<span class="hp-socis">${socis.map(logoSoci).join(per)}</span>` : logoSoci(socis[0])}
         </div>
         <div class="hp-text"></div>
       </div>
@@ -220,14 +236,6 @@
     }
     let atura = () => {};
 
-    /* La X, de mida s (en píxels de pantalla) i centrada a (cx, cy): dotze punts, girats 45°. */
-    const R = Math.SQRT1_2;
-    function puntsX(cx, cy, mida, k) {
-      const a = mida * 0.085 * k; // mig gruix del traç
-      const b = (mida / Math.SQRT2 - mida * 0.085) * k; // mitja llargada del braç
-      const p = [[a, a], [b, a], [b, -a], [a, -a], [a, -b], [-a, -b], [-a, -a], [-b, -a], [-b, a], [-a, a], [-a, b], [a, b]];
-      return 'M' + p.map(([x, y]) => `${(cx + (x - y) * R).toFixed(1)} ${(cy + (x + y) * R).toFixed(1)}`).join('L') + 'Z';
-    }
     const rgb = (txt) => (String(txt).match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map(Number);
     let desti = [255, 255, 255];
     let mides = '';

@@ -142,7 +142,7 @@
       return h('section.bloc', { dataset: { f: 'portada' } },
         h('div.bloc-cap', h('h2', 'Portada')),
         aLaWeb({ part: 'portada' }, '01', te('nov.titol'), 'a dalt de tot: els logotips i, a sota, el període'),
-        h('p.ajuda', `L’entrada és de ${ED.doc.marca.nom}: els dos logotips i la X, la mateixa cada quinzena i per a totes les estacions. A sota hi surt sempre el període (${periode}).`));
+        h('p.ajuda', `L’entrada és de ${ED.doc.marca.nom}: els logotips i la X, la mateixa cada quinzena i per a totes les estacions. A sota hi surt sempre el període (${periode}).`));
     }
     if (hero) {
       const resum = () => {
@@ -275,6 +275,10 @@
     const { comu, doc } = ED;
     const Q = comu.quinzenes;
     const est = comu.ordre.filter((k) => doc.marca.estacions.includes(k));
+    // una estació que no és d'FGC (captura: false) no surt al parte diari: tot el que en surt a la web s'escriu aquí
+    const aMa = (k) => comu.estacions[k].captura === false;
+    const ambParte = est.filter((k) => !aMa(k));
+    const senseParte = est.filter(aMa);
     const te = deLaWeb();
     const dies = N.esData(q.inici) && N.esData(q.fi) ? N.diesEntre(q.inici, q.fi) + 1 : 0;
     const a = (d) => (N.esData(d) ? N.curta(d) : '—');
@@ -294,11 +298,11 @@
       const acumulat = U.numero(ED.acumulat(k, M), 'v', { f: `acumulat-${k}`, placeholder: '—', despres: mira });
       acumulat.setAttribute('aria-label', `${e.nom}, visites acumulades a ${a(q.fi)}`);
       mira();
-      const c = (camp0, nom, o) => { const el = U.numero(ED.cella(k, q.id, camp0), 'v', { f: `${camp0}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom} (reserva, per si falla la captura)`); return el; };
+      const c = (camp0, nom, o) => { const el = U.numero(ED.cella(k, q.id, camp0), 'v', { f: `${camp0}-${k}`, placeholder: '—', ...o }); el.setAttribute('aria-label', `${e.nom}, ${nom} (${aMa(k) ? 'a mà: no té parte automàtic' : 'reserva, per si falla la captura'})`); return el; };
       // sota cada casella, el que la web ensenya ara mateix amb la captura diària
       const ara = { dies: h('small.calcul'), km: h('small.calcul'), pistes: h('small.calcul') };
       demanaCaptura().then((d) => {
-        const r = d && N.resumViu(d, k, q);
+        const r = d && !aMa(k) && N.resumViu(d, k, q);
         if (!r) return;
         ara.dies.textContent = r.de ? `ara a la web: ${r.dies} de ${r.de}` : '';
         ara.km.textContent = `ara a la web: ${r.km == null ? '—' : N.dec(r.km)}`;
@@ -306,7 +310,7 @@
         ara.pistes.textContent = `ara a la web: ${r.pistes == null ? '—' : r.pistes}`;
       });
       return h('tr', { dataset: { f: `est-q-${k}` } },
-        h('th', { scope: 'row' }, e.nom),
+        h('th', { scope: 'row' }, e.nom, aMa(k) ? h('small', { dataset: { f: `a-ma-${k}` } }, 'tot a mà') : null),
         h('td', acumulat, nota),
         h('td', c('diesOberts', 'dies oberts'), h('small', dies ? `de ${dies}` : ''), ara.dies),
         h('td', c('km', 'km oberts', { decimals: true }), h('small', e.domini ? `de ${N.dec(e.domini.km)}` : ''), ara.km),
@@ -317,6 +321,8 @@
     demanaCaptura().then((d) => {
       if (!d || !N.esData(q.inici) || !N.esData(q.fi) || !N.esData(d.avui) || d.avui < q.inici) return;
       const fi = d.avui < q.fi ? d.avui : q.fi;
+      const est = ambParte; // el que segueix només parla de les estacions que tenen parte
+      if (!est.length) return;
       const falta = (dia) => est.filter((k) => !((d.dies[dia] || {})[k]));
       const perduts = [];
       for (let t = Date.parse(`${q.inici}T00:00:00Z`); t <= Date.parse(`${fi}T00:00:00Z`); t += 864e5) {
@@ -339,6 +345,7 @@
     return h('section.bloc', { dataset: { f: 'estacions-q' } },
       pas(n, te('est.titol')),
       h('p.ajuda', 'Dades d’FGC, les mateixes per a les tres marques. Només cal escriure-hi les visites acumulades: la resta surt sola.'),
+      senseParte.length ? h('p.ajuda', { dataset: { f: 'a-ma' } }, `${N.llista(senseParte.map((k) => comu.estacions[k].nom))} no és d’FGC i no té parte automàtic: les visites, els dies oberts, els km i les pistes s’hi escriuen a mà. El que es deixi buit surt a la web amb un guió.`) : null,
       h('div.taula-dades.taula-estacions', h('table',
         h('thead', h('tr', h('th', 'Estació'), col('Visites acumulades', `s’escriuen a mà · fins al ${a(q.fi)}`), col('Dies oberts', 'automàtic'), col('Km oberts', 'automàtic'), col('Pistes obertes', 'automàtic'))),
         h('tbody', est.map(fila)))),

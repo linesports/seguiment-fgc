@@ -80,7 +80,8 @@
         camp('Contacte · correu (opcional)', entrada(m.contacte, 'correu', { f: 'contacte-correu', placeholder: 'nom@empresa.com' }), { ajuda: 'Amb correu, el nom del peu de la web l’obre en un clic.' }),
         h('div')),
       h('h3', 'Estacions on és la marca'),
-      h('div.opcions', comu.ordre.map(est)),
+      // una estació que només és d'algunes marques (comu.estacions[k].marques) no s'ofereix a les altres
+      h('div.opcions', comu.ordre.filter((k) => { const ms = comu.estacions[k].marques; return !Array.isArray(ms) || ms.includes(m.id) || m.estacions.includes(k); }).map(est)),
       h('p.ajuda', 'La web només ensenya aquestes estacions. Amb una de sola, el selector d’estació desapareix.'),
       detalls('marca-imatge', 'Logotip i colors de la marca',
         [h('p.ajuda', 'Es posen un cop, en donar d’alta la marca. El logotip es veu a la capçalera, al costat del de LINE.'),

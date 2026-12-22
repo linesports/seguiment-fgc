@@ -341,6 +341,8 @@
         // La rodona de cada estació creix amb els seus suports, respecte de l'estació que en té més:
         // així la diferència es veu igual amb 124 suports que amb 17.
         const mesSuports = Math.max(1, ...ORDRE.map((k) => m.nSuports(M, k)));
+        // «a n estacions»: només les que tenen algun suport (una estació acabada d'afegir encara no en té cap)
+        const ambSuports = ORDRE.filter((k) => m.nSuports(M, k) > 0).length || ORDRE.length;
         return `<div class="mapa-bloc">
         <div class="mapa" data-rev>
           ${m.D.mapa && m.D.mapa.src ? `<img class="mapa-corbes" src="${esc(m.D.mapa.src)}" alt="" loading="lazy">` : ''}
@@ -351,7 +353,7 @@
           }).join('')}
         </div>
         <div class="mapa-resum">
-          <p class="mapa-total">${n(total)}<span>${te('on.total', { suports: m.paraula(total, 'suport'), n: ORDRE.length })}</span></p>
+          <p class="mapa-total">${n(total)}<span>${te('on.total', { suports: m.paraula(total, 'suport'), n: ambSuports })}</span></p>
           <ul class="formats">${f.map((x) => `<li><b>${fmt(x.n)}</b>${esc(x.nom)}</li>`).join('')}${np ? `<li class="mapa-punts"><b>${np}</b>${te(np === 1 ? 'on.puntsUn' : 'on.puntsMolts')}</li>` : ''}</ul>
         </div>
       </div>`;
