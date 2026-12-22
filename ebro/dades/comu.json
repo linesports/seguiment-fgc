@@ -70,7 +70,8 @@
   "port-aine",
   "la-molina",
   "vall-de-nuria",
-  "vallter"
+  "vallter",
+  "grandvalira"
  ],
  "estacions": {
   "boi-taull": {
@@ -222,6 +223,32 @@
      "diesOberts": 15,
      "km": 13.3,
      "pistes": 14,
+     "acumulat": 1000
+    }
+   }
+  },
+  "grandvalira": {
+   "nom": "Grandvalira",
+   "comarca": "Andorra",
+   "lat": 42.558,
+   "lon": 1.667,
+   "cota": [
+    1710,
+    2640
+   ],
+   "domini": {
+    "km": 215,
+    "pistes": 138
+   },
+   "corbes": "recursos/terreny/grandvalira.svg",
+   "logo": "recursos/estacions/grandvalira.svg",
+   "marques": [
+    "isdin"
+   ],
+   "captura": false,
+   "periodes": {
+    "q01": {
+     "visites": 1000,
      "acumulat": 1000
     }
    }
