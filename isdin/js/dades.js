@@ -1,4 +1,4 @@
-// Versió publicada el 2026-12-21T09:49:49.535Z. La genera l’editor en publicar: no l’editis a mà.
+// Versió publicada el 2026-12-22T15:29:04.271Z. La genera l’editor en publicar: no l’editis a mà.
 window.DADES = {
  "versio": 2,
  "mostra": true,
@@ -51,18 +51,21 @@ window.DADES = {
    "port-aine",
    "la-molina",
    "vall-de-nuria",
-   "vallter"
+   "vallter",
+   "grandvalira"
   ]
  },
  "textos": {
   "on.puntsUn": "punt de venda amb producte {marca}",
   "on.puntsMolts": "punts de venda amb producte {marca}",
   "on.puntFitxa": "Producte {marca} a la venda",
-  "peu.xifres": "Les mostres són les unitats de fotoprotecció lliurades per la Ski Crew. Els visitants compten les persones que passen pel Snow Hub. Les impressions són de les publicacions als canals de les estacions i la newsletter es mesura en obertures. Les visites compten accessos a l’estació i són dades d’FGC.",
+  "peu.xifres": "Les mostres són les unitats de fotoprotecció lliurades per la Ski Crew. Els visitants compten les persones que passen pel Snow Hub. Les impressions són de les publicacions als canals de les estacions i la newsletter es mesura en obertures. Les visites compten accessos a l’estació i són dades de cada operador (FGC i Grandvalira).",
   "on.titol": "Suports actius",
   "nav.presencia": "Suports",
-  "peu.legal": "Seguiment privat del patrocini d’{marca} a les estacions d’FGC · Temporada {temporada} · LINE Sports & Entertainment",
-  "peu.drets": "© {any} LINE Sports & Entertainment. Tots els drets reservats. Document confidencial per a ús intern d’{marca}: no se’n permet la difusió sense autorització. Dades de les estacions: FGC."
+  "peu.legal": "Seguiment privat del patrocini d’{marca} a les estacions d’FGC i a Grandvalira · Temporada {temporada} · LINE Sports & Entertainment",
+  "peu.drets": "© {any} LINE Sports & Entertainment. Tots els drets reservats. Document confidencial per a ús intern d’{marca}: no se’n permet la difusió sense autorització. Dades de les estacions: FGC i Grandvalira.",
+  "pagina.titol": "{marca} a les estacions d’FGC i a Grandvalira · {data}",
+  "est.meta": "Com han anat les estacions d’FGC i Grandvalira aquesta quinzena, amb dades de cada operador."
  },
  "tipus": [
   {
@@ -296,7 +299,8 @@ window.DADES = {
   "port-aine",
   "la-molina",
   "vall-de-nuria",
-  "vallter"
+  "vallter",
+  "grandvalira"
  ],
  "estacions": {
   "boi-taull": {
@@ -448,6 +452,32 @@ window.DADES = {
      "diesOberts": 15,
      "km": 13.3,
      "pistes": 14,
+     "acumulat": 1000
+    }
+   }
+  },
+  "grandvalira": {
+   "nom": "Grandvalira",
+   "comarca": "Andorra",
+   "lat": 42.558,
+   "lon": 1.667,
+   "cota": [
+    1710,
+    2640
+   ],
+   "domini": {
+    "km": 215,
+    "pistes": 138
+   },
+   "corbes": "recursos/terreny/grandvalira.svg",
+   "logo": "recursos/estacions/grandvalira.svg",
+   "marques": [
+    "isdin"
+   ],
+   "captura": false,
+   "periodes": {
+    "q01": {
+     "visites": 1000,
      "acumulat": 1000
     }
    }
@@ -1198,4 +1228,4 @@ window.DADES = {
  ],
  "punts": []
 };
-window.DADES_QUAN = "2026-12-21T09:49:49.535Z";
+window.DADES_QUAN = "2026-12-22T15:29:04.271Z";

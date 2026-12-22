@@ -48,7 +48,8 @@
    "port-aine",
    "la-molina",
    "vall-de-nuria",
-   "vallter"
+   "vallter",
+   "grandvalira"
   ]
  },
  "quinzena": "q01",
@@ -961,10 +962,12 @@
   "on.puntsUn": "punt de venda amb producte {marca}",
   "on.puntsMolts": "punts de venda amb producte {marca}",
   "on.puntFitxa": "Producte {marca} a la venda",
-  "peu.xifres": "Les mostres són les unitats de fotoprotecció lliurades per la Ski Crew. Els visitants compten les persones que passen pel Snow Hub. Les impressions són de les publicacions als canals de les estacions i la newsletter es mesura en obertures. Les visites compten accessos a l’estació i són dades d’FGC.",
+  "peu.xifres": "Les mostres són les unitats de fotoprotecció lliurades per la Ski Crew. Els visitants compten les persones que passen pel Snow Hub. Les impressions són de les publicacions als canals de les estacions i la newsletter es mesura en obertures. Les visites compten accessos a l’estació i són dades de cada operador (FGC i Grandvalira).",
   "on.titol": "Suports actius",
   "nav.presencia": "Suports",
-  "peu.legal": "Seguiment privat del patrocini d’{marca} a les estacions d’FGC · Temporada {temporada} · LINE Sports & Entertainment",
-  "peu.drets": "© {any} LINE Sports & Entertainment. Tots els drets reservats. Document confidencial per a ús intern d’{marca}: no se’n permet la difusió sense autorització. Dades de les estacions: FGC."
+  "peu.legal": "Seguiment privat del patrocini d’{marca} a les estacions d’FGC i a Grandvalira · Temporada {temporada} · LINE Sports & Entertainment",
+  "peu.drets": "© {any} LINE Sports & Entertainment. Tots els drets reservats. Document confidencial per a ús intern d’{marca}: no se’n permet la difusió sense autorització. Dades de les estacions: FGC i Grandvalira.",
+  "pagina.titol": "{marca} a les estacions d’FGC i a Grandvalira · {data}",
+  "est.meta": "Com han anat les estacions d’FGC i Grandvalira aquesta quinzena, amb dades de cada operador."
  }
 }
