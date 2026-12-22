@@ -71,11 +71,19 @@
   }
   async function jsonDe(branca, cami) { const t = await text(branca, cami); return t == null ? null : JSON.parse(t); }
   const cap = {}; // darrer commit conegut de cada branca: { commit, tree }
+  const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+  /** Just després d'un altre commit (publicar una marca darrere l'altra), GitHub pot trigar uns segons a servir-lo:
+      la branca ja l'assenyala però el commit o l'arbre encara responen 404. Es torna a demanar abans de donar-ho per perdut. */
+  const TARD = 'GitHub encara no serveix l’últim canvi del repositori. Torna-ho a provar d’aquí a uns segons.';
   async function capDe(branca) {
-    const ref = await gh('GET', repo(`git/ref/heads/${encodeURIComponent(branca)}`));
-    if (!ref) return null;
-    const c = await gh('GET', repo(`git/commits/${ref.object.sha}`));
-    return (cap[branca] = { commit: c.sha, tree: c.tree.sha });
+    for (let intent = 0; intent < 4; intent++) {
+      const ref = await gh('GET', repo(`git/ref/heads/${encodeURIComponent(branca)}`));
+      if (!ref) return null;
+      const c = await gh('GET', repo(`git/commits/${ref.object.sha}`));
+      if (c) return (cap[branca] = { commit: c.sha, tree: c.tree.sha });
+      await pausa(900);
+    }
+    throw error(TARD, 409);
   }
   async function existeix(branca) { return cap[branca] || capDe(branca); }
   /** Un sol commit amb tots els fitxers: [{ path, content }] (text) o [{ path, sha }] (blob ja pujat). */
@@ -105,7 +113,12 @@
   async function arbre(branca) {
     const base = await capDe(branca);
     if (!base) return new Map();
-    const t = await gh('GET', repo(`git/trees/${base.tree}?recursive=1`));
+    let t = null;
+    for (let intent = 0; intent < 4 && !t; intent++) {
+      if (intent) await pausa(900);
+      t = await gh('GET', repo(`git/trees/${base.tree}?recursive=1`));
+    }
+    if (!t) throw error(TARD, 409);
     return new Map(t.tree.filter((x) => x.type === 'blob').map((x) => [x.path, x.sha]));
   }
   const aBase64 = (blob) => new Promise((resol, falla) => { const r = new FileReader(); r.onload = () => resol(String(r.result).split(',')[1]); r.onerror = () => falla(r.error); r.readAsDataURL(blob); });
