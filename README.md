@@ -29,6 +29,19 @@ domini propi sense tocar les altres.
 
 Cap carpeta porta fitxers ni mencions d'una altra marca. L'arrel no enllaça cap marca.
 
+## Anàlisi de patrocini (OLAF)
+
+https://linereports.cloud/patrocini_analysis/ és el visor de referències de patrocini en estacions d'esquí. No és una
+marca: no té editor ni dades de seguiment, i cap altra pàgina l'enllaça.
+
+- **D'on surt**: del repositori `linesports/manual-estil-ski-resorts`. No s'edita aquí; es canvia allà i se'n torna a
+  copiar la carpeta (`index.html`, els `.js` i `.css` de l'arrel, `vendor/` i la media lleugera).
+- **Media lleugera** (portades, escenes, avatars, sectors, mapes): és aquí, a `patrocini_analysis/media/`.
+- **Vídeos i imatges d'evidència** (uns 840 MB): no es copien. `_redirects` els porta al GitHub Pages del repositori
+  d'origen. Les publicacions de marques venen dels repositoris `manual-estil-ski-resorts-media` (i `-2` a `-5`). Si es
+  tanca algun d'aquests webs, la seva media deixa de veure's.
+- **Vídeo de capçalera nou**: cal afegir-ne la línia a `_redirects`.
+
 ## D'on surt
 
 No s'edita aquí. Les webs les genera l'editor del seguiment (`10_seguiment_quinzenal/` al repositori privat)

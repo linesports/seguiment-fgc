@@ -1,0 +1,58 @@
+/* One integrated desktop hero: station, geographic context and temperature. */
+@media (min-width:1024px) {
+body[data-view="station"] .appbar{position:relative;top:auto;left:auto}
+.study-hero{position:relative;isolation:isolate;min-height:620px;height:min(760px,calc(100svh - 110px));background:#233139;color:#fff;overflow:visible}
+.study-hero:has(.station-options:not([hidden])){z-index:60}
+.study-hero .ambient-scene{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;z-index:-2;opacity:1;overflow:hidden;background:#233139}
+.study-hero .ambient-scene:before{display:none}
+.study-hero .ambient-scene:after{content:"";position:absolute;inset:0;z-index:2;background:rgba(9,21,28,.62)}
+.study-hero .ambient-scene picture{display:block;width:100%;height:100%}
+.study-hero .ambient-scene img,.study-hero .hero-video{width:100%;height:100%;object-fit:cover;mask-image:none;-webkit-mask-image:none}
+.study-hero .station-hero{position:relative;inset:auto;width:100%;height:100%;max-height:none;min-height:0;margin:0;background:transparent;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0;isolation:auto;overflow:visible;scroll-margin-top:110px}
+.study-hero .station-hero:after{display:none}
+.station-hero .station-header{position:relative;inset:auto;height:100%;min-height:0;padding:60px 48px 80px max(40px,calc((100vw - 1190px)/2));margin:0;display:flex;align-items:center;justify-content:flex-start;pointer-events:auto;color:#fff;z-index:5}
+.station-hero .station-identity{max-width:100%;width:100%;text-align:left}
+.study-copy{position:static;width:100%;height:auto;margin:0 0 32px;padding:0;color:#fff}
+.study-copy h1{font-size:26px;line-height:1.35;font-weight:500;letter-spacing:-.02em;color:#fff;max-width:none;margin:0;text-wrap:balance}
+.station-hero .station-selector{padding:0;width:fit-content;max-width:100%;margin:0;isolation:auto}
+.station-hero .station-selector:before{display:none}
+.station-hero .station-name{font-size:clamp(48px,4.1vw,72px);line-height:1.15;letter-spacing:-.035em;font-weight:600;text-align:left;color:#fff;text-shadow:none;margin:0 0 24px}
+.station-hero .station-selector-trigger{font-size:inherit;display:flex;justify-content:flex-start;gap:20px;line-height:inherit;align-items:center;color:#fff;text-align:left;min-height:56px;font-weight:600}
+.station-hero .station-selector-trigger:focus-visible,.hero-video-toggle:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:3px}
+.station-hero .station-selector-label{text-shadow:none}
+.station-hero .station-selector-trigger:hover .station-selector-label{text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:2px;text-underline-offset:8px}
+.station-hero .station-selector-caret{border-color:#fff;width:12px;height:12px;flex-basis:12px;margin:-5px 4px 0 0;flex-shrink:0}
+.station-hero .station-options{left:0;transform:none;top:100%;width:min(360px,calc(100vw - 80px));max-height:360px;margin-top:12px;z-index:55}
+.hero-context{font-size:16px;line-height:1.6;font-weight:450;max-width:42ch;margin:0;color:#fff}
+.station-hero .station-overview{position:relative;inset:auto;transform:none;width:100%;height:100%;min-height:0;display:flex;align-items:flex-end;padding:48px max(40px,calc((100vw - 1190px)/2)) 100px 40px;background:transparent;color:#fff;z-index:1;border-radius:0}
+.station-overview .station-overview-context{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.station-overview .station-map{height:175px;overflow:visible}
+.station-overview .station-map>img{filter:none}
+.station-overview .station-geography figcaption{display:flex;flex-wrap:wrap;gap:6px 10px}
+.station-overview .station-geography figcaption>a:first-child{font-size:13px;line-height:1.5;color:#fff;font-weight:500;white-space:normal;min-height:44px}
+.station-overview .station-geography figcaption .geography-coordinates{font-size:12px;color:#fff;padding-left:21px;white-space:nowrap}
+.station-overview .station-weather{color:#fff;display:flex;align-items:center;min-height:68px;min-width:96px;padding:0;background:none}
+.station-overview .weather-reading{display:block;min-width:0;grid-column:auto}
+.station-overview .weather-temperature,.station-overview .weather-retry{font-size:48px;line-height:1.2;font-weight:450;color:#fff;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0}
+.station-overview .weather-retry{min-height:58px;border:0;padding:0;background:transparent;cursor:pointer;text-decoration:none}
+.station-overview .weather-status.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.station-overview .weather-retry:hover{color:#fff;text-decoration:underline;text-underline-offset:8px}
+.station-overview .weather-retry:focus-visible,.station-overview #geographyLink:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.study-hero .hero-footer{left:auto;right:40px;bottom:24px;width:auto;transform:none;margin:0;z-index:4}
+.piece-relationship>small{font-size:12px;line-height:1.6;color:#62625f}
+.station-section-nav{margin-top:0;height:76px;border-block:1px solid #deddd9;scroll-margin-top:0}
+.station-section-nav>div{justify-content:flex-start;gap:20px}
+.station-section-nav a{font-size:15px;min-height:46px;padding:0 18px;border-radius:6px}
+.station-section-nav a[aria-current="location"]{background:#f9f0f2}
+body[data-view="station"] .content{padding-top:8px}
+.source-credits{max-width:58ch;text-align:left;font-size:12px;line-height:1.6}
+.source-credits>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.source-credits>summary:after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 4px 4px 10px}
+.source-credits[open]>summary:after{transform:rotate(225deg);margin-bottom:0}
+.source-credits>div{padding-top:8px}
+.source-credits>div p{font-size:12px;line-height:1.7;margin:4px 0 0}
+.source-credits>div a{display:inline;min-height:0;font-size:12px}
+.footer-context .source-credits #geographySource{display:inline}
+@media(min-width:1700px){.study-copy{margin-bottom:40px}.station-overview .weather-temperature,.station-overview .weather-retry{font-size:52px}.station-overview .station-map{height:190px}}
+@media(forced-colors:active){.station-header{background:Canvas}.study-copy h1,.station-hero .station-name,.station-hero .station-selector-trigger,.hero-context{color:CanvasText}.station-hero .station-selector-caret{border-color:CanvasText}.station-hero .station-overview{background:Canvas;color:CanvasText}.station-overview .weather-temperature,.station-overview .weather-retry,.station-overview .station-geography figcaption>a:first-child,.station-overview .station-geography figcaption .geography-coordinates{color:CanvasText}}
+}

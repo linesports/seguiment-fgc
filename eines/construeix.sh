@@ -7,7 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf dist
 mkdir dist
-cp index.html 404.html robots.txt _headers dist/
+cp index.html 404.html robots.txt _headers _redirects dist/
 for marca in nescafe isdin ebro; do cp -R "$marca" dist/; done
+cp -R patrocini_analysis dist/ # OLAF: no és una marca ni porta editor
 find dist -name .DS_Store -delete
 echo "dist/: $(find dist -type f | wc -l | tr -d ' ') fitxers"

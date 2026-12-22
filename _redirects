@@ -1,0 +1,53 @@
+# Redireccions de Cloudflare Pages. Cloudflare les aplica en desplegar; GitHub Pages les ignora.
+#
+# /patrocini_analysis/ (OLAF): els vídeos i les imatges d'evidència (uns 840 MB) no es copien aquí, perquè cada
+# publicació d'una marca els hauria de tornar a baixar. Es llegeixen del web públic del repositori
+# linesports/manual-estil-ski-resorts (GitHub Pages). Si aquell web es tanca, deixaran de veure's.
+/patrocini_analysis/media/hero/aspensnowmass-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/aspensnowmass-1080.mp4 302
+/patrocini_analysis/media/hero/aspensnowmass-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/aspensnowmass-1080.webm 302
+/patrocini_analysis/media/hero/baqueira-beret-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/baqueira-beret-1080.mp4 302
+/patrocini_analysis/media/hero/baqueira-beret-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/baqueira-beret-1080.webm 302
+/patrocini_analysis/media/hero/cerleraramon-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/cerleraramon-1080.mp4 302
+/patrocini_analysis/media/hero/cerleraramon-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/cerleraramon-1080.webm 302
+/patrocini_analysis/media/hero/cerrocastor-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/cerrocastor-1080.mp4 302
+/patrocini_analysis/media/hero/cerrocastor-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/cerrocastor-1080.webm 302
+/patrocini_analysis/media/hero/formigalpanticosaaramon-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/formigalpanticosaaramon-1080.mp4 302
+/patrocini_analysis/media/hero/formigalpanticosaaramon-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/formigalpanticosaaramon-1080.webm 302
+/patrocini_analysis/media/hero/grandvalira-wide.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/grandvalira-wide.mp4 302
+/patrocini_analysis/media/hero/grandvalira-wide.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/grandvalira-wide.webm 302
+/patrocini_analysis/media/hero/grupoaramon-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/grupoaramon-1080.mp4 302
+/patrocini_analysis/media/hero/grupoaramon-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/grupoaramon-1080.webm 302
+/patrocini_analysis/media/hero/hanazononiseko-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/hanazononiseko-1080.mp4 302
+/patrocini_analysis/media/hero/hanazononiseko-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/hanazononiseko-1080.webm 302
+/patrocini_analysis/media/hero/jacksonhole-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/jacksonhole-1080.mp4 302
+/patrocini_analysis/media/hero/jacksonhole-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/jacksonhole-1080.webm 302
+/patrocini_analysis/media/hero/javalambrearamon-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/javalambrearamon-1080.mp4 302
+/patrocini_analysis/media/hero/javalambrearamon-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/javalambrearamon-1080.webm 302
+/patrocini_analysis/media/hero/laax-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/laax-1080.mp4 302
+/patrocini_analysis/media/hero/laax-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/laax-1080.webm 302
+/patrocini_analysis/media/hero/masellapirineu-wide.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/masellapirineu-wide.mp4 302
+/patrocini_analysis/media/hero/masellapirineu-wide.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/masellapirineu-wide.webm 302
+/patrocini_analysis/media/hero/ordinoarcalis-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/ordinoarcalis-1080.mp4 302
+/patrocini_analysis/media/hero/ordinoarcalis-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/ordinoarcalis-1080.webm 302
+/patrocini_analysis/media/hero/palarinsalandorra-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/palarinsalandorra-1080.mp4 302
+/patrocini_analysis/media/hero/palarinsalandorra-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/palarinsalandorra-1080.webm 302
+/patrocini_analysis/media/hero/rusutsuresort_official-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/rusutsuresort_official-1080.mp4 302
+/patrocini_analysis/media/hero/rusutsuresort_official-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/rusutsuresort_official-1080.webm 302
+/patrocini_analysis/media/hero/sierranevadaestacion-wide.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/sierranevadaestacion-wide.mp4 302
+/patrocini_analysis/media/hero/sierranevadaestacion-wide.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/sierranevadaestacion-wide.webm 302
+/patrocini_analysis/media/hero/skiportillo-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/skiportillo-1080.mp4 302
+/patrocini_analysis/media/hero/skiportillo-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/skiportillo-1080.webm 302
+/patrocini_analysis/media/hero/tignesofficiel-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/tignesofficiel-1080.mp4 302
+/patrocini_analysis/media/hero/tignesofficiel-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/tignesofficiel-1080.webm 302
+/patrocini_analysis/media/hero/val_thorens-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/val_thorens-1080.mp4 302
+/patrocini_analysis/media/hero/val_thorens-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/val_thorens-1080.webm 302
+/patrocini_analysis/media/hero/valle_nevado-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/valle_nevado-1080.mp4 302
+/patrocini_analysis/media/hero/valle_nevado-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/valle_nevado-1080.webm 302
+/patrocini_analysis/media/hero/whistlerblackcomb-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/whistlerblackcomb-1080.mp4 302
+/patrocini_analysis/media/hero/whistlerblackcomb-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/whistlerblackcomb-1080.webm 302
+/patrocini_analysis/media/hero/zermattbergbahnen-1080.mp4 https://linesports.github.io/manual-estil-ski-resorts/media/hero/zermattbergbahnen-1080.mp4 302
+/patrocini_analysis/media/hero/zermattbergbahnen-1080.webm https://linesports.github.io/manual-estil-ski-resorts/media/hero/zermattbergbahnen-1080.webm 302
+/patrocini_analysis/media/videos/* https://linesports.github.io/manual-estil-ski-resorts/media/videos/:splat 302
+/patrocini_analysis/media/images/* https://linesports.github.io/manual-estil-ski-resorts/media/images/:splat 302
+/patrocini_analysis/media/posters/* https://linesports.github.io/manual-estil-ski-resorts/media/posters/:splat 302
+/patrocini_analysis/media/brand-posts/* https://linesports.github.io/manual-estil-ski-resorts/media/brand-posts/:splat 302

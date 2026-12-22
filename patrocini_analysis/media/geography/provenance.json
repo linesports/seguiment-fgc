@@ -1,0 +1,693 @@
+{
+  "sourceUrl": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/9380cca83db5f9aef52d5e762765100745f84b27/geojson/ne_50m_admin_0_countries.geojson",
+  "sourceSHA256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+  "sourceCommit": "9380cca83db5f9aef52d5e762765100745f84b27",
+  "license": "Public domain",
+  "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "projection": "Spherical Mercator; coordinates WGS84 longitude/latitude",
+  "width": 400,
+  "height": 240,
+  "simplification": "Douglas–Peucker; tolerance per asset, SVG pixels. Coordinates rounded to 0.1 px. Islands under 0.9 px in both dimensions omitted at locator scale.",
+  "attribution": "Made with Natural Earth",
+  "coordinateSource": "Existing scene-data.js, preserved without changes",
+  "assets": [
+    {
+      "id": "baqueira_beret",
+      "image": "./media/geography/baqueira_beret.svg",
+      "bytes": 5720,
+      "sha256": "774b8cc259c81ad03128696a877d148873e084fbd36e28ed4f8f480d8b0c86b5",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          0.944,
+          42.699
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "sierranevadaestacion",
+      "image": "./media/geography/sierranevadaestacion.svg",
+      "bytes": 5720,
+      "sha256": "033daefa6b43317e4fa54325561ee69fd9e075695e46bc12387cd88a4c93d473",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          -3.397,
+          37.095
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "masellapirineu",
+      "image": "./media/geography/masellapirineu.svg",
+      "bytes": 5706,
+      "sha256": "f3183a6b573a1377d87a828ebd41c33f97f4315b6a985467730e7224b20da336",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          1.9,
+          42.35
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "cerleraramon",
+      "image": "./media/geography/cerleraramon.svg",
+      "bytes": 5711,
+      "sha256": "fdd256c8ec98ce2aeee94da53aaec3c4dc7117ca8e806e7ce76fc409466bac1d",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          0.54,
+          42.594
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "javalambrearamon",
+      "image": "./media/geography/javalambrearamon.svg",
+      "bytes": 5717,
+      "sha256": "3ad3ea387dd40ebfcff194617da65b14c580521dc53d577ef6d306cc71a10f4b",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          -1.024,
+          40.113
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "formigalpanticosaaramon",
+      "image": "./media/geography/formigalpanticosaaramon.svg",
+      "bytes": 5919,
+      "sha256": "da0528b4f692b8e85a12f131e38c1dc9c55fa03fef44f068c007cd0489bce52e",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          -0.395,
+          42.774
+        ],
+        [
+          -0.28,
+          42.722
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "grandvalira",
+      "image": "./media/geography/grandvalira.svg",
+      "bytes": 5712,
+      "sha256": "451c5a241fdf416fdd59f43da26a60a0d2c6f6d7f73ccb196b4f850a63b1fa6c",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          1.668,
+          42.58
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "palarinsalandorra",
+      "image": "./media/geography/palarinsalandorra.svg",
+      "bytes": 5909,
+      "sha256": "cc059e48fa9b214667a235534593e6ffbe088e4de8681e9ba250de2814fede00",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          1.484,
+          42.545
+        ],
+        [
+          1.481,
+          42.572
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "ordinoarcalis",
+      "image": "./media/geography/ordinoarcalis.svg",
+      "bytes": 5721,
+      "sha256": "44ea972934034bca8e58c7982f0590f4a1d8c25f070476e3bc0f61de34ee3f28",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          1.485,
+          42.631
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "grupoaramon",
+      "image": "./media/geography/grupoaramon.svg",
+      "bytes": 6289,
+      "sha256": "653eb9281558809b04410a55c2348d2ac3f157c256503b655ed817fc803af230",
+      "region": "iberia",
+      "bounds": [
+        -10.4,
+        35.3,
+        10.1,
+        51.5
+      ],
+      "points": [
+        [
+          0.54,
+          42.594
+        ],
+        [
+          -1.024,
+          40.113
+        ],
+        [
+          -0.395,
+          42.774
+        ],
+        [
+          -0.28,
+          42.722
+        ]
+      ],
+      "countries": [
+        "ESP",
+        "PRT",
+        "AND",
+        "FRA"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "val_thorens",
+      "image": "./media/geography/val_thorens.svg",
+      "bytes": 7260,
+      "sha256": "95600bd92fa3d1145b7dd20b86d5ffe74575277126758eb3b854933d45eeb22c",
+      "region": "alps",
+      "bounds": [
+        -5.6,
+        36.3,
+        19.1,
+        51.5
+      ],
+      "points": [
+        [
+          6.58,
+          45.299
+        ]
+      ],
+      "countries": [
+        "FRA",
+        "CHE",
+        "ITA",
+        "AUT",
+        "LIE"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "tignesofficiel",
+      "image": "./media/geography/tignesofficiel.svg",
+      "bytes": 7260,
+      "sha256": "58ec90761c6546af7f179d22f3d97158de2363f392e45265b54823888c9426d7",
+      "region": "alps",
+      "bounds": [
+        -5.6,
+        36.3,
+        19.1,
+        51.5
+      ],
+      "points": [
+        [
+          6.907,
+          45.468
+        ]
+      ],
+      "countries": [
+        "FRA",
+        "CHE",
+        "ITA",
+        "AUT",
+        "LIE"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "laax",
+      "image": "./media/geography/laax.svg",
+      "bytes": 7252,
+      "sha256": "ff968273a64609a2776bc550cbffddb31f50e2a865c26a26f943396f47d230f6",
+      "region": "alps",
+      "bounds": [
+        -5.6,
+        36.3,
+        19.1,
+        51.5
+      ],
+      "points": [
+        [
+          9.215,
+          46.836
+        ]
+      ],
+      "countries": [
+        "FRA",
+        "CHE",
+        "ITA",
+        "AUT",
+        "LIE"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "zermattbergbahnen",
+      "image": "./media/geography/zermattbergbahnen.svg",
+      "bytes": 7280,
+      "sha256": "50fdc5813a861c991094f658066f22b2eca2e435bf054dd662db166cc68ef0ea",
+      "region": "alps",
+      "bounds": [
+        -5.6,
+        36.3,
+        19.1,
+        51.5
+      ],
+      "points": [
+        [
+          7.749,
+          46.02
+        ]
+      ],
+      "countries": [
+        "FRA",
+        "CHE",
+        "ITA",
+        "AUT",
+        "LIE"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "aspensnowmass",
+      "image": "./media/geography/aspensnowmass.svg",
+      "bytes": 13819,
+      "sha256": "0739bc46dac0b3b427fd5a9ac975b5347666dd2881d5becbbd7feb3cc99c6add",
+      "region": "usa",
+      "bounds": [
+        -126,
+        23.2,
+        -65,
+        51.5
+      ],
+      "points": [
+        [
+          -106.86,
+          39.2
+        ]
+      ],
+      "countries": [
+        "USA",
+        "CAN",
+        "MEX"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.9
+    },
+    {
+      "id": "jacksonhole",
+      "image": "./media/geography/jacksonhole.svg",
+      "bytes": 13818,
+      "sha256": "8ab602dfac88ba3033ea1361e9a057f930caf5c63000ecf4896b7fe2f3b1b1a6",
+      "region": "usa",
+      "bounds": [
+        -126,
+        23.2,
+        -65,
+        51.5
+      ],
+      "points": [
+        [
+          -110.828,
+          43.587
+        ]
+      ],
+      "countries": [
+        "USA",
+        "CAN",
+        "MEX"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.9
+    },
+    {
+      "id": "whistlerblackcomb",
+      "image": "./media/geography/whistlerblackcomb.svg",
+      "bytes": 11962,
+      "sha256": "0e22fab871f9fbd6f7f7e11783007c29db590e5df8027495028aea4101fea591",
+      "region": "canada",
+      "bounds": [
+        -142,
+        25,
+        -51,
+        77
+      ],
+      "points": [
+        [
+          -122.956,
+          50.114
+        ]
+      ],
+      "countries": [
+        "CAN",
+        "USA",
+        "MEX"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 1.25
+    },
+    {
+      "id": "hanazononiseko",
+      "image": "./media/geography/hanazononiseko.svg",
+      "bytes": 5130,
+      "sha256": "be38e7f7dc156c23700f67b090d58686689b5854f876972d04a6366e5a8efb63",
+      "region": "japan",
+      "bounds": [
+        128,
+        29,
+        146.8,
+        46.6
+      ],
+      "points": [
+        [
+          140.682,
+          42.894
+        ]
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "rusutsuresort_official",
+      "image": "./media/geography/rusutsuresort_official.svg",
+      "bytes": 5120,
+      "sha256": "bb9f4a3401633c50bbf72a334795db92c1a8b8f71e4256b4a0252c0f55d47f20",
+      "region": "japan",
+      "bounds": [
+        128,
+        29,
+        146.8,
+        46.6
+      ],
+      "points": [
+        [
+          140.9,
+          42.735
+        ]
+      ],
+      "countries": [
+        "JPN"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "skiportillo",
+      "image": "./media/geography/skiportillo.svg",
+      "bytes": 9661,
+      "sha256": "01370f46fbce1b5dcdf267d21166feb5c31263b12858f22ce1e2fcde812adbf6",
+      "region": "andes",
+      "bounds": [
+        -76.5,
+        -57,
+        -52,
+        -17
+      ],
+      "points": [
+        [
+          -70.129,
+          -32.836
+        ]
+      ],
+      "countries": [
+        "CHL",
+        "ARG",
+        "BOL",
+        "PRY",
+        "URY"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "valle_nevado",
+      "image": "./media/geography/valle_nevado.svg",
+      "bytes": 9661,
+      "sha256": "55d74dbb448576b5b5de3c91cbbe58f0b98d32a39ea21daf0cfc682f0ea14d27",
+      "region": "andes",
+      "bounds": [
+        -76.5,
+        -57,
+        -52,
+        -17
+      ],
+      "points": [
+        [
+          -70.249,
+          -33.354
+        ]
+      ],
+      "countries": [
+        "CHL",
+        "ARG",
+        "BOL",
+        "PRY",
+        "URY"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    },
+    {
+      "id": "cerrocastor",
+      "image": "./media/geography/cerrocastor.svg",
+      "bytes": 9663,
+      "sha256": "ff6cb09be3c19c8ba59a10d3a4ce9f5fb9d3984d3bb84d45674548331cc576d6",
+      "region": "andes",
+      "bounds": [
+        -76.5,
+        -57,
+        -52,
+        -17
+      ],
+      "points": [
+        [
+          -68.016,
+          -54.723
+        ]
+      ],
+      "countries": [
+        "CHL",
+        "ARG",
+        "BOL",
+        "PRY",
+        "URY"
+      ],
+      "filledCountries": [],
+      "renderStyle": "outline",
+      "stroke": "#fff",
+      "strokeWidth": 1.3,
+      "simplificationPixels": 0.45
+    }
+  ]
+}
