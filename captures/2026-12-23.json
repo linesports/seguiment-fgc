@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-23",
+ "capturat": "2026-12-23T16:45:08.464Z",
+ "estacions": {
+  "boi-taull": {
+   "oberta": true,
+   "km_oberts": 16,
+   "km_total": 45,
+   "pistes_obertes": 13,
+   "pistes_total": 43,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/20/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "actualitzat": "2026-12-23T08:00"
+  },
+  "espot": {
+   "oberta": true,
+   "km_oberts": 7,
+   "km_total": 25,
+   "pistes_obertes": 6,
+   "pistes_total": 22,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/18/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "actualitzat": "2026-12-23T08:35"
+  },
+  "port-aine": {
+   "oberta": true,
+   "km_oberts": 15,
+   "km_total": 27,
+   "pistes_obertes": 11,
+   "pistes_total": 25,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/19/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "actualitzat": "2026-12-23T08:35"
+  },
+  "la-molina": {
+   "oberta": true,
+   "km_oberts": 16,
+   "km_total": 71,
+   "pistes_obertes": 10,
+   "pistes_total": 67,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/15/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "actualitzat": "2026-12-23T08:00"
+  },
+  "vall-de-nuria": {
+   "oberta": true,
+   "km_oberts": 4,
+   "km_total": 8,
+   "pistes_obertes": 6,
+   "pistes_total": 11,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/16/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "cremallera": true,
+   "actualitzat": "2026-12-23T08:30"
+  },
+  "vallter": {
+   "oberta": true,
+   "km_oberts": 1,
+   "km_total": 10,
+   "pistes_obertes": 3,
+   "pistes_total": 14,
+   "font": "https://api.pirineu365.cat/api/v1/web/stations/17/report?days_offset=0&format=json&language=ca",
+   "estat": "open",
+   "actualitzat": "2026-12-23T08:16"
+  }
+ }
+}
